@@ -74,6 +74,14 @@
       "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.css$)",
       "description": "Relative path to stylesheet loaded only when homeHtml is active (.css)."
     },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).+$"
+      },
+      "description": "Optional list of extra static asset relative paths (fonts, images, SVGs) to be fetched during LAN hot reload."
+    },
     "canvas": {
       "type": "object",
       "description": "Optional overrides merged onto DEFAULT_CANVAS (window.HecTheme).",

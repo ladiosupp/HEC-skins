@@ -1,6 +1,6 @@
 # HEC 皮肤契约速查表（Skin Contract）
 
-基于 `SkinStore.java`、`skin.js` 与 `control.js` 整理的一页式声明式皮肤契约。
+基于 `SkinStore.java`、`skin.js` 与 `control.js` 整理的一页式声明式皮肤契约。完整开发教程请参阅：[中文完整教程](SKIN_DEVELOPMENT_GUIDE.md) | [English Guide](SKIN_DEVELOPMENT_GUIDE.en.md)。
 
 ## 1. 打包与安全规则（同 `SkinStore.java`）
 
@@ -15,7 +15,7 @@
 
 ## 2. `skin.json` 清单与 `canvas` 键
 
-顶层字段：`id`*、`name`*、`nameEn`、`version`、`author`、`description`、`colorScheme` (`dark`|`light`)、`themeColor`、`designW` (默认 `1280`)、`designH` (默认 `800`)、`themeCss`、`homeHtml`、`homeCss`、`canvas`。
+顶层字段：`id`*、`name`*、`nameEn`、`version`、`author`、`description`、`colorScheme` (`dark`|`light`)、`themeColor`、`designW` (默认 `1280`)、`designH` (默认 `800`)、`themeCss`、`homeHtml`、`homeCss`、`assets`（局域网热重载拉取额外字体/图片时的相对路径数组）、`canvas`。
 
 `canvas` 可选覆盖项（未填项自动继承 `DEFAULT_CANVAS`）：
 - **曲线色（12）**：`raw` `raw2` `decaid` `target` `cmd` `press` `press2` `mflow` `temp` `vec` `vecdn` `weight`
@@ -69,3 +69,8 @@
 ```bash
 node tools/validate-skin.mjs <skin-dir-or-zip> [--pack <out.zip>]
 ```
+
+## 8. 渲染性能与热重载注意事项
+
+- **Android WebView `backdrop-filter` 禁忌**：严禁在图表容器（`.chartbox` / `.hec-chartbox`）、8Hz 刷新卡片/顶栏及全屏遮罩（`.modal-dim` / `.arm-dim`）上使用 `backdrop-filter`，禁止在 `body` 上使用 `background-attachment: fixed`。
+- **局域网热重载 `_dev_live`**：使用 App「开发者调试」局域网热重载时，`data-skin` 会变为 `_dev_live`；建议 `theme.css` 使用 `:root` 或同时写 `:root[data-skin="<id>"], :root[data-skin="_dev_live"]`。

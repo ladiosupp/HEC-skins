@@ -3,6 +3,7 @@
 HyperExController（HEC）声明式皮肤的公开开发套件、在线工作台与社区皮肤库。合并至 `main` 的皮肤会自动打包并发布至在线目录（`https://dl.hec.fan/skins.json`），供 App 内一键下载。
 
 - **在线皮肤工作台**：[https://studio.hec.fan](https://studio.hec.fan)（零环境免装机，支持本地文件夹热重载、模拟萃取回放、校验与导出 ZIP）
+- **完整开发教程**：[中文教程](docs/SKIN_DEVELOPMENT_GUIDE.md) | [English Guide](docs/SKIN_DEVELOPMENT_GUIDE.en.md)（架构、CSS 变量、WebView 性能规范、自定义首页、v1.7 局域网热重载与演示模式）
 - **皮肤契约速查**：[docs/SKIN_CONTRACT.md](docs/SKIN_CONTRACT.md)
 - **JSON Schema**：[skin.schema.json](skin.schema.json)（可在编辑器中关联 `skin.json` 获取补全与校验）
 
@@ -48,7 +49,10 @@ HyperExController（HEC）声明式皮肤的公开开发套件、在线工作台
 HEC-skins/
 ├── skins/                  # 社区皮肤目录（已收录示例：minimal-amber, custom-compact）
 ├── templates/              # 起步模板（minimal-color, custom-home）
-├── docs/SKIN_CONTRACT.md   # 一页式皮肤契约（CSS 变量、数据绑定、动作、插槽）
+├── docs/
+│   ├── SKIN_DEVELOPMENT_GUIDE.md    # 皮肤开发完整教程（中文）
+│   ├── SKIN_DEVELOPMENT_GUIDE.en.md # Skin Development Guide (English)
+│   └── SKIN_CONTRACT.md             # 一页式皮肤契约速查
 ├── skin.schema.json        # skin.json JSON Schema
 ├── studio/                 # studio.hec.fan 静态站点构建产物（Cloudflare Pages 发布目录）
 ├── tools/

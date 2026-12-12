@@ -1,10 +1,37 @@
-/* Global theme variables for Custom Compact skin */
-:root[data-skin="custom-compact"] {
+/* Global theme variables for Custom Compact skin (host tokens + custom home tokens) */
+:root[data-skin="custom-compact"],
+:root[data-skin="_dev_live"] {
+  color-scheme: dark;
+  /* Host tokens */
   --bg: #0f141a;
+  --bg-header: #141b23;
+  --bg-surface: #121820;
+  --bg-card: #161e27;
+  --bg-input: #0c1015;
+  --bg-chart: #141b23;
+  --border: #2a3747;
+  --border-soft: #212c39;
+  --text: #edf2f7;
+  --text-sub: #c9d4e0;
+  --text-mute: #8b98a9;
+  --text-dim: #64748b;
+  --btn-bg: #1e2936;
+  --btn-fg: #edf2f7;
+  --accent: #f2c14e;
+  --accent-ink: #11161c;
+  /* Custom home.css tokens */
   --panel: #161e27;
   --panel2: #1e2936;
   --line: #2a3747;
   --txt: #edf2f7;
   --muted: #8b98a9;
-  --accent: #f2c14e;
 }
+
+:root[data-skin="custom-compact"] body,
+:root[data-skin="_dev_live"] body { background: var(--bg); color: var(--text); }
+:root[data-skin="custom-compact"] header,
+:root[data-skin="_dev_live"] header { background: var(--bg-header); border-bottom-color: var(--border); }
+:root[data-skin="custom-compact"] .chartbox,
+:root[data-skin="_dev_live"] .chartbox,
+:root[data-skin="custom-compact"] .hec-chartbox,
+:root[data-skin="_dev_live"] .hec-chartbox { background: var(--bg-chart); border-color: var(--border); }

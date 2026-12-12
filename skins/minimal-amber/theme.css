@@ -1,13 +1,56 @@
-/* Minimal Color Skin: override host CSS tokens while keeping default layout */
-:root[data-skin="minimal-amber"] {
+/* Minimal Color Skin: override host CSS tokens and core surfaces while keeping default layout */
+:root[data-skin="minimal-amber"],
+:root[data-skin="_dev_live"] {
+  color-scheme: dark;
   --bg: #14110e;
-  --panel: #1d1814;
-  --panel2: #26201a;
-  --line: #342c24;
-  --txt: #f3ece4;
-  --muted: #a6998a;
+  --bg-header: #1a1511;
+  --bg-surface: #17130f;
+  --bg-card: #1f1914;
+  --bg-input: #110e0b;
+  --bg-chart: #1a1511;
+  --border: #342c24;
+  --border-soft: #29221b;
+  --text: #f3ece4;
+  --text-sub: #d7cdc2;
+  --text-mute: #a6998a;
+  --text-dim: #7d7164;
+  --btn-bg: #2c241d;
+  --btn-fg: #e8dfd5;
   --accent: #f5b841;
-  --ok: #6ce0a6;
-  --warn: #eb7a34;
-  --bad: #f47272;
+  --accent-ink: #1a1208;
 }
+
+:root[data-skin="minimal-amber"] body,
+:root[data-skin="_dev_live"] body { background: var(--bg); color: var(--text); }
+:root[data-skin="minimal-amber"] header,
+:root[data-skin="_dev_live"] header { background: var(--bg-header); border-bottom-color: var(--border); }
+:root[data-skin="minimal-amber"] aside,
+:root[data-skin="_dev_live"] aside { background: var(--bg-surface); border-right-color: var(--border); }
+:root[data-skin="minimal-amber"] .card,
+:root[data-skin="_dev_live"] .card,
+:root[data-skin="minimal-amber"] .dial,
+:root[data-skin="_dev_live"] .dial,
+:root[data-skin="minimal-amber"] .hecbox,
+:root[data-skin="_dev_live"] .hecbox { background: var(--bg-card); border-color: var(--border); }
+:root[data-skin="minimal-amber"] .chartbox,
+:root[data-skin="_dev_live"] .chartbox,
+:root[data-skin="minimal-amber"] .hec-chartbox,
+:root[data-skin="_dev_live"] .hec-chartbox { background: var(--bg-chart); border-color: var(--border); }
+:root[data-skin="minimal-amber"] input[type=text],
+:root[data-skin="_dev_live"] input[type=text],
+:root[data-skin="minimal-amber"] input[type=url],
+:root[data-skin="_dev_live"] input[type=url],
+:root[data-skin="minimal-amber"] select,
+:root[data-skin="_dev_live"] select,
+:root[data-skin="minimal-amber"] .cupdrop-btn,
+:root[data-skin="_dev_live"] .cupdrop-btn,
+:root[data-skin="minimal-amber"] .curvebtn,
+:root[data-skin="_dev_live"] .curvebtn { background: var(--bg-input); color: var(--text); border-color: var(--border); }
+:root[data-skin="minimal-amber"] button,
+:root[data-skin="_dev_live"] button { background: var(--btn-bg); color: var(--btn-fg); }
+:root[data-skin="minimal-amber"] button.primary,
+:root[data-skin="_dev_live"] button.primary,
+:root[data-skin="minimal-amber"] .fetchbtn,
+:root[data-skin="_dev_live"] .fetchbtn { background: var(--accent); color: var(--accent-ink); }
+:root[data-skin="minimal-amber"] .appver,
+:root[data-skin="_dev_live"] .appver { color: var(--accent); }
