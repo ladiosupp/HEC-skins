@@ -2,7 +2,7 @@
   "id": "minimal-amber",
   "name": "极简琥珀",
   "nameEn": "Minimal Amber",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "HEC Starter Kit",
   "description": "最小配色皮肤模板：仅覆盖主题 CSS 与 Canvas 调色板，复用宿主默认布局。",
   "colorScheme": "dark",
