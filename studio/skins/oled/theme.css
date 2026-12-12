@@ -1,0 +1,146 @@
+/* 纯黑 OLED 皮肤（OLED Black · 圆角磨砂玻璃质感） */
+:root[data-skin="oled"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-header: rgba(10, 13, 18, 0.72);
+  --bg-surface: rgba(14, 18, 25, 0.62);
+  --bg-card: rgba(18, 23, 32, 0.58);
+  --bg-input: rgba(8, 11, 16, 0.72);
+  --bg-chart: rgba(10, 13, 19, 0.66);
+  --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(18, 23, 32, 0.56) 46%, rgba(8, 10, 15, 0.72) 100%);
+  --glass-bg-soft: linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(14, 18, 26, 0.52) 55%, rgba(6, 8, 12, 0.68) 100%);
+  --glass-modal: linear-gradient(160deg, rgba(255, 255, 255, 0.075) 0%, rgba(14, 18, 26, 0.78) 45%, rgba(6, 8, 13, 0.88) 100%);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-border-strong: rgba(255, 255, 255, 0.17);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.55);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-soft: rgba(255, 255, 255, 0.06);
+  --text: #f1f5f9;
+  --text-sub: #cbd5e1;
+  --text-mute: #8a94a6;
+  --text-dim: #64748b;
+  --btn-bg: rgba(255, 255, 255, 0.08);
+  --btn-fg: #e2e8f0;
+  --accent: #e8833a;
+  --accent-ink: #1a1208;
+}
+
+/* 纯黑 OLED 底板 + 极微弱环境高光，让磨砂玻璃有层次而不破坏纯黑质感 */
+:root[data-skin="oled"] body {
+  background:
+    radial-gradient(680px 360px at 14% -6%, rgba(110, 168, 254, 0.07), transparent 70%),
+    radial-gradient(640px 340px at 88% 106%, rgba(232, 131, 58, 0.06), transparent 70%),
+    #000000;
+  color: var(--text);
+}
+
+:root[data-skin="oled"] header {
+  background: var(--bg-header);
+  border-bottom-color: var(--glass-border);
+}
+:root[data-skin="oled"] aside { border-right-color: var(--border-soft); }
+
+/* 主视图卡片：圆角玻璃渐变（不挂 backdrop-filter，避免 8Hz 刷新拖垮 WebView 合成） */
+:root[data-skin="oled"] .dial,
+:root[data-skin="oled"] .card,
+:root[data-skin="oled"] .hec-cards .card,
+:root[data-skin="oled"] .hecbox,
+:root[data-skin="oled"] .armblock,
+:root[data-skin="oled"] .plug {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* 图表盒与回放容器：深色通透底板（禁 backdrop-filter，防 WebView 内 Canvas 合成空白） */
+:root[data-skin="oled"] .chartbox,
+:root[data-skin="oled"] .hec-chartbox,
+:root[data-skin="oled"] .events,
+:root[data-skin="oled"] .transport {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* 次级卡片与列表项 */
+:root[data-skin="oled"] .lrn-card,
+:root[data-skin="oled"] .lrn-stage-card,
+:root[data-skin="oled"] .lrn-toggles,
+:root[data-skin="oled"] .lrn-st-prog-item,
+:root[data-skin="oled"] .gp-card,
+:root[data-skin="oled"] .gp-sc-cur,
+:root[data-skin="oled"] .gp-sc-item,
+:root[data-skin="oled"] .gp-ble-pane,
+:root[data-skin="oled"] .gp-ble-item,
+:root[data-skin="oled"] .crv-it,
+:root[data-skin="oled"] .fav,
+:root[data-skin="oled"] .edt-col-left,
+:root[data-skin="oled"] .edt-col-right,
+:root[data-skin="oled"] .edt-g-card,
+:root[data-skin="oled"] .edt-ratio-card,
+:root[data-skin="oled"] .edt-cup-preview,
+:root[data-skin="oled"] .step-chip,
+:root[data-skin="oled"] .sum-meta-drawer {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 弹窗、下拉面板、悬浮预览与小键盘 */
+:root[data-skin="oled"] .modal,
+:root[data-skin="oled"] .arm-dim .cbox,
+:root[data-skin="oled"] .crv-pop,
+:root[data-skin="oled"] .sum-kp,
+:root[data-skin="oled"] .modedrop-panel,
+:root[data-skin="oled"] .cupdrop-panel,
+:root[data-skin="oled"] .lp-menu {
+  background: var(--glass-modal);
+  border-color: var(--glass-border-strong);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 56px rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+}
+:root[data-skin="oled"] .modedrop-panel,
+:root[data-skin="oled"] .cupdrop-panel,
+:root[data-skin="oled"] .lp-menu { border-radius: 14px; }
+:root[data-skin="oled"] .hec-kp-wrap .sum-kp::before {
+  background: rgba(14, 18, 26, 0.88);
+  border-left-color: var(--glass-border-strong);
+  border-bottom-color: var(--glass-border-strong);
+}
+
+:root[data-skin="oled"] .lrn-top,
+:root[data-skin="oled"] .lrn-head,
+:root[data-skin="oled"] .crv-head {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom-color: var(--border);
+}
+:root[data-skin="oled"] .ftab.sel,
+:root[data-skin="oled"] .edt-ftab[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--glass-border-strong);
+}
+:root[data-skin="oled"] .edt-cv-wrap,
+:root[data-skin="oled"] .crv-pop-cvwrap,
+:root[data-skin="oled"] input[type=text],
+:root[data-skin="oled"] input[type=url],
+:root[data-skin="oled"] select,
+:root[data-skin="oled"] .curvebtn,
+:root[data-skin="oled"] .connbtn {
+  background: var(--bg-input);
+  border-color: var(--glass-border);
+  border-radius: 10px;
+}
+:root[data-skin="oled"] .kp-key {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--glass-border);
+  border-radius: 10px;
+}
+:root[data-skin="oled"] .modal-dim, :root[data-skin="oled"] .arm-dim {
+  background: rgba(0, 0, 0, 0.78);
+}
+:root[data-skin="oled"] ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }

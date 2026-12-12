@@ -1,0 +1,85 @@
+/* Barista 吧台大屏暖金深炭配色 */
+:root[data-skin="barista"] {
+  --bg: #110f0d;
+  --bg-header: #14110e;
+  --bg-surface: #181411;
+  --bg-card: #1c1713;
+  --bg-input: #120f0c;
+  --bg-chart: #181411;
+  --surface: #181411;
+  --surface-2: #211b17;
+  --surface-3: #2a221c;
+  --border: #332a22;
+  --border-soft: #29221b;
+  --border-strong: #493b2f;
+  --fg: #f5ece0;
+  --fg-muted: #b0a394;
+  --fg-dim: #837668;
+  --text: #f5ece0;
+  --text-sub: #d2c6b8;
+  --text-mute: #b0a394;
+  --text-dim: #837668;
+  --btn-bg: #261f1a;
+  --btn-fg: #f5ece0;
+  --accent: #f2b84b;
+  --accent-ink: #1a1208;
+  --accent-bg: #2e2415;
+  --accent-border: #6b5226;
+}
+:root[data-skin="barista"] body { background: var(--bg); color: var(--fg); }
+:root[data-skin="barista"] header { background: var(--bg-header); border-bottom-color: var(--border); }
+:root[data-skin="barista"] h1 .ttl { color: var(--fg-muted); }
+:root[data-skin="barista"] .ttl-a { color: var(--accent); }
+:root[data-skin="barista"] .appver { color: var(--accent); }
+
+/* 顶栏与通用控件暖炭对齐 */
+:root[data-skin="barista"] .modedrop-btn { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+:root[data-skin="barista"] .modedrop-btn .arr { color: var(--accent); }
+:root[data-skin="barista"] .modedrop-panel,
+:root[data-skin="barista"] .cupdrop-panel,
+:root[data-skin="barista"] .lp-menu { background: var(--surface); border-color: var(--border-strong); }
+:root[data-skin="barista"] .modedrop-item:hover,
+:root[data-skin="barista"] .cupdrop-item:hover,
+:root[data-skin="barista"] .lp-it:hover { background: var(--surface-2); }
+:root[data-skin="barista"] .modedrop-item.sel,
+:root[data-skin="barista"] .cupdrop-item.sel,
+:root[data-skin="barista"] .lp-it.hot { background: var(--accent-bg); color: var(--accent); }
+:root[data-skin="barista"] .telepill,
+:root[data-skin="barista"] .waterpill,
+:root[data-skin="barista"] .sleepbtn,
+:root[data-skin="barista"] select { background: var(--surface-2); border-color: var(--border-strong); color: var(--fg); }
+:root[data-skin="barista"] .de1pill { background: var(--surface-2); color: var(--text-sub); }
+:root[data-skin="barista"] .de1pill.off { background: var(--surface-2); color: var(--fg-muted); }
+
+/* 图表与回放页 */
+:root[data-skin="barista"] .hec-chartbox,
+:root[data-skin="barista"] .chartbox,
+:root[data-skin="barista"] .events,
+:root[data-skin="barista"] .transport,
+:root[data-skin="barista"] .card { background: var(--surface); border-color: var(--border); }
+:root[data-skin="barista"] .hec-chartbox h3,
+:root[data-skin="barista"] .chartbox h3,
+:root[data-skin="barista"] .chartlegend { color: var(--fg-muted); }
+:root[data-skin="barista"] .rawwin button { background: var(--surface-2); border-color: var(--border-strong); color: var(--accent); }
+:root[data-skin="barista"] aside { border-right-color: var(--border); }
+
+/* 弹窗与小键盘 */
+:root[data-skin="barista"] .modal,
+:root[data-skin="barista"] .crv-modal,
+:root[data-skin="barista"] .lrn-modal,
+:root[data-skin="barista"] .sum-modal,
+:root[data-skin="barista"] .edt-modal { background: var(--surface); border-color: var(--border-strong); color: var(--fg); }
+:root[data-skin="barista"] .lrn-top,
+:root[data-skin="barista"] .lrn-head,
+:root[data-skin="barista"] .crv-head { background: var(--bg-header); border-bottom-color: var(--border); }
+:root[data-skin="barista"] .lrn-card,
+:root[data-skin="barista"] .lrn-stage-card,
+:root[data-skin="barista"] .crv-it,
+:root[data-skin="barista"] .seg,
+:root[data-skin="barista"] .edt-seg,
+:root[data-skin="barista"] .sum-meta-drawer { background: var(--surface-2); border-color: var(--border); }
+:root[data-skin="barista"] .lrn-x,
+:root[data-skin="barista"] .kp-key,
+:root[data-skin="barista"] .sum-meta-chip { background: var(--surface-2); border-color: var(--border-strong); color: var(--fg); }
+:root[data-skin="barista"] .sum-kp { background: #1a1511; border-color: var(--accent-border); }
+:root[data-skin="barista"] .hec-kp-wrap .sum-kp::before { background: #1a1511; border-color: var(--accent-border); }

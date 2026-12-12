@@ -1,0 +1,85 @@
+name: Release Online Skins
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skins/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-skins
+  cancel-in-progress: false
+
+env:
+  RELEASE_REPO: ladiosupp/HECrelease
+  RELEASE_TAG: skins
+  CF_ORIGIN: https://dl.hec.fan
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build skin ZIPs and skins.json catalog
+        run: |
+          node tools/build-catalog.mjs \
+            --skins-dir skins \
+            --out dist-skins \
+            --cf-origin "${CF_ORIGIN}" \
+            --release-repo "${RELEASE_REPO}" \
+            --release-tag "${RELEASE_TAG}" \
+            --strict-dir-name
+
+      - name: Publish assets to ladiosupp/HECrelease (skins release)
+        env:
+          # Personal Access Token with contents:write on ladiosupp/HECrelease
+          GH_TOKEN: ${{ secrets.HEC_RELEASE_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "Error: secrets.HEC_RELEASE_TOKEN is not configured." >&2
+            exit 1
+          fi
+
+          if ! gh release view "${RELEASE_TAG}" --repo "${RELEASE_REPO}" >/dev/null 2>&1; then
+            gh release create "${RELEASE_TAG}" \
+              --repo "${RELEASE_REPO}" \
+              --title "HEC Online Skins" \
+              --notes "Automated online skins catalog for HyperExController. Synced by ladiosupp/HEC-skins."
+          fi
+
+          shopt -s nullglob
+          ASSETS=(dist-skins/skins.json dist-skins/*.zip)
+          gh release upload "${RELEASE_TAG}" "${ASSETS[@]}" \
+            --repo "${RELEASE_REPO}" \
+            --clobber
+
+          # Remove stale .zip assets no longer present in dist-skins/
+          EXPECTED=$(node -e "
+            const c = JSON.parse(require('fs').readFileSync('dist-skins/skins.json', 'utf8'));
+            for (const s of c.skins || []) console.log(s.file);
+          ")
+          EXISTING=$(gh release view "${RELEASE_TAG}" --repo "${RELEASE_REPO}" --json assets -q '.assets[].name')
+          while IFS= read -r name; do
+            [ -z "$name" ] && continue
+            if [[ "$name" == *.zip ]] && ! grep -Fxq "$name" <<< "$EXPECTED"; then
+              echo "Deleting stale release asset: $name"
+              gh release delete-asset "${RELEASE_TAG}" "$name" --repo "${RELEASE_REPO}" --yes
+            fi
+          done <<< "$EXISTING"
+
+          echo "Published skins.json and ZIPs to ${RELEASE_REPO}@${RELEASE_TAG}."
+          echo "dl.hec.fan/skins.json will serve the updated catalog automatically (within edge cache TTL)."

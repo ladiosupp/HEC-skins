@@ -1,0 +1,258 @@
+/* 粉紫玻璃皮肤（Rose Glass · 粉紫渐变圆角强毛玻璃质感，布局与字体不变） */
+:root[data-skin="rose"] {
+  color-scheme: dark;
+  --bg: #170a26;
+  --bg-header: rgba(28, 14, 48, 0.56);
+  --bg-surface: rgba(26, 12, 44, 0.46);
+  --bg-card: rgba(30, 14, 52, 0.44);
+  --bg-input: rgba(16, 7, 30, 0.58);
+  --bg-chart: rgba(20, 9, 36, 0.56);
+  /* 强斜向光照玻璃渐变：比 OLED 更透、镜面高光更明显，同时在暗紫底层兜住文字对比度 */
+  --glass-hdr: linear-gradient(180deg, rgba(255, 214, 246, 0.16) 0%, rgba(28, 14, 48, 0.54) 100%);
+  --glass-bg:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 56%),
+    linear-gradient(138deg, rgba(255, 224, 249, 0.24) 0%, rgba(216, 152, 255, 0.10) 34%, rgba(26, 12, 44, 0.44) 72%, rgba(244, 114, 182, 0.15) 100%);
+  --glass-bg-soft:
+    linear-gradient(150deg, rgba(255, 220, 248, 0.16) 0%, rgba(22, 10, 38, 0.54) 42%, rgba(16, 8, 30, 0.62) 100%);
+  --glass-modal:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 30%, transparent 54%),
+    linear-gradient(148deg, rgba(255, 226, 250, 0.24) 0%, rgba(44, 18, 68, 0.72) 34%, rgba(20, 9, 36, 0.80) 100%);
+  --glass-border: rgba(255, 216, 248, 0.26);
+  --glass-border-strong: rgba(255, 226, 252, 0.38);
+  --glass-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.34), inset 1px 0 0 rgba(255, 212, 246, 0.18), 0 10px 28px rgba(10, 3, 22, 0.45);
+  --glass-shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 24px rgba(10, 3, 22, 0.42);
+  --border: rgba(255, 216, 248, 0.24);
+  --border-soft: rgba(255, 210, 246, 0.15);
+  --text: #fdf7ff;
+  --text-sub: #e6d5f5;
+  --text-mute: #c4aadf;
+  --text-dim: #9c80ba;
+  --btn-bg: rgba(255, 224, 248, 0.14);
+  --btn-fg: #fdf7ff;
+  --accent: #f472b6;
+  --accent-ink: #24081d;
+  --accent-soft: rgba(244, 114, 182, 0.22);
+  --accent-bd: rgba(249, 168, 212, 0.55);
+}
+
+/* 粉紫极光渐变底板，让全屏毛玻璃透出层次丰富的粉紫光晕 */
+:root[data-skin="rose"] body {
+  background:
+    radial-gradient(640px 440px at 12% 8%, rgba(244, 114, 182, 0.42), transparent 64%),
+    radial-gradient(580px 460px at 88% 16%, rgba(168, 85, 247, 0.44), transparent 62%),
+    radial-gradient(660px 440px at 56% 94%, rgba(232, 121, 249, 0.36), transparent 66%),
+    radial-gradient(440px 340px at 28% 68%, rgba(129, 140, 248, 0.28), transparent 68%),
+    linear-gradient(135deg, #170a26 0%, #240f3a 48%, #150922 100%);
+  color: var(--text);
+}
+
+:root[data-skin="rose"] header {
+  background: var(--glass-hdr);
+  border-bottom-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+:root[data-skin="rose"] h1 .ttl { color: var(--text); }
+:root[data-skin="rose"] .ttl-a,
+:root[data-skin="rose"] .appver { color: #f9a8d4; }
+:root[data-skin="rose"] aside { border-right-color: var(--border-soft); }
+
+/* 顶栏按钮与状态胶囊 */
+:root[data-skin="rose"] .modedrop-btn {
+  background: var(--accent-soft);
+  border-color: var(--accent-bd);
+  color: var(--text);
+}
+:root[data-skin="rose"] .modedrop-btn .arr { color: #f9a8d4; }
+:root[data-skin="rose"] .telepill,
+:root[data-skin="rose"] .waterpill,
+:root[data-skin="rose"] .sleepbtn,
+:root[data-skin="rose"] .de1pill {
+  background: var(--btn-bg);
+  border-color: var(--border-soft);
+  color: var(--text-sub);
+}
+:root[data-skin="rose"] .de1pill.off { color: var(--text-mute); }
+
+/* 主视图卡片与拨轮：圆角玻璃渐变（不挂 backdrop-filter，避免 8Hz 刷新拖垮 WebView 合成） */
+:root[data-skin="rose"] .dial,
+:root[data-skin="rose"] .card,
+:root[data-skin="rose"] .hec-cards .card,
+:root[data-skin="rose"] .hecbox,
+:root[data-skin="rose"] .armblock,
+:root[data-skin="rose"] .plug {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+}
+:root[data-skin="rose"] .dial::before {
+  background: linear-gradient(180deg, #f472b6, rgba(192, 132, 252, 0.15));
+}
+:root[data-skin="rose"] .card .k,
+:root[data-skin="rose"] .hec-cards .card .k,
+:root[data-skin="rose"] .side-k,
+:root[data-skin="rose"] .keepLb,
+:root[data-skin="rose"] .srcrow,
+:root[data-skin="rose"] .verkv,
+:root[data-skin="rose"] legend { color: var(--text-mute); }
+:root[data-skin="rose"] .card .v,
+:root[data-skin="rose"] .hec-cards .card .v,
+:root[data-skin="rose"] .dial .num {
+  color: var(--text);
+  text-shadow: 0 1px 10px rgba(14, 4, 28, 0.55);
+}
+:root[data-skin="rose"] label { color: var(--text-sub); }
+:root[data-skin="rose"] fieldset { border-color: var(--border-soft); border-radius: 14px; }
+
+/* 图表盒与回放容器：半透明紫晶底板（禁 backdrop-filter，防 WebView 内 Canvas 合成空白） */
+:root[data-skin="rose"] .chartbox,
+:root[data-skin="rose"] .hec-chartbox,
+:root[data-skin="rose"] .events,
+:root[data-skin="rose"] .transport {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow-soft);
+}
+:root[data-skin="rose"] .chartbox h3,
+:root[data-skin="rose"] .hec-chartbox h3,
+:root[data-skin="rose"] .chartlegend { color: var(--text-sub); }
+
+/* 次级卡片与列表项 */
+:root[data-skin="rose"] .lrn-card,
+:root[data-skin="rose"] .lrn-stage-card,
+:root[data-skin="rose"] .lrn-toggles,
+:root[data-skin="rose"] .lrn-st-prog-item,
+:root[data-skin="rose"] .gp-card,
+:root[data-skin="rose"] .gp-sc-cur,
+:root[data-skin="rose"] .gp-sc-item,
+:root[data-skin="rose"] .gp-ble-pane,
+:root[data-skin="rose"] .gp-ble-item,
+:root[data-skin="rose"] .crv-it,
+:root[data-skin="rose"] .fav,
+:root[data-skin="rose"] .edt-col-left,
+:root[data-skin="rose"] .edt-col-right,
+:root[data-skin="rose"] .edt-g-card,
+:root[data-skin="rose"] .edt-ratio-card,
+:root[data-skin="rose"] .edt-cup-preview,
+:root[data-skin="rose"] .step-chip,
+:root[data-skin="rose"] .sum-meta-drawer {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  color: var(--text);
+}
+:root[data-skin="rose"] .crv-it.sel {
+  background: var(--accent-soft);
+  border-color: var(--accent-bd);
+  color: var(--text);
+}
+
+/* 弹窗、下拉面板、悬浮预览与小键盘 */
+:root[data-skin="rose"] .modal,
+:root[data-skin="rose"] .crv-modal,
+:root[data-skin="rose"] .lrn-modal,
+:root[data-skin="rose"] .sum-modal,
+:root[data-skin="rose"] .edt-modal,
+:root[data-skin="rose"] .arm-dim .cbox,
+:root[data-skin="rose"] .crv-pop,
+:root[data-skin="rose"] .sum-kp,
+:root[data-skin="rose"] .modedrop-panel,
+:root[data-skin="rose"] .cupdrop-panel,
+:root[data-skin="rose"] .lp-menu {
+  background: var(--glass-modal);
+  border-color: var(--glass-border-strong);
+  border-radius: 22px;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38), 0 24px 64px rgba(8, 2, 18, 0.66);
+  color: var(--text);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+:root[data-skin="rose"] .modedrop-panel,
+:root[data-skin="rose"] .cupdrop-panel,
+:root[data-skin="rose"] .lp-menu { border-radius: 16px; }
+:root[data-skin="rose"] .modedrop-item:hover,
+:root[data-skin="rose"] .cupdrop-item:hover,
+:root[data-skin="rose"] .lp-it:hover { background: rgba(255, 224, 248, 0.12); }
+:root[data-skin="rose"] .modedrop-item.sel,
+:root[data-skin="rose"] .cupdrop-item.sel,
+:root[data-skin="rose"] .lp-it.hot { background: var(--accent-soft); color: #fdf7ff; }
+:root[data-skin="rose"] .hec-kp-wrap .sum-kp::before {
+  background: rgba(34, 14, 56, 0.86);
+  border-left-color: var(--glass-border-strong);
+  border-bottom-color: var(--glass-border-strong);
+}
+
+:root[data-skin="rose"] .lrn-top,
+:root[data-skin="rose"] .lrn-head,
+:root[data-skin="rose"] .crv-head {
+  background: rgba(255, 220, 248, 0.06);
+  border-bottom-color: var(--border-soft);
+}
+:root[data-skin="rose"] .lrn-sec.setgrp > h4 {
+  color: #f9d8ff;
+  border-bottom-color: var(--border-soft);
+}
+:root[data-skin="rose"] .ftab,
+:root[data-skin="rose"] .edt-ftab { color: var(--text-mute); border-color: var(--border-soft); }
+:root[data-skin="rose"] .ftab.sel,
+:root[data-skin="rose"] .edt-ftab[aria-selected="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-bd);
+  color: var(--text);
+}
+
+/* 输入框、下拉框、分段控件与按钮 */
+:root[data-skin="rose"] .edt-cv-wrap,
+:root[data-skin="rose"] .crv-pop-cvwrap,
+:root[data-skin="rose"] input[type=text],
+:root[data-skin="rose"] input[type=url],
+:root[data-skin="rose"] input[type=password],
+:root[data-skin="rose"] select,
+:root[data-skin="rose"] .curvebtn,
+:root[data-skin="rose"] .connbtn {
+  background: var(--bg-input);
+  color: var(--text);
+  border-color: var(--glass-border);
+  border-radius: 10px;
+}
+:root[data-skin="rose"] .seg,
+:root[data-skin="rose"] .edt-seg {
+  background: var(--bg-input);
+  border-color: var(--glass-border);
+  border-radius: 11px;
+}
+:root[data-skin="rose"] .seg button,
+:root[data-skin="rose"] .edt-seg button {
+  background: transparent;
+  color: var(--text-mute);
+  border-left-color: var(--border-soft);
+}
+:root[data-skin="rose"] .seg button.sel-on,
+:root[data-skin="rose"] .seg button.sel-dry,
+:root[data-skin="rose"] .edt-seg button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+:root[data-skin="rose"] .verbtn {
+  background: var(--accent-soft);
+  border-color: var(--accent-bd);
+  color: #fde4f5;
+}
+:root[data-skin="rose"] .lrn-x,
+:root[data-skin="rose"] .kp-key,
+:root[data-skin="rose"] .sum-meta-chip {
+  background: rgba(255, 224, 248, 0.13);
+  border-color: var(--glass-border);
+  color: var(--text);
+  border-radius: 10px;
+}
+:root[data-skin="rose"] .modal-dim,
+:root[data-skin="rose"] .arm-dim {
+  background: rgba(12, 4, 24, 0.62);
+}
+:root[data-skin="rose"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 216, 248, 0.26);
+  border-radius: 999px;
+}

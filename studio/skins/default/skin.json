@@ -1,0 +1,10 @@
+{
+  "id": "default",
+  "name": "默认暗色",
+  "nameEn": "Dark",
+  "mode": "theme",
+  "colorScheme": "dark",
+  "themeColor": "#121418",
+  "designWidth": 1280,
+  "designHeight": 800
+}

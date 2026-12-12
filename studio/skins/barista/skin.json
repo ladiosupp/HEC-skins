@@ -1,0 +1,30 @@
+{
+  "id": "barista",
+  "name": "吧台大屏",
+  "nameEn": "Barista",
+  "version": "1.0.0",
+  "colorScheme": "dark",
+  "themeColor": "#110f0d",
+  "designW": 1280,
+  "designH": 800,
+  "themeCss": "theme.css",
+  "homeHtml": "home.html",
+  "homeCss": "home.css",
+  "canvas": {
+    "raw": "#6de3a0",
+    "target": "#f2b84b",
+    "cmd": "#ea7e3c",
+    "press": "#6de3a0",
+    "press2": "#6de3a0",
+    "mflow": "#74b3ff",
+    "temp": "#f49ca8",
+    "grid": "#26211c",
+    "axis": "#9b8f82",
+    "halo": "#171411",
+    "bandTxt": "rgba(245,236,224,.45)",
+    "nowLine": "rgba(242,184,75,.42)",
+    "nowTxt": "#e6c88a",
+    "replayGrid": "#2a241e",
+    "replayAxis": "#9b8f82"
+  }
+}

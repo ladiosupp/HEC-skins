@@ -1,0 +1,27 @@
+{
+  "id": "minimal-amber",
+  "name": "极简琥珀",
+  "nameEn": "Minimal Amber",
+  "version": "1.0.0",
+  "author": "HEC Starter Kit",
+  "description": "最小配色皮肤模板：仅覆盖主题 CSS 与 Canvas 调色板，复用宿主默认布局。",
+  "colorScheme": "dark",
+  "themeColor": "#14110e",
+  "designW": 1280,
+  "designH": 800,
+  "themeCss": "theme.css",
+  "canvas": {
+    "raw": "#6ce0a6",
+    "target": "#f5b841",
+    "cmd": "#eb7a34",
+    "press": "#6ce0a6",
+    "press2": "#6ce0a6",
+    "mflow": "#72b0ff",
+    "temp": "#f497a9",
+    "grid": "#28221c",
+    "axis": "#9e9182",
+    "halo": "#14110e",
+    "nowLine": "rgba(245,184,65,.45)",
+    "nowTxt": "#f0cf85"
+  }
+}

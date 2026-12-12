@@ -1,0 +1,13 @@
+/* Minimal Color Skin: override host CSS tokens while keeping default layout */
+:root[data-skin="minimal-amber"] {
+  --bg: #14110e;
+  --panel: #1d1814;
+  --panel2: #26201a;
+  --line: #342c24;
+  --txt: #f3ece4;
+  --muted: #a6998a;
+  --accent: #f5b841;
+  --ok: #6ce0a6;
+  --warn: #eb7a34;
+  --bad: #f47272;
+}

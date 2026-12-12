@@ -1,0 +1,11 @@
+{
+  "id": "oled",
+  "name": "纯黑 OLED",
+  "nameEn": "OLED Black",
+  "mode": "theme",
+  "colorScheme": "dark",
+  "themeColor": "#000000",
+  "designWidth": 1280,
+  "designHeight": 800,
+  "themeCss": "theme.css"
+}

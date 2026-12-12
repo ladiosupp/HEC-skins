@@ -1,0 +1,88 @@
+<div class="br-wrap">
+  <div class="br-top">
+    <div class="br-curve">
+      <div class="br-curve-head">
+        <span class="br-k" data-i18n="曲线选择">曲线选择</span>
+        <div class="br-curve-acts">
+          <button type="button" class="br-icbtn" data-hec-action="new-curve" data-i18n-title="新建曲线" title="新建曲线">＋</button>
+          <button type="button" class="br-icbtn" data-hec-action="edit-curve" data-i18n-title="编辑曲线" title="编辑曲线">✎</button>
+        </div>
+      </div>
+      <button type="button" class="br-curve-btn" data-hec-action="pick-curve">
+        <span class="br-curve-name" data-hec-bind="curveName">—</span>
+        <span class="br-curve-arr">▾</span>
+      </button>
+      <div class="br-curve-tag" data-hec-bind="curveTag">—</div>
+    </div>
+
+    <div class="br-dials">
+      <div class="br-dial br-dial-temp">
+        <span class="br-k" data-i18n="萃取温度">萃取温度</span>
+        <div class="br-dial-row">
+          <button type="button" class="br-step" data-hec-action="temp-down">−</button>
+          <button type="button" class="br-valbtn" data-hec-action="temp-keypad"><span data-hec-bind="targetTemp">92.0</span><small>°C</small></button>
+          <button type="button" class="br-step" data-hec-action="temp-up">＋</button>
+        </div>
+      </div>
+      <div class="br-dial br-dial-weight">
+        <span class="br-k" data-i18n="萃取液重">萃取液重</span>
+        <div class="br-dial-row">
+          <button type="button" class="br-step" data-hec-action="weight-down">−</button>
+          <button type="button" class="br-valbtn" data-hec-action="weight-keypad"><span data-hec-bind="targetWeight">36.0</span><small>g</small></button>
+          <button type="button" class="br-step" data-hec-action="weight-up">＋</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="br-telemetry">
+      <div class="br-stat br-stat-time">
+        <span class="br-k" data-i18n="时刻">时刻</span>
+        <b class="br-big" data-hec-bind="time">0:00.0</b>
+        <span class="br-sub" data-hec-bind="phase">—</span>
+      </div>
+      <button type="button" class="br-stat br-stat-weight" data-hec-action="tare" data-i18n-title="去皮" title="去皮">
+        <span class="br-k"><span data-i18n="秤重">秤重</span> · <em data-i18n="去皮">去皮</em></span>
+        <b class="br-big"><span data-hec-bind="weight">—</span><small>g</small></b>
+      </button>
+      <div class="br-stat br-stat-flow">
+        <span class="br-k" data-i18n="杯流">杯流</span>
+        <b class="br-big"><span data-hec-bind="flow">—</span><small>g/s</small></b>
+      </div>
+      <div class="br-stat br-stat-press">
+        <span class="br-k" data-i18n="压力">压力</span>
+        <b class="br-big"><span data-hec-bind="pressure">—</span><small>bar</small></b>
+      </div>
+      <div class="br-stat br-stat-temp">
+        <span class="br-k" data-i18n="温度">温度</span>
+        <b class="br-big"><span data-hec-bind="temp">—</span><small>°C</small></b>
+      </div>
+    </div>
+  </div>
+
+  <div class="br-takeover" data-hec-slot="takeover"></div>
+  <div class="br-charts" data-hec-slot="charts"></div>
+
+  <div class="br-dock">
+    <div class="br-dock-l">
+      <button type="button" class="br-pill br-conn" data-hec-action="conn">
+        <span class="br-dot"></span>
+        <span data-hec-bind="connLabel">—</span>
+      </button>
+      <button type="button" class="br-pill br-alg" data-hec-action="alg-mode" data-hec-show="isHx">
+        <span class="br-k" data-i18n="控制模式">控制模式</span>
+        <b data-hec-bind="algMode">—</b>
+      </button>
+      <button type="button" class="br-pill br-grinder" data-hec-action="grinder" data-hec-show="hasGrinder">
+        <span data-hec-bind="grinderName">磨豆机</span>
+        <b><span data-hec-bind="grinderGap">—</span><small data-hec-bind="grinderUnit">um</small></b>
+        <span class="br-muted"><span data-hec-bind="grinderRpm">—</span> rpm</span>
+      </button>
+    </div>
+    <div class="br-dock-r">
+      <button type="button" class="br-btn" data-hec-action="tare" data-i18n="去皮">去皮</button>
+      <button type="button" class="br-btn" data-hec-action="sleep" data-hec-show="connected"><span data-hec-bind="sleepLabel">休眠</span></button>
+      <button type="button" class="br-btn" data-hec-action="mode-replay" data-i18n="回放">回放</button>
+      <button type="button" class="br-btn br-btn-accent" data-hec-action="settings" data-i18n="设置">设置</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,242 @@
+name: PR Skin Check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-skin-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Enforce PR scope (skins/<id>/ only)
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          mapfile -t CHANGED < <(git diff --name-only "${BASE_SHA}...${HEAD_SHA}")
+
+          mkdir -p ci-out
+          if [ "${#CHANGED[@]}" -eq 0 ]; then
+            echo "No changed files detected." > ci-out/scope-error.txt
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          BAD=()
+          declare -A SKIN_SET=()
+          for f in "${CHANGED[@]}"; do
+            if [[ "$f" =~ ^skins/([a-zA-Z0-9_-]{1,40})/.+$ ]]; then
+              SKIN_SET["${BASH_REMATCH[1]}"]=1
+            else
+              BAD+=("$f")
+            fi
+          done
+
+          if [ "${#BAD[@]}" -gt 0 ]; then
+            {
+              echo "PR 仅允许修改 skins/<id>/ 目录内的文件，禁止改动以下路径："
+              printf -- "- %s\n" "${BAD[@]}"
+            } > ci-out/scope-error.txt
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          SKINS=$(printf "%s\n" "${!SKIN_SET[@]}" | sort)
+          printf "%s\n" "$SKINS" > ci-out/changed-skins.txt
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "Changed skins:"
+          cat ci-out/changed-skins.txt
+
+      - name: Install Playwright Chromium
+        if: steps.scope.outputs.ok == 'true'
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Validate and capture changed skins
+        if: steps.scope.outputs.ok == 'true'
+        id: check
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p ci-out/reports ci-out/screenshots
+          ALL_OK=true
+
+          while IFS= read -r id; do
+            [ -z "$id" ] && continue
+            SKIN_DIR="skins/${id}"
+
+            if [ ! -d "$SKIN_DIR" ]; then
+              echo "{\"ok\":false,\"errors\":[{\"code\":\"SKIN_DELETED\",\"message\":\"目录 skins/${id} 不存在（删除皮肤需由维护者处理）\"}]}" > "ci-out/reports/${id}-validate.json"
+              ALL_OK=false
+              continue
+            fi
+
+            node tools/validate-skin.mjs "$SKIN_DIR" > "ci-out/reports/${id}-validate.json"
+            V_EXIT=$?
+
+            # Verify directory name matches skin.json id
+            MANIFEST_ID=$(node -e "const m=JSON.parse(require('fs').readFileSync('${SKIN_DIR}/skin.json','utf8')); console.log((m.id||'').trim());" 2>/dev/null || echo "")
+            if [ "$MANIFEST_ID" != "$id" ]; then
+              node -e "
+                const fs=require('fs');
+                const p='ci-out/reports/${id}-validate.json';
+                const r=JSON.parse(fs.readFileSync(p,'utf8'));
+                r.ok=false;
+                r.errors=r.errors||[];
+                r.errors.push({code:'DIR_ID_MISMATCH',message:'目录名 (${id}) 必须与 skin.json 的 id (${MANIFEST_ID}) 一致'});
+                fs.writeFileSync(p, JSON.stringify(r,null,2));
+              "
+              V_EXIT=1
+            fi
+
+            if [ "$V_EXIT" -ne 0 ]; then
+              ALL_OK=false
+              continue
+            fi
+
+            node tools/capture-skin.mjs "$SKIN_DIR" \
+              --out "ci-out/screenshots/${id}" \
+              --studio studio \
+              > "ci-out/reports/${id}-capture.json"
+            C_EXIT=$?
+            if [ "$C_EXIT" -ne 0 ]; then
+              ALL_OK=false
+            fi
+          done < ci-out/changed-skins.txt
+
+          echo "ok=${ALL_OK}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload screenshot artifacts
+        if: always() && hashFiles('ci-out/screenshots/**/*.png') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: skin-screenshots-pr-${{ github.event.pull_request.number }}
+          path: ci-out/screenshots
+          retention-days: 14
+
+      - name: Comment PR with validation summary and previews
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+
+            const marker = '<!-- hec-skin-ci-report -->';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const headRepo = context.payload.pull_request.head.repo.full_name;
+            const headSha = context.payload.pull_request.head.sha;
+
+            const lines = [marker, '## HEC Skin CI 校验报告', ''];
+
+            if (fs.existsSync('ci-out/scope-error.txt')) {
+              lines.push('❌ **目录范围检查失败**', '');
+              lines.push(fs.readFileSync('ci-out/scope-error.txt', 'utf8').trim());
+            } else {
+              const skins = fs.existsSync('ci-out/changed-skins.txt')
+                ? fs.readFileSync('ci-out/changed-skins.txt', 'utf8').split(/\r?\n/).filter(Boolean)
+                : [];
+
+              lines.push('| Skin ID | 名称 | 版本 | 文件数 | 大小 | 静态校验 | 截图渲染 |');
+              lines.push('| :--- | :--- | :--- | ---: | ---: | :---: | :---: |');
+
+              const detailBlocks = [];
+
+              for (const id of skins) {
+                const vPath = `ci-out/reports/${id}-validate.json`;
+                const cPath = `ci-out/reports/${id}-capture.json`;
+                const v = fs.existsSync(vPath) ? JSON.parse(fs.readFileSync(vPath, 'utf8')) : null;
+                const c = fs.existsSync(cPath) ? JSON.parse(fs.readFileSync(cPath, 'utf8')) : null;
+
+                const name = v?.skin?.name || '-';
+                const ver = v?.skin?.version || '-';
+                const fcnt = v?.stats?.fileCount ?? '-';
+                const bytes = v?.stats?.totalBytes != null ? `${(v.stats.totalBytes / 1024).toFixed(1)} KB` : '-';
+                const vStatus = v?.ok ? '✅ 通过' : '❌ 失败';
+                const cStatus = !v?.ok ? '⏭️ 跳过' : (c?.ok ? `✅ ${c.shots?.length || 0} 张` : '❌ 失败');
+
+                lines.push(`| \`${id}\` | ${name} | ${ver} | ${fcnt} | ${bytes} | ${vStatus} | ${cStatus} |`);
+
+                const sec = [`### \`${id}\``];
+                if (v?.errors?.length) {
+                  sec.push('**静态校验错误：**');
+                  for (const e of v.errors) sec.push(`- \`${e.code || 'ERR'}\`: ${e.message}`);
+                }
+                if (v?.warnings?.length) {
+                  sec.push('**静态校验警告：**');
+                  for (const w of v.warnings) sec.push(`- \`${w.code || 'WARN'}\`: ${w.message}`);
+                }
+                if (c?.errors?.length) {
+                  sec.push('**无头渲染错误：**');
+                  for (const e of c.errors) sec.push(`- ${e}`);
+                }
+                if (c?.shots?.length) {
+                  sec.push('**已生成截图（见下方 Artifact）：**');
+                  for (const s of c.shots) {
+                    sec.push(`- \`${s.name}.png\` (${s.label}, ${(s.bytes / 1024).toFixed(1)} KB)`);
+                  }
+                }
+                for (const previewName of ['preview.png', 'preview.webp', 'preview.jpg']) {
+                  if (fs.existsSync(path.join('skins', id, previewName))) {
+                    const imgUrl = `https://raw.githubusercontent.com/${headRepo}/${headSha}/skins/${id}/${previewName}`;
+                    sec.push('', `![${id} preview](${imgUrl})`);
+                    break;
+                  }
+                }
+                detailBlocks.push(sec.join('\n'));
+              }
+
+              lines.push('', `📦 **无头截图 Artifact 下载**：[查看本次 Workflow Run](${runUrl})`, '');
+              lines.push(...detailBlocks);
+            }
+
+            const body = lines.join('\n');
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100
+            });
+            const existing = comments.find((c) => c.user?.type === 'Bot' && c.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body
+              });
+            }
+
+      - name: Fail job if any check failed
+        if: steps.scope.outputs.ok != 'true' || steps.check.outputs.ok != 'true'
+        run: |
+          echo "Skin CI check failed. See PR comment and logs for details."
+          exit 1

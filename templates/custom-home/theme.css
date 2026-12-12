@@ -1,0 +1,10 @@
+/* Global theme variables for Custom Compact skin */
+:root[data-skin="custom-compact"] {
+  --bg: #0f141a;
+  --panel: #161e27;
+  --panel2: #1e2936;
+  --line: #2a3747;
+  --txt: #edf2f7;
+  --muted: #8b98a9;
+  --accent: #f2c14e;
+}

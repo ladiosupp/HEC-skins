@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hyperex.app/schemas/skin.schema.json",
+  "title": "HEC Skin Manifest (skin.json)",
+  "description": "Manifest schema for HyperExController declarative custom skins (aligned with SkinStore.java & skin.js).",
+  "type": "object",
+  "required": ["id", "name"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,40}$",
+      "not": {
+        "enum": ["default", "light", "oled", "barista", "rose"]
+      },
+      "description": "Unique skin identifier (1-40 ASCII letters, digits, _ or -; cannot collide with built-in IDs: default, light, oled, barista, rose, case-insensitive)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name (Chinese / default)."
+    },
+    "nameEn": {
+      "type": "string",
+      "description": "Optional English display name."
+    },
+    "version": {
+      "type": "string",
+      "description": "Optional semantic version string (e.g. 1.0.0)."
+    },
+    "author": {
+      "type": "string",
+      "description": "Optional skin author name."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional short description of the skin."
+    },
+    "colorScheme": {
+      "type": "string",
+      "enum": ["dark", "light"],
+      "default": "dark",
+      "description": "CSS color-scheme applied to document root."
+    },
+    "themeColor": {
+      "type": "string",
+      "default": "#121418",
+      "description": "Meta theme-color value (hex or CSS color)."
+    },
+    "designW": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 1280,
+      "description": "Design viewport width in px for __hecViewport scaling."
+    },
+    "designH": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 800,
+      "description": "Design viewport height in px for __hecViewport scaling."
+    },
+    "themeCss": {
+      "type": "string",
+      "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.css$)",
+      "description": "Relative path to global theme stylesheet (.css)."
+    },
+    "homeHtml": {
+      "type": "string",
+      "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.html$)",
+      "description": "Relative path to custom home layout fragment (.html). Must not contain scripts, inline event handlers, or dangerous URLs."
+    },
+    "homeCss": {
+      "type": "string",
+      "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.css$)",
+      "description": "Relative path to stylesheet loaded only when homeHtml is active (.css)."
+    },
+    "canvas": {
+      "type": "object",
+      "description": "Optional overrides merged onto DEFAULT_CANVAS (window.HecTheme).",
+      "additionalProperties": false,
+      "properties": {
+        "raw": { "type": "string", "description": "Primary raw cup flow / pressure curve color." },
+        "raw2": { "type": "string", "description": "Secondary raw curve color." },
+        "decaid": { "type": "string", "description": "Decaid reference curve color." },
+        "target": { "type": "string", "description": "Target profile curve color." },
+        "cmd": { "type": "string", "description": "Commanded flow curve color." },
+        "press": { "type": "string", "description": "Pressure curve color." },
+        "press2": { "type": "string", "description": "Secondary pressure curve color." },
+        "mflow": { "type": "string", "description": "Machine flow curve color." },
+        "temp": { "type": "string", "description": "Temperature curve color." },
+        "vec": { "type": "string", "description": "Upward trend vector color." },
+        "vecdn": { "type": "string", "description": "Downward trend vector color." },
+        "weight": { "type": "string", "description": "Weight curve color." },
+        "grid": { "type": "string", "description": "Main chart grid line color." },
+        "axis": { "type": "string", "description": "Main chart axis label color." },
+        "halo": { "type": "string", "description": "Text/label halo background color." },
+        "bandTxt": { "type": "string", "description": "Step band label text color." },
+        "nowLine": { "type": "string", "description": "Current time vertical marker color." },
+        "nowTxt": { "type": "string", "description": "Current time label color." },
+        "stepAltA": { "type": "string", "description": "Alternating step band fill A." },
+        "stepAltB": { "type": "string", "description": "Alternating step band fill B." },
+        "popGrid": { "type": "string", "description": "Popup mini-chart grid color." },
+        "popSplit": { "type": "string", "description": "Popup mini-chart split line color." },
+        "popAxis": { "type": "string", "description": "Popup mini-chart axis color." },
+        "edtGrid": { "type": "string", "description": "Profile editor chart grid color." },
+        "edtSplit": { "type": "string", "description": "Profile editor chart split line color." },
+        "edtHandle": { "type": "string", "description": "Profile editor drag handle fill color." },
+        "edtHandleStroke": { "type": "string", "description": "Profile editor drag handle stroke color." },
+        "replayGrid": { "type": "string", "description": "Replay chart grid color." },
+        "replayAxis": { "type": "string", "description": "Replay chart axis color." },
+        "phasePill": {
+          "type": "object",
+          "description": "Phase badge [background, foreground] color pairs.",
+          "additionalProperties": false,
+          "properties": {
+            "stage1": { "$ref": "#/$defs/colorPair" },
+            "stage2": { "$ref": "#/$defs/colorPair" },
+            "stage3": { "$ref": "#/$defs/colorPair" },
+            "dumping": { "$ref": "#/$defs/colorPair" },
+            "soak": { "$ref": "#/$defs/colorPair" },
+            "idle": { "$ref": "#/$defs/colorPair" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "colorPair": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "string", "description": "Background color" },
+        { "type": "string", "description": "Text color" }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

@@ -1,0 +1,83 @@
+<div class="cc-root">
+  <header class="cc-top">
+    <div class="cc-curve">
+      <button type="button" class="cc-curve-pick" data-hec-action="pick-curve">
+        <span class="cc-label" data-i18n="曲线选择">曲线选择</span>
+        <strong data-hec-bind="curveName">—</strong>
+        <small data-hec-bind="curveTag">—</small>
+      </button>
+      <div class="cc-curve-ops">
+        <button type="button" class="cc-icon" data-hec-action="new-curve" data-i18n-title="新建曲线" title="新建曲线">＋</button>
+        <button type="button" class="cc-icon" data-hec-action="edit-curve" data-i18n-title="编辑曲线" title="编辑曲线">✎</button>
+      </div>
+    </div>
+
+    <div class="cc-dials">
+      <div class="cc-dial">
+        <span class="cc-label" data-i18n="萃取温度">萃取温度</span>
+        <div class="cc-dial-ctrl">
+          <button type="button" class="cc-step" data-hec-action="temp-down">−</button>
+          <button type="button" class="cc-val" data-hec-action="temp-keypad"><span data-hec-bind="targetTemp">92.0</span><small>°C</small></button>
+          <button type="button" class="cc-step" data-hec-action="temp-up">＋</button>
+        </div>
+      </div>
+      <div class="cc-dial cc-dial-weight">
+        <span class="cc-label" data-i18n="萃取液重">萃取液重</span>
+        <div class="cc-dial-ctrl">
+          <button type="button" class="cc-step" data-hec-action="weight-down">−</button>
+          <button type="button" class="cc-val" data-hec-action="weight-keypad"><span data-hec-bind="targetWeight">36.0</span><small>g</small></button>
+          <button type="button" class="cc-step" data-hec-action="weight-up">＋</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc-metrics">
+      <div class="cc-metric">
+        <span class="cc-label" data-i18n="时刻">时刻</span>
+        <b data-hec-bind="time">0:00.0</b>
+        <small data-hec-bind="phase">—</small>
+      </div>
+      <button type="button" class="cc-metric cc-metric-btn" data-hec-action="tare" data-i18n-title="去皮" title="去皮">
+        <span class="cc-label" data-i18n="秤重">秤重</span>
+        <b><span data-hec-bind="weight">—</span><small>g</small></b>
+      </button>
+      <div class="cc-metric">
+        <span class="cc-label" data-i18n="杯流">杯流</span>
+        <b><span data-hec-bind="flow">—</span><small>g/s</small></b>
+      </div>
+      <div class="cc-metric">
+        <span class="cc-label" data-i18n="压力">压力</span>
+        <b><span data-hec-bind="pressure">—</span><small>bar</small></b>
+      </div>
+      <div class="cc-metric">
+        <span class="cc-label" data-i18n="温度">温度</span>
+        <b><span data-hec-bind="temp">—</span><small>°C</small></b>
+      </div>
+    </div>
+  </header>
+
+  <div class="cc-takeover" data-hec-slot="takeover"></div>
+  <main class="cc-charts" data-hec-slot="charts"></main>
+
+  <footer class="cc-bar">
+    <div class="cc-bar-group">
+      <button type="button" class="cc-pill cc-conn" data-hec-action="conn">
+        <span class="cc-dot"></span>
+        <span data-hec-bind="connLabel">—</span>
+      </button>
+      <button type="button" class="cc-pill" data-hec-action="alg-mode" data-hec-show="isHx">
+        <span data-i18n="控制模式">控制模式</span>: <b data-hec-bind="algMode">—</b>
+      </button>
+      <button type="button" class="cc-pill" data-hec-action="grinder" data-hec-show="hasGrinder">
+        <span data-hec-bind="grinderName">磨豆机</span>
+        <b><span data-hec-bind="grinderGap">—</span><small data-hec-bind="grinderUnit">um</small></b>
+      </button>
+    </div>
+    <div class="cc-bar-group">
+      <button type="button" class="cc-btn" data-hec-action="tare" data-i18n="去皮">去皮</button>
+      <button type="button" class="cc-btn" data-hec-action="sleep" data-hec-show="connected"><span data-hec-bind="sleepLabel">休眠</span></button>
+      <button type="button" class="cc-btn" data-hec-action="mode-replay" data-i18n="回放">回放</button>
+      <button type="button" class="cc-btn cc-btn-primary" data-hec-action="settings" data-i18n="设置">设置</button>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,11 @@
+{
+  "id": "rose",
+  "name": "粉紫玻璃",
+  "nameEn": "Rose Glass",
+  "mode": "theme",
+  "colorScheme": "dark",
+  "themeColor": "#170a26",
+  "designWidth": 1280,
+  "designHeight": 800,
+  "themeCss": "theme.css"
+}

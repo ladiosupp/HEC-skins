@@ -1,0 +1,25 @@
+{
+  "id": "custom-compact",
+  "name": "紧凑自定义首页",
+  "nameEn": "Custom Compact",
+  "version": "1.0.0",
+  "author": "HEC Starter Kit",
+  "description": "最小自定义首页模板：包含声明式 home.html、数据绑定、动作按钮与宿主图表插槽。",
+  "colorScheme": "dark",
+  "themeColor": "#0f141a",
+  "designW": 1280,
+  "designH": 800,
+  "themeCss": "theme.css",
+  "homeHtml": "home.html",
+  "homeCss": "home.css",
+  "canvas": {
+    "raw": "#5ce1a8",
+    "target": "#f2c14e",
+    "cmd": "#ef8354",
+    "mflow": "#6ea8fe",
+    "temp": "#f29ca8",
+    "grid": "#1f2937",
+    "axis": "#8b98a9",
+    "halo": "#0f141a"
+  }
+}
