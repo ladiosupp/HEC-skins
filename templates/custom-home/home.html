@@ -72,6 +72,11 @@
         <span data-hec-bind="grinderName">磨豆机</span>
         <b><span data-hec-bind="grinderGap">—</span><small data-hec-bind="grinderUnit">um</small></b>
       </button>
+      <button type="button" class="cc-pill cc-equip" data-hec-action="equip-open">
+        <span class="cc-eq-dot"></span>
+        <span data-hec-bind="equipLabel">开启智萃</span>
+        <b data-hec-bind="equipTool" data-hec-show="hasEquipTool"></b>
+      </button>
     </div>
     <div class="cc-bar-group">
       <button type="button" class="cc-btn" data-hec-action="tare" data-i18n="去皮">去皮</button>

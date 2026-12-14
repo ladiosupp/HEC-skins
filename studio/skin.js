@@ -29,7 +29,8 @@
     }
   };
 
-  const SKINS = {
+  const FORBIDDEN_SKIN_IDS = new Set(['__proto__', 'constructor', 'prototype']);
+  const SKINS = Object.assign(Object.create(null), {
     default: {
       id: 'default', name: '默认暗色', nameEn: 'Dark',
       colorScheme: 'dark', themeColor: '#121418',
@@ -97,11 +98,23 @@
         replayGrid: 'rgba(255,216,248,0.14)', replayAxis: '#d5bce8'
       })
     }
-  };
+  });
 
-  // 安全消毒：禁止皮肤 HTML 执行任何脚本或外链脚本/样式，防触碰 window.HxBridge
-  const BLOCKED_TAGS = new Set(['SCRIPT', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'STYLE', 'META', 'BASE', 'FORM', 'NOSCRIPT', 'TEMPLATE']);
-  const URL_ATTRS = new Set(['href', 'src', 'xlink:href', 'action', 'formaction']);
+  // 安全消毒：禁止皮肤 HTML 执行任何脚本、SVG/MathML/SMIL 绕过或 DOM ID 劫持，防触碰 window.HxBridge
+  const BLOCKED_TAGS = new Set([
+    'SCRIPT', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'STYLE', 'META', 'BASE', 'FORM', 'NOSCRIPT', 'TEMPLATE',
+    'SVG', 'MATH', 'FOREIGNOBJECT', 'SET', 'ANIMATE', 'ANIMATEMOTION', 'ANIMATETRANSFORM', 'USE', 'FEIMAGE'
+  ]);
+  const URL_ATTRS = new Set(['href', 'src', 'xlink:href', 'action', 'formaction', 'poster']);
+
+  function isSafeSkinUrl(raw) {
+    const cleaned = String(raw || '').replace(/[\u0000-\u0020]+/g, '');
+    if (!cleaned) return true;
+    if (/^https?:\/\//i.test(cleaned)) return true;
+    if (cleaned.startsWith('//')) return false;
+    const head = cleaned.split(/[/?#]/)[0];
+    return head.indexOf(':') < 0;
+  }
 
   function sanitizeNode(node) {
     const children = Array.prototype.slice.call(node.childNodes || []);
@@ -115,10 +128,10 @@
         const attrs = Array.prototype.slice.call(ch.attributes || []);
         for (let j = 0; j < attrs.length; j++) {
           const name = attrs[j].name.toLowerCase();
-          const val = String(attrs[j].value || '').trim();
-          if (name.startsWith('on')) {
+          const val = String(attrs[j].value || '');
+          if (name.startsWith('on') || name === 'id' || name === 'srcdoc') {
             ch.removeAttribute(attrs[j].name);
-          } else if (URL_ATTRS.has(name) && /^(javascript|vbscript|data\s*:\s*text\/html)/i.test(val)) {
+          } else if (URL_ATTRS.has(name) && !isSafeSkinUrl(val)) {
             ch.removeAttribute(attrs[j].name);
           }
         }
@@ -186,8 +199,15 @@
   let actionsMap = {};
   let i18nTranslator = null;
   let bindCache = Object.create(null);
+  let cachedBinds = [], cachedShows = [], cachedHides = [];
   let lastState = null;
   let delegated = false;
+  function refreshDomCaches(host) {
+    if (!host) { cachedBinds = []; cachedShows = []; cachedHides = []; return; }
+    cachedBinds = Array.prototype.slice.call(host.querySelectorAll('[data-hec-bind]'));
+    cachedShows = Array.prototype.slice.call(host.querySelectorAll('[data-hec-show]'));
+    cachedHides = Array.prototype.slice.call(host.querySelectorAll('[data-hec-hide]'));
+  }
 
   function mergeCanvas(over) {
     if (!over) return DEFAULT_CANVAS;
@@ -269,6 +289,7 @@
       homeActive = false;
       homeLoadedFor = '';
       bindCache = Object.create(null);
+      refreshDomCaches(null);
       setStylesheet('hecSkinHomeCss', '');
       applyVisibility();
       dispatchHomeLayoutChange();
@@ -298,6 +319,7 @@
         homeActive = true;
         homeLoadedFor = skin.homeHtml;
         bindCache = Object.create(null);
+        refreshDomCaches(host);
         applyI18nToHost(host);
         applyVisibility();
         if (lastState) publish(lastState);
@@ -330,7 +352,8 @@
       'data-hec-extracting': state.extracting ? '1' : '0',
       'data-hec-locked': state.locked ? '1' : '0',
       'data-hec-weight-locked': (state.locked || state.isHx) ? '1' : '0',
-      'data-hec-asleep': state.asleep ? '1' : '0'
+      'data-hec-asleep': state.asleep ? '1' : '0',
+      'data-hec-equip': state.equipOn ? '1' : '0'
     };
     Object.keys(attrs).forEach(function (k) {
       const ck = 'attr:' + k;
@@ -341,11 +364,10 @@
     });
 
     // 文本数据绑定
-    const binds = host.querySelectorAll('[data-hec-bind]');
-    for (let i = 0; i < binds.length; i++) {
-      const el = binds[i];
+    for (let i = 0; i < cachedBinds.length; i++) {
+      const el = cachedBinds[i];
       const key = el.getAttribute('data-hec-bind');
-      if (!(key in state)) continue;
+      if (!Object.prototype.hasOwnProperty.call(state, key)) continue;
       const val = state[key] == null ? '—' : String(state[key]);
       if (el._hecLastVal !== val) {
         el._hecLastVal = val;
@@ -354,22 +376,20 @@
     }
 
     // 显隐绑定
-    const shows = host.querySelectorAll('[data-hec-show]');
-    for (let i = 0; i < shows.length; i++) {
-      const el = shows[i];
+    for (let i = 0; i < cachedShows.length; i++) {
+      const el = cachedShows[i];
       const flag = !!state[el.getAttribute('data-hec-show')];
       if (el.hidden === flag) el.hidden = !flag;
     }
-    const hides = host.querySelectorAll('[data-hec-hide]');
-    for (let i = 0; i < hides.length; i++) {
-      const el = hides[i];
+    for (let i = 0; i < cachedHides.length; i++) {
+      const el = cachedHides[i];
       const flag = !!state[el.getAttribute('data-hec-hide')];
       if (el.hidden !== flag) el.hidden = flag;
     }
   }
 
   function apply(id, persist) {
-    const skin = SKINS[id] || SKINS.default;
+    const skin = (typeof id === 'string' && !FORBIDDEN_SKIN_IDS.has(id) && Object.prototype.hasOwnProperty.call(SKINS, id)) ? SKINS[id] : SKINS.default;
     curId = skin.id;
     const root = document.documentElement;
     root.dataset.skin = skin.id;
@@ -383,7 +403,7 @@
     window.HecTheme = mergeCanvas(skin.canvas);
 
     if (window.__hecViewport && typeof window.__hecViewport.setDesign === 'function') {
-      window.__hecViewport.setDesign(skin.designW || 1280, skin.designH || 800);
+      window.__hecViewport.setDesign(skin.designW || skin.designWidth || 1280, skin.designH || skin.designHeight || 800);
     }
 
     if (persist !== false) {
@@ -408,7 +428,7 @@
       if (!Array.isArray(arr)) return;
       for (let i = 0; i < arr.length; i++) {
         const d = arr[i];
-        if (!d || !d.id || BUILTIN_IDS.has(d.id)) continue;
+        if (!d || typeof d.id !== 'string' || !d.id || BUILTIN_IDS.has(d.id) || FORBIDDEN_SKIN_IDS.has(d.id)) continue;
         SKINS[d.id] = Object.assign({
           colorScheme: 'dark', themeColor: '#121418', designW: 1280, designH: 800,
           themeCss: '', homeHtml: '', homeCss: '', custom: true
@@ -531,13 +551,16 @@
   try {
     saved = localStorage.getItem(STORAGE_KEY) || 'default';
     const pending = localStorage.getItem(BOOT_KEY) || '';
-    if (pending && pending === saved && saved !== 'default') {
-      // 上次启动加载该皮肤未通过安全期，自动回退默认皮肤防锁死
+    const savedSkin = (typeof saved === 'string' && Object.prototype.hasOwnProperty.call(SKINS, saved)) ? SKINS[saved] : null;
+    if (pending && pending === saved && savedSkin && savedSkin.custom) {
+      // 上次启动加载该自定义皮肤未通过安全期，自动回退默认皮肤防锁死
       saved = 'default';
       localStorage.setItem(STORAGE_KEY, 'default');
       localStorage.removeItem(BOOT_KEY);
-    } else if (saved !== 'default') {
+    } else if (savedSkin && savedSkin.custom) {
       localStorage.setItem(BOOT_KEY, saved);
+    } else if (pending) {
+      localStorage.removeItem(BOOT_KEY);
     }
   } catch (_) {}
 

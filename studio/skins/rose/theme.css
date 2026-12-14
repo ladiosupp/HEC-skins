@@ -240,6 +240,33 @@
   border-color: var(--accent-bd);
   color: #fde4f5;
 }
+:root[data-skin="rose"] .crv-dlbtn,
+:root[data-skin="rose"] .crv-pop-share,
+:root[data-skin="rose"] .crv-pop-copy {
+  background: var(--accent-soft);
+  border-color: var(--accent-bd);
+  color: #fde4f5;
+  border-radius: 10px;
+}
+:root[data-skin="rose"] .crv-pop-share.cancel {
+  background: rgba(244, 114, 150, 0.18);
+  border-color: rgba(244, 114, 150, 0.45);
+  color: #fda4af;
+}
+:root[data-skin="rose"] .crv-pop-sharebar {
+  background: rgba(99, 216, 155, 0.10);
+  border-color: rgba(99, 216, 155, 0.36);
+  border-radius: 10px;
+}
+:root[data-skin="rose"] .sum-ref-btn.on {
+  border-color: rgba(99, 216, 155, 0.48);
+  background: rgba(99, 216, 155, 0.14);
+  color: #8fe0b0;
+}
+:root[data-skin="rose"] .gp-card.refracto {
+  border-color: rgba(99, 216, 155, 0.42);
+  background: linear-gradient(180deg, rgba(99, 216, 155, 0.10), rgba(26, 20, 32, 0.94));
+}
 :root[data-skin="rose"] .lrn-x,
 :root[data-skin="rose"] .kp-key,
 :root[data-skin="rose"] .sum-meta-chip {
@@ -249,8 +276,44 @@
   border-radius: 10px;
 }
 :root[data-skin="rose"] .modal-dim,
-:root[data-skin="rose"] .arm-dim {
+:root[data-skin="rose"] .arm-dim,
+:root[data-skin="rose"] #eqBindDim {
   background: rgba(12, 4, 24, 0.62);
+}
+:root[data-skin="rose"] .sb-switch-row {
+  background: var(--bg-input);
+  border-color: var(--glass-border);
+  border-radius: 11px;
+}
+:root[data-skin="rose"] .eq-boot-modal,
+:root[data-skin="rose"] .eq-enroll-modal,
+:root[data-skin="rose"] .eq-list-modal,
+:root[data-skin="rose"] .eq-bind-modal {
+  background: var(--glass-modal);
+  border-color: var(--glass-border-strong);
+  border-radius: 22px;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38), 0 24px 64px rgba(8, 2, 18, 0.66);
+  color: var(--text);
+}
+:root[data-skin="rose"] .eq-top,
+:root[data-skin="rose"] .eq-list-head,
+:root[data-skin="rose"] .eq-bind-head,
+:root[data-skin="rose"] .eq-footer {
+  background: rgba(255, 220, 248, 0.06);
+  border-color: var(--border-soft);
+}
+:root[data-skin="rose"] .eq-pane,
+:root[data-skin="rose"] .eq-live-box,
+:root[data-skin="rose"] .crv-thumb-card,
+:root[data-skin="rose"] .eq-list-card,
+:root[data-skin="rose"] .eq-bind-row {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+}
+:root[data-skin="rose"] .eq-inp {
+  background: var(--bg-input);
+  border-color: var(--glass-border);
+  color: var(--text);
 }
 :root[data-skin="rose"] ::-webkit-scrollbar-thumb {
   background: rgba(255, 216, 248, 0.26);

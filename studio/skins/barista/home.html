@@ -6,6 +6,7 @@
         <div class="br-curve-acts">
           <button type="button" class="br-icbtn" data-hec-action="new-curve" data-i18n-title="新建曲线" title="新建曲线">＋</button>
           <button type="button" class="br-icbtn" data-hec-action="edit-curve" data-i18n-title="编辑曲线" title="编辑曲线">✎</button>
+          <button type="button" class="br-icbtn" data-hec-action="import-curve-share" data-i18n-title="通过分享码下载曲线" title="通过分享码下载曲线">↓</button>
         </div>
       </div>
       <button type="button" class="br-curve-btn" data-hec-action="pick-curve">
@@ -77,11 +78,20 @@
         <b><span data-hec-bind="grinderGap">—</span><small data-hec-bind="grinderUnit">um</small></b>
         <span class="br-muted"><span data-hec-bind="grinderRpm">—</span> rpm</span>
       </button>
+      <div class="br-eq-group">
+        <button type="button" class="br-pill br-eq-main" data-hec-action="equip-open">
+          <span class="br-eq-dot"></span>
+          <span data-hec-bind="equipLabel">开启智萃</span>
+          <span class="br-eq-tool" data-hec-bind="equipTool" data-hec-show="hasEquipTool"></span>
+        </button>
+        <button type="button" class="br-pill br-eq-sw" data-hec-action="equip-toggle" data-i18n-title="点击切换开/关" title="点击切换开/关" aria-label="点击切换开/关"><span class="br-eq-knob"></span></button>
+      </div>
     </div>
     <div class="br-dock-r">
       <button type="button" class="br-btn" data-hec-action="tare" data-i18n="去皮">去皮</button>
       <button type="button" class="br-btn" data-hec-action="sleep" data-hec-show="connected"><span data-hec-bind="sleepLabel">休眠</span></button>
       <button type="button" class="br-btn" data-hec-action="mode-replay" data-i18n="回放">回放</button>
+      <button type="button" class="br-btn" data-hec-action="review-score" data-i18n="评分">评分</button>
       <button type="button" class="br-btn br-btn-accent" data-hec-action="settings" data-i18n="设置">设置</button>
     </div>
   </div>

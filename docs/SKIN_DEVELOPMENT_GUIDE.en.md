@@ -178,9 +178,9 @@ When `homeHtml` is set in `skin.json`, HEC hides the default Control Mode sideba
 
 ### 4.1 Live Data Binding (`data-hec-bind` / `data-hec-show` / `data-hec-hide`)
 
-`publishSkinState()` publishes **30 state keys** (`null`/`undefined` render as `—` in `data-hec-bind`):
+`publishSkinState()` publishes **34 state keys** (`null`/`undefined` render as `—` in `data-hec-bind`):
 
-#### Text Bindings (23 keys for `data-hec-bind="<key>"`)
+#### Text Bindings (25 keys for `data-hec-bind="<key>"`)
 
 | Group | Keys | Description / Example |
 | --- | --- | --- |
@@ -194,11 +194,12 @@ When `homeHtml` is set in `skin.json`, HEC hides the default Control Mode sideba
 | | `weight` / `flow` | Scale weight (g) / cup flow or shot average (g/s) |
 | | `pressure` / `temp` / `mflow` | Pressure (bar) / mix temp (°C) / machine flow (ml/s) |
 | | `trendAng` / `waterMm` | Trend angle (e.g. `12°`) / water level (e.g. `42.5 mm`) |
-| **Grinder** | `grinderName` / `grinderGap` / `grinderUnit` / `grinderRpm` | Grinder name / burr gap / unit (`um`) / RPM |
+| **Grinder & Smart Brew** | `grinderName` / `grinderGap` / `grinderUnit` / `grinderRpm` | Grinder name / burr gap / unit (`um`) / RPM |
+| | `equipLabel` / `equipTool` | Smart Brew toggle label ("Smart Brew On" / "Smart Brew") / active recognized brew tool name |
 
-#### Boolean Visibility (7 keys for `data-hec-show="<key>"` or `data-hec-hide="<key>"`)
+#### Boolean Visibility (9 keys for `data-hec-show="<key>"` or `data-hec-hide="<key>"`)
 
-`isHx`, `extracting`, `locked`, `asleep`, `connected`, `hasGrinder`, `takeover`.
+`isHx`, `extracting`, `locked`, `asleep`, `connected`, `hasGrinder`, `takeover`, `equipOn`, `hasEquipTool`.
 
 ```html
 <!-- Show control mode toggle only in HX mode -->
@@ -208,14 +209,15 @@ When `homeHtml` is set in `skin.json`, HEC hides the default Control Mode sideba
 </button>
 ```
 
-### 4.2 Interactive Actions (`data-hec-action`, 16 total)
+### 4.2 Interactive Actions (`data-hec-action`, 21 total)
 
 | Category | Action Names | Behavior |
 | --- | --- | --- |
-| **Profiles** | `pick-curve` / `new-curve` / `edit-curve` | Open profile picker / create profile / edit active profile |
+| **Profiles** | `pick-curve` / `new-curve` / `edit-curve` / `import-curve-share` | Open profile picker / create profile / edit active profile / download profile by share code |
 | **Temp Dial** | `temp-up` / `temp-down` / `temp-keypad` | Step target temp + / − / open numeric keypad |
 | **Weight Dial** | `weight-up` / `weight-down` / `weight-keypad` | Step target weight + / − / open numeric keypad (locked in HX mode) |
-| **Control & System** | `tare` / `conn` / `alg-mode` / `sleep` / `grinder` / `settings` / `mode-replay` | Tare scale / host address modal / switch control mode / sleep modal / grinder switch / settings / switch to Replay Mode |
+| **Smart Brew** | `equip-open` / `equip-toggle` / `equip-tools` | Enable & open Smart Brew modal / toggle Smart Brew on or off / open brew tool list modal |
+| **Control & System** | `tare` / `conn` / `alg-mode` / `sleep` / `grinder` / `review-score` / `settings` / `mode-replay` | Tare scale / host address modal / switch control mode / sleep modal / grinder switch / review last shot score / settings / switch to Replay Mode |
 
 ### 4.3 Host Composite Slots (`data-hec-slot`, 3 total)
 
@@ -227,7 +229,7 @@ Reparents native host widgets (preserving live Canvas instances and event listen
 | `data-hec-slot="takeover"` | `#takeoverBanner` | Place above charts to display HX takeover banner |
 | `data-hec-slot="grinder"` | `#cardGrinder` | Mounts the full native grinder card |
 
-### 4.4 Root State Attributes (7 attributes on `#skinHome`)
+### 4.4 Root State Attributes (8 attributes on `#skinHome`)
 
 Synced automatically for pure-CSS state styling in `home.css`:
 
@@ -238,6 +240,7 @@ Synced automatically for pure-CSS state styling in `home.css`:
 - `data-hec-locked` (`"1"` / `"0"`)
 - `data-hec-weight-locked` (`"1"` / `"0"`, equals `locked || isHx`)
 - `data-hec-asleep` (`"1"` / `"0"`)
+- `data-hec-equip` (`"1"` / `"0"`, Smart Brew enabled state)
 
 ```css
 #skinHome[data-hec-extracting="1"] .my-timer { color: var(--accent); }
@@ -249,9 +252,9 @@ Synced automatically for pure-CSS state styling in `home.css`:
 
 - **Localization**: Add `data-i18n="<key>"` or `data-i18n-title="<key>"` to static labels; HEC translates them automatically on mount and language switch.
 - **Blocked in `home.html`** (stripped at runtime and rejected by CI):
-  - Tags: `<script>`, `<iframe>`, `<object>`, `<embed>`, `<link>`, `<style>`, `<meta>`, `<base>`, `<form>`, `<noscript>`, `<template>`.
-  - Attributes: any `on*` inline event handler.
-  - URLs: `javascript:`, `vbscript:`, or `data:text/html` in `href`, `src`, `xlink:href`, `action`, `formaction`.
+  - Tags: `<script>`, `<iframe>`, `<object>`, `<embed>`, `<link>`, `<style>`, `<meta>`, `<base>`, `<form>`, `<noscript>`, `<template>`, `<svg>`, `<math>`, `<foreignobject>`, `<set>`, `<animate>`, `<animatemotion>`, `<animatetransform>`, `<use>`, `<feimage>`.
+  - Attributes: any `on*` inline event handler, `id`, `srcdoc`.
+  - URLs: `javascript:`, `vbscript:`, or `data:text/html` in `href`, `src`, `xlink:href`, `action`, `formaction`, `poster`.
 
 > Complete custom home examples: [`studio/skins/barista/home.html`](../studio/skins/barista/home.html) and [`templates/custom-home/`](../templates/custom-home/).
 

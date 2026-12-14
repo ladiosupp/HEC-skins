@@ -178,9 +178,9 @@ my-skin/
 
 ### 4.1 实时数据绑定（`data-hec-bind` / `data-hec-show` / `data-hec-hide`）
 
-宿主 `publishSkinState()` 会持续推送 **30 个状态键**（`null`/`undefined` 在 `data-hec-bind` 中自动渲染为 `—`）：
+宿主 `publishSkinState()` 会持续推送 **34 个状态键**（`null`/`undefined` 在 `data-hec-bind` 中自动渲染为 `—`）：
 
-#### 文本绑定（23 个，用于 `data-hec-bind="<key>"`）
+#### 文本绑定（25 个，用于 `data-hec-bind="<key>"`）
 
 | 分类 | 字段键 | 说明 / 示例 |
 | --- | --- | --- |
@@ -194,11 +194,12 @@ my-skin/
 | | `weight` / `flow` | 秤重（g）/ 杯流或杯末均值（g/s） |
 | | `pressure` / `temp` / `mflow` | 压力（bar）/ 混合温度（°C）/ 机流（ml/s） |
 | | `trendAng` / `waterMm` | 趋势倾角（如 `12°`）/ 水箱水位（如 `42.5 mm`） |
-| **磨豆机** | `grinderName` / `grinderGap` / `grinderUnit` / `grinderRpm` | 磨豆机名称 / 研磨度数值 / 单位（如 `um`）/ 转速 |
+| **磨豆机与智萃** | `grinderName` / `grinderGap` / `grinderUnit` / `grinderRpm` | 磨豆机名称 / 研磨度数值 / 单位（如 `um`）/ 转速 |
+| | `equipLabel` / `equipTool` | 智萃开关文案（「智萃已开启」/「开启智萃」）/ 当前识别的萃取工具名 |
 
-#### 布尔显隐（7 个，用于 `data-hec-show="<key>"` 或 `data-hec-hide="<key>"`）
+#### 布尔显隐（9 个，用于 `data-hec-show="<key>"` 或 `data-hec-hide="<key>"`）
 
-`isHx`、`extracting`、`locked`、`asleep`、`connected`、`hasGrinder`、`takeover`。
+`isHx`、`extracting`、`locked`、`asleep`、`connected`、`hasGrinder`、`takeover`、`equipOn`、`hasEquipTool`。
 
 ```html
 <!-- 仅在 HX 模式下显示控制模式切换按钮 -->
@@ -208,14 +209,15 @@ my-skin/
 </button>
 ```
 
-### 4.2 交互动作（`data-hec-action`，共 16 个）
+### 4.2 交互动作（`data-hec-action`，共 21 个）
 
 | 分类 | 动作名 | 行为说明 |
 | --- | --- | --- |
-| **曲线管理** | `pick-curve` / `new-curve` / `edit-curve` | 打开选曲线弹窗 / 新建曲线 / 编辑当前曲线 |
+| **曲线管理** | `pick-curve` / `new-curve` / `edit-curve` / `import-curve-share` | 打开选曲线弹窗 / 新建曲线 / 编辑当前曲线 / 分享码下载曲线 |
 | **温度拨盘** | `temp-up` / `temp-down` / `temp-keypad` | 目标温度 + / − / 弹出数字键盘 |
 | **液重拨盘** | `weight-up` / `weight-down` / `weight-keypad` | 目标液重 + / − / 弹出数字键盘（HX 模式下自动锁定提示） |
-| **控制与系统** | `tare` / `conn` / `alg-mode` / `sleep` / `grinder` / `settings` / `mode-replay` | 秤去皮 / 连接地址 / 切换控制模式 / 休眠唤醒 / 磨豆机开关 / 打开设置 / 切换回放模式 |
+| **智萃** | `equip-open` / `equip-toggle` / `equip-tools` | 开启并打开智萃弹窗 / 切换智萃开或关 / 打开萃取工具档案列表 |
+| **控制与系统** | `tare` / `conn` / `alg-mode` / `sleep` / `grinder` / `review-score` / `settings` / `mode-replay` | 秤去皮 / 连接地址 / 切换控制模式 / 休眠唤醒 / 磨豆机开关 / 最近杯末评分 / 打开设置 / 切换回放模式 |
 
 ### 4.3 宿主复合插槽（`data-hec-slot`，共 3 个）
 
@@ -227,7 +229,7 @@ my-skin/
 | `data-hec-slot="takeover"` | `#takeoverBanner` | 放在图表上方，显示 HX 接管横幅 |
 | `data-hec-slot="grinder"` | `#cardGrinder` | 需要复用宿主完整磨豆机卡片时使用 |
 
-### 4.4 根状态属性与 CSS 状态联动（共 7 个）
+### 4.4 根状态属性与 CSS 状态联动（共 8 个）
 
 `#skinHome` 根容器会自动同步以下属性，方便 `home.css` 纯 CSS 响应状态变化：
 
@@ -238,6 +240,7 @@ my-skin/
 - `data-hec-locked`（`"1"` / `"0"`）
 - `data-hec-weight-locked`（`"1"` / `"0"`，`locked || isHx`）
 - `data-hec-asleep`（`"1"` / `"0"`）
+- `data-hec-equip`（`"1"` / `"0"`，智萃开关状态）
 
 ```css
 #skinHome[data-hec-extracting="1"] .my-timer { color: var(--accent); }
@@ -249,9 +252,9 @@ my-skin/
 
 - **国际化**：在静态文案节点上添加 `data-i18n="<中文键名>"` 或 `data-i18n-title="<中文键名>"`，挂载与切换语言时自动翻译。
 - **HTML 消毒黑名单**（静默移除，CI 校验直接报错）：
-  - 禁用标签：`<script>`、`<iframe>`、`<object>`、`<embed>`、`<link>`、`<style>`、`<meta>`、`<base>`、`<form>`、`<noscript>`、`<template>`。
-  - 禁用属性：所有 `on*` 事件属性。
-  - 禁用 URL：`href` / `src` / `xlink:href` / `action` / `formaction` 中的 `javascript:`、`vbscript:`、`data:text/html`。
+  - 禁用标签：`<script>`、`<iframe>`、`<object>`、`<embed>`、`<link>`、`<style>`、`<meta>`、`<base>`、`<form>`、`<noscript>`、`<template>`、`<svg>`、`<math>`、`<foreignobject>`、`<set>`、`<animate>`、`<animatemotion>`、`<animatetransform>`、`<use>`、`<feimage>`。
+  - 禁用属性：所有 `on*` 事件属性、`id`、`srcdoc`。
+  - 禁用 URL：`href` / `src` / `xlink:href` / `action` / `formaction` / `poster` 中的 `javascript:`、`vbscript:`、`data:text/html` 等危险协议。
 
 > 完整自定义首页参考：[`studio/skins/barista/home.html`](../studio/skins/barista/home.html) 与起步模板 [`templates/custom-home/`](../templates/custom-home/)。
 

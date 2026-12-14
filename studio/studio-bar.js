@@ -16,15 +16,18 @@
   const MAX_FILES = 60;
   const BLOCKED_TAGS = new Set([
     'script', 'iframe', 'object', 'embed', 'link', 'style',
-    'meta', 'base', 'form', 'noscript', 'template'
+    'meta', 'base', 'form', 'noscript', 'template',
+    'svg', 'math', 'foreignobject', 'set', 'animate',
+    'animatemotion', 'animatetransform', 'use', 'feimage'
   ]);
-  const URL_ATTRS = new Set(['href', 'src', 'xlink:href', 'action', 'formaction']);
+  const URL_ATTRS = new Set(['href', 'src', 'xlink:href', 'action', 'formaction', 'poster']);
   const DANGEROUS_URL_RE = /^(?:javascript|vbscript|data\s*:\s*text\/html)/i;
   const KNOWN_ACTIONS = new Set([
-    'pick-curve', 'new-curve', 'edit-curve',
+    'pick-curve', 'new-curve', 'edit-curve', 'import-curve-share',
     'temp-up', 'temp-down', 'temp-keypad',
     'weight-up', 'weight-down', 'weight-keypad',
-    'tare', 'conn', 'alg-mode', 'sleep', 'grinder', 'settings', 'mode-replay'
+    'equip-open', 'equip-toggle', 'equip-tools',
+    'tare', 'conn', 'alg-mode', 'sleep', 'grinder', 'review-score', 'settings', 'mode-replay'
   ]);
   const KNOWN_SLOTS = new Set(['charts', 'takeover', 'grinder']);
   const KNOWN_STATES = new Set([
@@ -33,7 +36,9 @@
     'time', 'weight', 'flow', 'pressure', 'temp', 'mflow',
     'phase', 'trendAng', 'waterMm', 'sleepLabel',
     'grinderName', 'grinderGap', 'grinderUnit', 'grinderRpm',
-    'isHx', 'extracting', 'locked', 'asleep', 'connected', 'hasGrinder', 'takeover'
+    'equipLabel', 'equipTool',
+    'isHx', 'extracting', 'locked', 'asleep', 'connected', 'hasGrinder', 'takeover',
+    'equipOn', 'hasEquipTool'
   ]);
 
   const MIME_BY_EXT = {

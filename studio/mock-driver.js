@@ -88,7 +88,14 @@
     '已归零': 'Scale Tared',
     '磨豆机选择': 'Grinder Picker',
     '新建/编辑曲线': 'Profile Editor (Mock)',
-    '杯末评分': 'Shot Summary'
+    '杯末评分': 'Shot Summary',
+    '评分': 'Score',
+    '通过分享码下载曲线': 'Download Profile by Share Code',
+    '开启智萃': 'Smart Brew',
+    '智萃已开启': 'Smart Brew On',
+    '点击切换开/关': 'Toggle Smart Brew',
+    'HEC 智萃': 'HEC Smart Brew',
+    '萃取工具档案': 'Brew Tool Profiles'
   };
 
   let lang = INIT_LANG;
@@ -205,7 +212,9 @@
     tareOffset: 0,
     playing: false,
     kpField: 'temp',
-    kpBuf: ''
+    kpBuf: '',
+    equipOn: true,
+    equipTool: '虎鲸手柄'
   };
 
   let toastTimer = 0;
@@ -271,13 +280,17 @@
       grinderGap: String(gr.gap),
       grinderUnit: gr.unit,
       grinderRpm: String(gr.rpm),
+      equipLabel: st.equipOn ? t('智萃已开启') : t('开启智萃'),
+      equipTool: st.equipOn ? st.equipTool : null,
       isHx: st.isHx,
       extracting: isExtracting,
       locked: isExtracting || isAsleep,
       asleep: isAsleep,
       connected: true,
       hasGrinder: true,
-      takeover: isTakeover
+      takeover: isTakeover,
+      equipOn: !!st.equipOn,
+      hasEquipTool: !!(st.equipOn && st.equipTool)
     };
   }
 
@@ -342,6 +355,19 @@
     if (curveTag) {
       curveTag.textContent = snap.curveTag;
       curveTag.className = 'curvetag' + (snap.isHx ? '' : ' plain');
+    }
+
+    const eqRow = document.getElementById('eqSwitchRow');
+    const eqTxt = document.getElementById('eqSwitchTxt');
+    const eqTool = document.getElementById('eqSwitchTool');
+    if (eqRow) {
+      eqRow.classList.toggle('on', snap.equipOn);
+      eqRow.setAttribute('aria-checked', String(snap.equipOn));
+    }
+    if (eqTxt) eqTxt.textContent = snap.equipLabel;
+    if (eqTool) {
+      eqTool.textContent = snap.hasEquipTool ? snap.equipTool : '';
+      eqTool.hidden = !snap.hasEquipTool;
     }
 
     const dialTemp = document.getElementById('dialTemp');
@@ -681,7 +707,7 @@
 
   // ---- Modals (Real DOM structure from index.html CSS) ----
   function closeAllModals() {
-    ['hecDim', 'lrnDim', 'sumDim', 'sumCount', 'edtDim'].forEach(function (id) {
+    ['hecDim', 'lrnDim', 'sumDim', 'sumCount', 'edtDim', 'eqDim'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) { el.hidden = true; el.innerHTML = ''; }
     });
@@ -924,9 +950,9 @@
           '<div class="lrn-sec setgrp">' +
             '<h4>Skin Studio Runtime</h4>' +
             '<div class="lrn-grid">' +
-              '<div class="lrn-card"><div class="k">Mode</div><div class="v good">Zero-Algo</div><div class="s">9 business JS stripped</div></div>' +
+              '<div class="lrn-card"><div class="k">Mode</div><div class="v good">Zero-Algo</div><div class="s">11 business JS stripped</div></div>' +
               '<div class="lrn-card"><div class="k">Viewport DPR</div><div class="v">' + getDpr() + 'x</div><div class="s">' + window.innerWidth + ' × ' + window.innerHeight + '</div></div>' +
-              '<div class="lrn-card"><div class="k">Actions</div><div class="v">16 / 16</div><div class="s">All contract actions wired</div></div>' +
+              '<div class="lrn-card"><div class="k">Actions</div><div class="v">21 / 21</div><div class="s">All contract actions wired</div></div>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -1043,11 +1069,39 @@
     notifyStudioChange();
   }
 
-  // ---- 16 Mock Actions (100% aligned with validate-skin.mjs KNOWN_ACTIONS) ----
+  function openEquipModal() {
+    closeAllModals();
+    st.modal = 'equip';
+    const dim = document.getElementById('eqDim');
+    if (!dim) return;
+    dim.hidden = false;
+    dim.innerHTML =
+      '<div class="modal eq-boot-modal">' +
+        '<div class="eq-top">' +
+          '<div class="eq-top-l"><span class="eq-top-dot"></span><span>' + t('HEC 智萃') + '</span></div>' +
+          '<div class="eq-top-r"><button type="button" class="eq-btn close" data-close="1">✕</button></div>' +
+        '</div>' +
+        '<div class="eq-hero"><div class="sb-hero-glow">' + t('HEC 智萃') + '</div>' +
+          '<div class="eq-hero-sub">' + (lang === 'en' ? 'Mock Smart Brew preview — tool recognized' : '模拟智萃预览 — 已识别萃取工具') + '</div></div>' +
+        '<div class="eq-body">' +
+          '<div class="eq-pane"><div class="eq-pane-hd"><span class="eq-pane-title">' + t('萃取工具档案') + '</span></div>' +
+            '<div class="eq-tool-list"><div class="tool-row-card active"><span class="tool-dot"></span><span class="tool-name">' + st.equipTool + '</span></div></div></div>' +
+          '<div class="eq-pane"><div class="eq-pane-hd"><span class="eq-pane-title">' + (MOCK_PROFILES[st.curveIdx] || MOCK_PROFILES[0]).name + '</span></div>' +
+            '<div class="eq-curve-grid"><div class="crv-thumb-card active"><div class="crv-thumb-hd"><span class="crv-thumb-title">' + (MOCK_PROFILES[st.curveIdx] || MOCK_PROFILES[0]).name + '</span><span class="crv-thumb-badge">Mock</span></div></div></div></div>' +
+        '</div>' +
+      '</div>';
+    dim.onclick = function (e) {
+      if (e.target === dim || e.target.closest('[data-close]')) closeAllModals();
+    };
+    notifyStudioChange();
+  }
+
+  // ---- 21 Mock Actions (100% aligned with validate-skin.mjs KNOWN_ACTIONS) ----
   const ACTIONS = {
     'pick-curve': function () { openCurvePicker(); },
     'new-curve': function () { openEditorModal(true); },
     'edit-curve': function () { openEditorModal(false); },
+    'import-curve-share': function () { showToast(t('通过分享码下载曲线') + ' (Mock)'); },
     'temp-up': function () {
       st.targetTemp = Math.min(100, +(st.targetTemp + 0.5).toFixed(1));
       syncDom();
@@ -1066,6 +1120,16 @@
       syncDom();
     },
     'weight-keypad': function () { openKeypad('weight'); },
+    'equip-open': function () {
+      st.equipOn = true;
+      syncDom();
+      openEquipModal();
+    },
+    'equip-toggle': function () {
+      st.equipOn = !st.equipOn;
+      syncDom();
+    },
+    'equip-tools': function () { openEquipModal(); },
     'tare': function () {
       const isExtracting = st.scene === 'extracting' || st.scene === 'takeover';
       st.tareOffset = isExtracting ? sampleAt(st.playTime).weight : 0;
@@ -1079,6 +1143,7 @@
     },
     'sleep': function () { openSleepModal(); },
     'grinder': function () { openGrinderModal(); },
+    'review-score': function () { openSummaryModal(); },
     'settings': function () { openSettingsModal(); },
     'mode-replay': function () {
       st.controlMode = !st.controlMode;
@@ -1112,6 +1177,9 @@
     on('curveBtn', ACTIONS['pick-curve']);
     on('curveNewBtn', ACTIONS['new-curve']);
     on('curveEditBtn', ACTIONS['edit-curve']);
+    on('curveShareDlBtn', ACTIONS['import-curve-share']);
+    on('eqSwitchTrack', function (e) { e.stopPropagation(); ACTIONS['equip-toggle'](); });
+    on('eqSwitchRow', function (e) { if (e.target.closest('#eqSwitchTrack')) return; ACTIONS['equip-open'](); });
     on('cardGrinder', ACTIONS.grinder);
     on('connBtn', ACTIONS.conn);
     on('algModeBtn', ACTIONS['alg-mode']);
@@ -1229,6 +1297,7 @@
     if (m === 'conn') { openConnModal(); return; }
     if (m === 'grinder') { openGrinderModal(); return; }
     if (m === 'editor') { openEditorModal(false); return; }
+    if (m === 'equip') { openEquipModal(); return; }
   }
 
   function setLang(next) {

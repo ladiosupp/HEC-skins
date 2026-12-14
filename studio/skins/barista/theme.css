@@ -83,3 +83,32 @@
 :root[data-skin="barista"] .sum-meta-chip { background: var(--surface-2); border-color: var(--border-strong); color: var(--fg); }
 :root[data-skin="barista"] .sum-kp { background: #1a1511; border-color: var(--accent-border); }
 :root[data-skin="barista"] .hec-kp-wrap .sum-kp::before { background: #1a1511; border-color: var(--accent-border); }
+:root[data-skin="barista"] .crv-dlbtn,
+:root[data-skin="barista"] .crv-pop-share,
+:root[data-skin="barista"] .crv-pop-copy { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+:root[data-skin="barista"] .crv-pop-share.cancel { background: rgba(242,144,154,.14); border-color: #7c3c44; color: #f2909a; }
+:root[data-skin="barista"] .crv-pop-sharebar { background: rgba(99,216,155,.09); border-color: rgba(99,216,155,.35); }
+:root[data-skin="barista"] .share-dl-input { background: var(--bg-input); border-color: var(--border-strong); color: var(--fg); }
+
+/* 智萃弹窗与控件暖炭对齐 */
+:root[data-skin="barista"] .eq-boot-modal,
+:root[data-skin="barista"] .eq-enroll-modal,
+:root[data-skin="barista"] .eq-list-modal,
+:root[data-skin="barista"] .eq-bind-modal { background: var(--surface); border-color: var(--border-strong); color: var(--fg); }
+:root[data-skin="barista"] .eq-top,
+:root[data-skin="barista"] .eq-list-head,
+:root[data-skin="barista"] .eq-bind-head,
+:root[data-skin="barista"] .eq-footer { background: var(--bg-header); border-color: var(--border); }
+:root[data-skin="barista"] .eq-pane,
+:root[data-skin="barista"] .eq-live-box,
+:root[data-skin="barista"] .crv-thumb-card,
+:root[data-skin="barista"] .eq-list-card,
+:root[data-skin="barista"] .eq-list-bind-it,
+:root[data-skin="barista"] .eq-bind-row { background: var(--surface-2); border-color: var(--border); }
+:root[data-skin="barista"] .tool-row-card,
+:root[data-skin="barista"] .eq-scan-item,
+:root[data-skin="barista"] .eq-slot { background: var(--bg-card); border-color: var(--border); }
+:root[data-skin="barista"] .eq-inp { background: var(--bg-input); border-color: var(--border-strong); color: var(--fg); }
+:root[data-skin="barista"] .eq-btn { background: var(--surface-2); border-color: var(--border-strong); color: var(--fg); }
+:root[data-skin="barista"] .eq-btn.amber,
+:root[data-skin="barista"] .eq-list-addbtn { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
