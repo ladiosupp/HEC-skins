@@ -85,8 +85,63 @@
   border-radius: 16px;
   box-shadow: var(--glass-shadow);
 }
-:root[data-skin="rose"] .dial::before {
-  background: linear-gradient(180deg, #f472b6, rgba(192, 132, 252, 0.15));
+/* 左侧色条改为内嵌圆角胶囊（避开 16px 外圆角裁切），并用 :where 降权避免覆盖状态色条 */
+:where(:root[data-skin="rose"]) .dial::before {
+  left: 3px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f472b6, rgba(192, 132, 252, 0.35));
+}
+:root[data-skin="rose"] .dial.grinder::before { width: 4px; }
+:root[data-skin="rose"] .dial.hxlock::before {
+  background: linear-gradient(180deg, #f87171, rgba(248, 113, 113, 0.42));
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.45);
+}
+:root[data-skin="rose"] .dial.kp-active {
+  border-color: rgba(147, 197, 253, 0.65);
+  box-shadow: var(--glass-shadow), 0 0 0 1px rgba(147, 197, 253, 0.28), 0 0 16px rgba(147, 197, 253, 0.18);
+}
+:root[data-skin="rose"] .dial.kp-active::before {
+  background: linear-gradient(180deg, #93c5fd, rgba(147, 197, 253, 0.45));
+  box-shadow: 0 0 8px rgba(147, 197, 253, 0.50);
+}
+:root[data-skin="rose"] .dial.grinder.is-bound::before {
+  background: linear-gradient(180deg, #6ee7b7, rgba(110, 231, 183, 0.45));
+  box-shadow: 0 0 8px rgba(110, 231, 183, 0.45);
+}
+:root[data-skin="rose"] .dial.grinder.sc-offline::before {
+  background: linear-gradient(180deg, #b4bed0, rgba(180, 190, 208, 0.45));
+}
+:root[data-skin="rose"] .dial.grinder.sc-offline .gr-dot { background: #b4bed0; }
+:root[data-skin="rose"] .dial.grinder.sc-connecting::before {
+  background: linear-gradient(180deg, #60a5fa, rgba(96, 165, 250, 0.48));
+  box-shadow: 0 0 9px rgba(96, 165, 250, 0.60);
+}
+:root[data-skin="rose"] .dial.grinder.sc-ready {
+  border-color: rgba(45, 212, 191, 0.60);
+  box-shadow: var(--glass-shadow), 0 0 0 1px rgba(45, 212, 191, 0.22);
+}
+:root[data-skin="rose"] .dial.grinder.sc-ready::before {
+  background: linear-gradient(180deg, #2dd4bf, rgba(45, 212, 191, 0.48));
+  box-shadow: 0 0 9px rgba(45, 212, 191, 0.58);
+}
+:root[data-skin="rose"] .dial.grinder.sc-nonzero {
+  border-color: rgba(251, 191, 36, 0.50);
+  box-shadow: var(--glass-shadow), 0 0 0 1px rgba(251, 191, 36, 0.18);
+}
+:root[data-skin="rose"] .dial.grinder.sc-nonzero::before {
+  background: linear-gradient(180deg, #fbbf24, rgba(251, 191, 36, 0.48));
+  box-shadow: 0 0 9px rgba(251, 191, 36, 0.52);
+}
+:root[data-skin="rose"] .dial.grinder.is-grinding {
+  border-color: rgba(251, 146, 60, 0.72);
+  box-shadow: var(--glass-shadow), 0 0 0 1px rgba(251, 146, 60, 0.30), 0 0 16px rgba(251, 146, 60, 0.20);
+}
+:root[data-skin="rose"] .dial.grinder.is-grinding::before {
+  background: linear-gradient(180deg, #fb923c, rgba(251, 146, 60, 0.52));
+  box-shadow: 0 0 10px rgba(251, 146, 60, 0.68);
 }
 :root[data-skin="rose"] .card .k,
 :root[data-skin="rose"] .hec-cards .card .k,
@@ -209,6 +264,7 @@
 :root[data-skin="rose"] input[type=text],
 :root[data-skin="rose"] input[type=url],
 :root[data-skin="rose"] input[type=password],
+:root[data-skin="rose"] input[type=number],
 :root[data-skin="rose"] select,
 :root[data-skin="rose"] .curvebtn,
 :root[data-skin="rose"] .connbtn {
@@ -216,6 +272,11 @@
   color: var(--text);
   border-color: var(--glass-border);
   border-radius: 10px;
+}
+:root[data-skin="rose"] .connbtn.ok {
+  background: rgba(99, 216, 155, 0.14);
+  border-color: rgba(99, 216, 155, 0.42);
+  color: #8fe0b0;
 }
 :root[data-skin="rose"] .seg,
 :root[data-skin="rose"] .edt-seg {
@@ -306,15 +367,110 @@
 :root[data-skin="rose"] .eq-live-box,
 :root[data-skin="rose"] .crv-thumb-card,
 :root[data-skin="rose"] .eq-list-card,
-:root[data-skin="rose"] .eq-bind-row {
+:root[data-skin="rose"] .eq-bind-row,
+:root[data-skin="rose"] .eq-ref-bar,
+:root[data-skin="rose"] .eq-sync-row,
+:root[data-skin="rose"] .eq-list-detail {
   background: var(--glass-bg-soft);
   border-color: var(--glass-border);
 }
-:root[data-skin="rose"] .eq-inp {
+:root[data-skin="rose"] .eq-confirm-box {
+  background: var(--glass-modal);
+  border-color: var(--glass-border-strong);
+  border-radius: 18px;
+}
+:root[data-skin="rose"] .eq-confirm-hd {
+  background: rgba(255, 220, 248, 0.06);
+  border-color: var(--border-soft);
+}
+:root[data-skin="rose"] .eq-pg-btn {
   background: var(--bg-input);
   border-color: var(--glass-border);
   color: var(--text);
 }
+:root[data-skin="rose"] .eq-btn.green {
+  background: rgba(99, 216, 155, 0.14);
+  border-color: rgba(99, 216, 155, 0.48);
+  color: #8fe0b0;
+}
+
+/* AI 设置区与报告页（禁 backdrop-filter，防 WebView 合成掉帧） */
+:root[data-skin="rose"] .aigrnd-field input,
+:root[data-skin="rose"] .aigrnd-field select {
+  background: var(--bg-input);
+  border-color: var(--glass-border);
+  color: var(--text);
+  border-radius: 10px;
+}
+:root[data-skin="rose"] .aigrnd-fold,
+:root[data-skin="rose"] .aigrnd-eye {
+  background: rgba(255, 224, 248, 0.12);
+  border-color: var(--glass-border);
+  color: var(--text-sub);
+}
+:root[data-skin="rose"] .ai-card {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+  border-radius: 14px;
+  color: var(--text);
+}
+:root[data-skin="rose"] .sum-rep-btn {
+  background: var(--accent-soft);
+  border-color: var(--accent-bd);
+  color: #fde4f5;
+}
+:root[data-skin="rose"] .rep-top {
+  background: rgba(255, 220, 248, 0.06);
+  border-bottom-color: var(--border-soft);
+}
+:root[data-skin="rose"] .rep-card,
+:root[data-skin="rose"] .rep-kpi,
+:root[data-skin="rose"] .rep-ai-card {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+  border-radius: 14px;
+}
+:root[data-skin="rose"] .rep-tabs {
+  background: var(--bg-input);
+  border-color: var(--glass-border);
+}
+:root[data-skin="rose"] .rep-tab.on {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+:root[data-skin="rose"] .rep-back,
+:root[data-skin="rose"] .rep-ai-in {
+  background: var(--bg-input);
+  border-color: var(--glass-border);
+  color: var(--text);
+}
+:root[data-skin="rose"] .rep-ai-q {
+  background: var(--accent-soft);
+  border-color: var(--accent-bd);
+  color: #fde4f5;
+}
+:root[data-skin="rose"] .rep-chat-msg.u {
+  background: var(--accent-soft);
+  border-color: var(--accent-bd);
+  color: var(--text);
+}
+:root[data-skin="rose"] .rep-chat-msg.a,
+:root[data-skin="rose"] .rep-ai-empty {
+  background: rgba(255, 220, 248, 0.07);
+  border-color: var(--border-soft);
+  color: var(--text-sub);
+}
+:root[data-skin="rose"] .rep-ai-send,
+:root[data-skin="rose"] .rep-ai-btn {
+  background: var(--accent-soft);
+  border-color: var(--accent-bd);
+  color: #fde4f5;
+}
+:root[data-skin="rose"] .rep-kv > div,
+:root[data-skin="rose"] .rep-tbl td {
+  border-bottom-color: var(--border-soft);
+}
+:root[data-skin="rose"] .rep-tbl th { color: var(--text-mute); }
 :root[data-skin="rose"] ::-webkit-scrollbar-thumb {
   background: rgba(255, 216, 248, 0.26);
   border-radius: 999px;

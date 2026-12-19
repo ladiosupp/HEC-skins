@@ -80,7 +80,7 @@
         "type": "string",
         "pattern": "^(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).+$"
       },
-      "description": "Optional list of extra static asset relative paths (fonts, images, SVGs) to be fetched during LAN hot reload."
+      "description": "Optional relative paths of extra static assets (images, fonts) to fetch during LAN hot reload."
     },
     "canvas": {
       "type": "object",
@@ -89,7 +89,7 @@
       "properties": {
         "raw": { "type": "string", "description": "Primary raw cup flow / pressure curve color." },
         "raw2": { "type": "string", "description": "Secondary raw curve color." },
-        "decaid": { "type": "string", "description": "Decaid reference curve color." },
+        "decaid": { "type": "string", "description": "Calculated cup flow (计算杯流 / Decaid) curve color." },
         "target": { "type": "string", "description": "Target profile curve color." },
         "cmd": { "type": "string", "description": "Commanded flow curve color." },
         "press": { "type": "string", "description": "Pressure curve color." },

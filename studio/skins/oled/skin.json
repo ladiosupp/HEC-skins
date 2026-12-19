@@ -5,7 +5,7 @@
   "mode": "theme",
   "colorScheme": "dark",
   "themeColor": "#000000",
-  "designWidth": 1280,
-  "designHeight": 800,
+  "designW": 1280,
+  "designH": 800,
   "themeCss": "theme.css"
 }

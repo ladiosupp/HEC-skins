@@ -76,7 +76,7 @@ my-skin/
 | --- | --- | --- |
 | `raw` | `#63d89b` | 主原始杯流 / 压力曲线 |
 | `raw2` | `#ffffff` | 次原始曲线 |
-| `decaid` | `#c77dff` | Decaid 参考曲线 |
+| `decaid` | `#c77dff` | 计算杯流 / Decaid 参考曲线 |
 | `target` | `#f0c75e` | 目标曲线 |
 | `cmd` | `#e8833a` | 指令流速曲线 |
 | `press` | `#63d89b` | 压力曲线 |
@@ -266,7 +266,7 @@ my-skin/
 
 1. 复制 [`templates/minimal-color/`](../templates/minimal-color/) 或 [`templates/custom-home/`](../templates/custom-home/) 到本地目录。
 2. 打开 [https://studio.hec.fan](https://studio.hec.fan)，拖入或选择本地皮肤目录（支持文件夹热重载）。
-3. 在顶栏切换 **待机 / 萃取中 / 弹窗评分 / 1280×800 / 1920×1080** 实时检查效果。
+3. 在顶栏切换 **待机 / 萃取中 / 接管 / 休眠 / 评分弹窗 / 报告与 AI / 智萃 / 1280×800 / 1920×1080** 实时检查效果。
 4. 点击「导出 ZIP」即可生成可直接导入 HEC App 的皮肤包。
 
 ### 5.2 真机局域网热重载 + 皮肤演示模式（HEC v1.7+）

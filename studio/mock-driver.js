@@ -95,7 +95,27 @@
     '智萃已开启': 'Smart Brew On',
     '点击切换开/关': 'Toggle Smart Brew',
     'HEC 智萃': 'HEC Smart Brew',
-    '萃取工具档案': 'Brew Tool Profiles'
+    '萃取工具档案': 'Brew Tool Profiles',
+    '计算杯流': 'Calc flow',
+    '完整分析报告': 'Full Analysis Report',
+    '返回评分': 'Back',
+    '萃取全览': 'Overview',
+    '阶段与形态': 'Stages',
+    '数据体检': 'Data Health',
+    'AI 深度解读': 'AI Deep Dive',
+    '聊聊风味 & 追问': 'Taste & Follow-up',
+    '发送': 'Send',
+    '共用 DecAid 萃取秤': 'Share DecAid Scale',
+    '蓝牙浓度仪已就绪': 'BLE TDS meter ready',
+    '校准': 'Calibrate',
+    '删除': 'Delete',
+    '已录入萃取工具（每页 6 件）': 'Enrolled Brew Tools (6/page)',
+    'AI 深度研磨分析': 'AI Deep Grind Analysis',
+    '服务商': 'Provider',
+    '思考强度': 'Reasoning',
+    '拉取模型': 'Fetch models',
+    '测试连通性': 'Test connection',
+    '设置': 'Settings'
   };
 
   let lang = INIT_LANG;
@@ -214,7 +234,10 @@
     kpField: 'temp',
     kpBuf: '',
     equipOn: true,
-    equipTool: '虎鲸手柄'
+    equipTool: '虎鲸手柄',
+    grScaleVis: 'ready', // ready | nonzero | offline | grinding
+    repTab: 'overview',
+    repChat: []
   };
 
   let toastTimer = 0;
@@ -260,7 +283,7 @@
       state: stateLabel,
       stateRaw: stateRaw,
       connState: isAsleep ? 'sleep' : 'ok',
-      connLabel: st.connHost,
+      connLabel: isAsleep ? st.connHost : (t('已连接') + ' v0.9.5'),
       algMode: st.isHx ? t('HyperEx 自动') : t('普通 DE1'),
       curveName: prof.name,
       curveTag: prof.tag,
@@ -388,6 +411,10 @@
     if (cardGr) {
       cardGr.hidden = false;
       cardGr.classList.add('is-bound', 'is-electric');
+      cardGr.classList.toggle('sc-ready', st.grScaleVis === 'ready');
+      cardGr.classList.toggle('sc-nonzero', st.grScaleVis === 'nonzero');
+      cardGr.classList.toggle('sc-offline', st.grScaleVis === 'offline');
+      cardGr.classList.toggle('is-grinding', st.grScaleVis === 'grinding');
       const gTitle = document.getElementById('grCardTitle');
       const gGap = document.getElementById('grCardGap');
       const gUnit = document.getElementById('grCardUnit');
@@ -489,7 +516,7 @@
     if (lgFlow) {
       lgFlow.innerHTML =
         '<span class="lg"><i style="background:' + (th.raw || '#63d89b') + '"></i>RAW</span>' +
-        '<span class="lg"><i style="background:' + (th.decaid || '#c77dff') + '"></i>Decaid</span>' +
+        '<span class="lg"><i style="background:' + (th.decaid || '#c77dff') + '"></i>' + t('计算杯流') + '</span>' +
         '<span class="lg dash" style="color:' + (th.target || '#f0c75e') + '"><i></i>Target</span>' +
         '<span class="lg"><i style="background:' + (th.cmd || '#e8833a') + '"></i>Cmd</span>';
     }
@@ -871,14 +898,208 @@
               '<div class="sum-dialfield"><span class="lbl">TDS</span><div class="sum-dial"><span class="dv">9.8</span><small>%</small></div></div>' +
               '<div class="gap"></div>' +
               '<div class="sum-dialfield"><span class="lbl">EY</span><div class="sum-dial"><span class="dv">20.4</span><small>%</small></div></div>' +
+              '<button type="button" class="sum-ref-btn on" title="' + t('蓝牙浓度仪已就绪') + '" aria-label="' + t('蓝牙浓度仪已就绪') + '">' +
+                '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.5C12 2.5 5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5Z"/></svg>' +
+                '<span class="st-dot"></span>' +
+              '</button>' +
             '</div>' +
-            '<button type="button" class="sum-again" data-close="1">' + t('再来一杯') + '</button>' +
+            '<div class="sum-ref-hint">' + t('蓝牙浓度仪已就绪') + '</div>' +
+            '<div class="sum-actrow">' +
+              '<button type="button" class="sum-rep-btn" id="studioOpenRepBtn">' + t('完整分析报告') + '<span class="rep-dot"></span></button>' +
+              '<button type="button" class="sum-again" data-close="1">' + t('再来一杯') + '</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
 
     dim.onclick = function (e) {
+      if (e.target.closest('#studioOpenRepBtn')) { openReportModal('overview'); return; }
       if (e.target === dim || e.target.closest('[data-close]')) closeAllModals();
+    };
+    notifyStudioChange();
+  }
+
+  function buildMockReportSvg() {
+    const th = window.HecTheme || {};
+    const W = 540, H = 185, pL = 32, pR = 12, pT = 18, pB = 22;
+    const pw = W - pL - pR, ph = H - pT - pB;
+    const xOf = function (sec) { return pL + (sec / CURVE_DURATION) * pw; };
+    const yOf = function (v) { return pT + ph - (Math.max(0, Math.min(10, v)) / 10) * ph; };
+    const pathOf = function (key) {
+      return MOCK_CURVE.map(function (p, i) {
+        return (i === 0 ? 'M' : 'L') + xOf(p.t).toFixed(1) + ',' + yOf(p[key]).toFixed(1);
+      }).join('');
+    };
+    let s = '';
+    [[0, 6, 'SOAK', 'rgba(199,125,255,.07)'], [6, 12, 'S1', 'rgba(110,168,254,.08)'], [12, 24, 'S2', 'rgba(245,192,120,.09)'], [24, 32, 'S3', 'rgba(143,224,176,.08)']].forEach(function (b) {
+      const x1 = xOf(b[0]), x2 = xOf(b[1]);
+      s += '<rect x="' + x1.toFixed(1) + '" y="' + pT + '" width="' + (x2 - x1).toFixed(1) + '" height="' + ph + '" fill="' + b[3] + '"/>';
+      s += '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + (pT + 11) + '" text-anchor="middle" fill="' + (th.bandTxt || '#7c8799') + '" font-size="10">' + b[2] + '</text>';
+    });
+    for (let gy = 0; gy <= 9; gy += 3) {
+      const y = yOf(gy);
+      s += '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="' + (th.grid || '#222a38') + '" stroke-width="1"/>';
+      s += '<text x="' + (pL - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="' + (th.axis || '#6f7887') + '" font-size="10">' + gy + '</text>';
+    }
+    s += '<path d="' + pathOf('mflow') + '" fill="none" stroke="' + (th.axis || '#9aa3b2') + '" stroke-width="1.2" stroke-dasharray="3,3" opacity=".75"/>';
+    s += '<path d="' + pathOf('press') + '" fill="none" stroke="' + (th.press || '#8fe0b0') + '" stroke-width="1.8"/>';
+    s += '<path d="' + pathOf('decaid') + '" fill="none" stroke="' + (th.mflow || '#6ea8fe') + '" stroke-width="2.2"/>';
+    s += '<path d="' + pathOf('target') + '" fill="none" stroke="' + (th.cmd || '#f5a442') + '" stroke-width="1.3" stroke-dasharray="4,3" opacity=".85"/>';
+    s += '<circle cx="' + xOf(18).toFixed(1) + '" cy="' + yOf(7.7).toFixed(1) + '" r="3.5" fill="' + (th.temp || '#f2a0aa') + '" stroke="' + (th.halo || '#0d1015') + '" stroke-width="1"/>';
+    [0, 8, 16, 24, 32].forEach(function (tk) {
+      s += '<text x="' + xOf(tk).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" fill="' + (th.axis || '#6f7887') + '" font-size="10">' + tk + 's</text>';
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="rep-svg">' + s + '</svg>';
+  }
+
+  function openReportModal(activeTab) {
+    closeAllModals();
+    st.modal = 'report';
+    if (activeTab) st.repTab = activeTab;
+    const tab = st.repTab || 'overview';
+    if (!st.repChat || !st.repChat.length) {
+      st.repChat = [
+        { role: 'user', content: lang === 'en' ? 'Slightly bright finish, should I grind finer?' : '尾段稍微有点明亮酸质，下一杯要磨细吗？' },
+        { role: 'assistant', content: lang === 'en' ? 'Mock reply: Flow stayed steady around 2.0 g/s with 9.8% TDS. Try 1 click finer or +1°C before changing ratio.' : '模拟回复：主萃流速稳定在 2.0 g/s、TDS 9.8%，建议先细 1 格或升 1°C 微调，无需动粉液比。' }
+      ];
+    }
+    const dim = document.getElementById('sumDim');
+    if (!dim) return;
+    const th = window.HecTheme || {};
+    const prof = MOCK_PROFILES[st.curveIdx] || MOCK_PROFILES[0];
+    const qs = lang === 'en'
+      ? ['Feels slightly bitter on cooling', 'Less body than yesterday', 'How to improve sweetness?']
+      : ['放凉后尾韵有点微苦', '醇厚度比昨天薄一点', '怎么把甜感再拉出来？'];
+
+    let bodyHtml = '';
+    if (tab === 'overview') {
+      bodyHtml =
+        '<div class="rep-grid-main">' +
+          '<div class="rep-col">' +
+            '<div class="rep-card">' +
+              '<div class="rep-card-h"><span>' + t('萃取全览') + ' · 129 pts</span><span class="rep-lg">' +
+                '<i style="background:' + (th.mflow || '#6ea8fe') + '"></i>WF' +
+                '<i style="background:' + (th.press || '#8fe0b0') + '"></i>P' +
+                '<i style="background:' + (th.axis || '#9aa3b2') + '"></i>F' +
+                '<i style="background:' + (th.cmd || '#f5a442') + '"></i>Cmd' +
+              '</span></div>' +
+              buildMockReportSvg() +
+            '</div>' +
+            '<div class="rep-kpis">' +
+              '<div class="rep-kpi"><div class="k">' + (lang === 'en' ? 'Yield / Time' : '总重 / 净时长') + '</div><div class="v">36.1g · 30.2s</div><div class="s">prep 1.8s</div></div>' +
+              '<div class="rep-kpi"><div class="k">' + (lang === 'en' ? 'Resistance Z' : '主水阻 Z') + '</div><div class="v">1.72</div><div class="s">+2.1%</div></div>' +
+              '<div class="rep-kpi"><div class="k">' + (lang === 'en' ? 'Avg Flow / CV' : '主萃均速 / CV') + '</div><div class="v">2.01 g/s</div><div class="s">CV 4.2%</div></div>' +
+              '<div class="rep-kpi"><div class="k">' + (lang === 'en' ? 'Stop / Drip' : '停泵 / 尾滴') + '</div><div class="v">34.8g</div><div class="s">drip +1.3g</div></div>' +
+            '</div>' +
+            '<div class="rep-card">' +
+              '<div class="rep-card-h"><span>' + (lang === 'en' ? 'Local Quick Notes' : '本地规则速诊') + '</span><span class="lrn-pill mute">' + (lang === 'en' ? 'Mock · Offline' : '纯本地 · 模拟') + '</span></div>' +
+              '<ul class="rep-notes">' +
+                '<li>' + (lang === 'en' ? 'Stable main phase pressure ramp with minimal oscillation.' : '主萃阶段压力曲线平稳，无明显通道抖动。') + '</li>' +
+                '<li>' + (lang === 'en' ? 'Cup flow tracked target closely during S2/S3.' : 'S2/S3 阶段杯流贴合目标，尾滴控制正常。') + '</li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+          '<div class="rep-card rep-ai-card">' +
+            '<div class="rep-card-h"><span>✨ ' + t('AI 深度解读') + ' <span class="lrn-pill info rep-ai-tag">' + (lang === 'en' ? 'Mock' : '模拟') + '</span></span>' +
+              '<button type="button" class="rep-ai-btn" id="studioRepGenBtn">' + (lang === 'en' ? 'Regenerate' : '重新生成') + '</button></div>' +
+            '<div class="rep-ai-scroll" id="studioRepScroll">' +
+              '<div class="rep-ai-text">' + (lang === 'en'
+                ? '<b>Summary:</b> Clean, balanced mock extraction (92 pts, TDS 9.8%, EY 20.4%). Main resistance sits right inside the sweet spot.'
+                : '<b>整体评价：</b>这是一杯模拟的均衡萃取（92 分，TDS 9.8%，EY 20.4%），主萃阻力落在目标区间，无明显异常。') + '</div>' +
+              '<div class="rep-ai-chat">' +
+                st.repChat.map(function (cm) {
+                  return '<div class="rep-chat-msg ' + (cm.role === 'user' ? 'u' : 'a') + '">' + cm.content + '</div>';
+                }).join('') +
+              '</div>' +
+              '<div class="rep-ai-qs">' +
+                '<div class="rep-ai-qlb">' + t('聊聊风味 & 追问') + '</div>' +
+                '<div class="rep-ai-qlist">' +
+                  qs.map(function (q) { return '<button type="button" class="rep-ai-q" data-mock-q="' + q + '">' + q + '</button>'; }).join('') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rep-ai-bar">' +
+              '<input type="text" class="rep-ai-in" id="studioRepIn" placeholder="' + (lang === 'en' ? 'Type tasting notes (mock)...' : '输入你喝到的风味或问题（模拟）…') + '">' +
+              '<button type="button" class="rep-ai-send" id="studioRepSend">' + t('发送') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    } else if (tab === 'stages') {
+      bodyHtml =
+        '<div class="rep-grid-2">' +
+          '<div class="rep-card"><div class="rep-card-h"><span>' + (lang === 'en' ? 'Stage Summary' : '阶段概览') + '</span></div>' +
+            '<div class="rep-kv">' +
+              '<div><span>dur / end g</span><b>12.0s / 24.5g</b></div>' +
+              '<div><span>P≥1 / WF≥0.5</span><b>3.2s / 5.4s</b></div>' +
+              '<div><span>WF peak</span><b>2.12 g/s @ 14.2s</b></div>' +
+              '<div><span>plateau P/MF/WF</span><b>7.8 / 2.0 / 1.98</b></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="rep-card"><div class="rep-card-h"><span>' + (lang === 'en' ? 'Stage Metrics' : '阶段明细') + '</span></div>' +
+            '<table class="rep-tbl"><tr><th>Stage</th><th>Dur</th><th>g</th><th>P</th><th>WF</th><th>CV</th></tr>' +
+              '<tr><td>soak</td><td>6.0s</td><td>0.8</td><td>2.1</td><td>0.2</td><td>—</td></tr>' +
+              '<tr><td>stage1</td><td>6.0s</td><td>6.4</td><td>6.8</td><td>1.6</td><td>5.1%</td></tr>' +
+              '<tr><td>stage2</td><td>12.0s</td><td>20.5</td><td>7.7</td><td>2.0</td><td>4.2%</td></tr>' +
+              '<tr><td>stage3</td><td>8.0s</td><td>8.4</td><td>5.5</td><td>1.5</td><td>4.8%</td></tr>' +
+            '</table>' +
+          '</div>' +
+        '</div>';
+    } else {
+      bodyHtml =
+        '<div class="rep-kpis">' +
+          '<div class="rep-kpi"><div class="k">' + (lang === 'en' ? 'Channeling' : '通道 / 裂饼') + '</div><div class="v">1</div><div class="s">2 flips</div></div>' +
+          '<div class="rep-kpi"><div class="k">BLE Bursts</div><div class="v">0</div><div class="s">rxBurst 0</div></div>' +
+          '<div class="rep-kpi"><div class="k">Dropouts (&gt;500ms)</div><div class="v">0</div><div class="s">dtMed 250ms</div></div>' +
+          '<div class="rep-kpi"><div class="k">Scale Jumps</div><div class="v">0</div><div class="s">129 / 129 pts</div></div>' +
+        '</div>';
+    }
+
+    dim.hidden = false;
+    dim.innerHTML =
+      '<div class="modal lrn-modal rep-modal" id="sumModal">' +
+        '<div class="rep-top">' +
+          '<div class="rep-top-l">' +
+            '<button type="button" class="rep-back" id="studioRepBack">← ' + t('返回评分') + '</button>' +
+            '<div class="rep-title-wrap">' +
+              '<div class="rep-title-row"><b>' + t('完整分析报告') + '</b><span class="lrn-pill info">HX Mock</span><span class="lrn-pill ok">92 pts</span></div>' +
+              '<div class="rep-sub">' + prof.name + ' · 30.2s · 18.0g → 36.1g · MT80 185 um</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="rep-tabs">' +
+            [['overview', '萃取全览'], ['stages', '阶段与形态'], ['health', '数据体检']].map(function (it) {
+              return '<button type="button" class="rep-tab' + (tab === it[0] ? ' on' : '') + '" data-mock-rtab="' + it[0] + '">' + t(it[1]) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="rep-body">' + bodyHtml + '</div>' +
+      '</div>';
+
+    dim.onclick = function (e) {
+      if (e.target === dim || e.target.closest('[data-close]')) { closeAllModals(); return; }
+      if (e.target.closest('#studioRepBack')) { openSummaryModal(); return; }
+      const tabBtn = e.target.closest('[data-mock-rtab]');
+      if (tabBtn) { openReportModal(tabBtn.getAttribute('data-mock-rtab')); return; }
+      const qBtn = e.target.closest('[data-mock-q]');
+      if (qBtn) {
+        const q = qBtn.getAttribute('data-mock-q');
+        st.repChat.push({ role: 'user', content: q });
+        st.repChat.push({ role: 'assistant', content: lang === 'en' ? 'Mock preview response (zero algorithm, zero network).' : '模拟追问回复（纯前端静态演示，零算法/零联网）。' });
+        openReportModal('overview');
+        return;
+      }
+      if (e.target.closest('#studioRepSend')) {
+        const inp = document.getElementById('studioRepIn');
+        const txt = inp ? inp.value.trim() : '';
+        if (txt) {
+          st.repChat.push({ role: 'user', content: txt.replace(/[<>]/g, '') });
+          st.repChat.push({ role: 'assistant', content: lang === 'en' ? 'Mock preview response (zero algorithm, zero network).' : '模拟追问回复（纯前端静态演示，零算法/零联网）。' });
+          openReportModal('overview');
+        }
+        return;
+      }
+      if (e.target.closest('#studioRepGenBtn')) {
+        showToast(lang === 'en' ? 'Mock AI report refreshed' : '模拟 AI 报告已刷新');
+      }
     };
     notifyStudioChange();
   }
@@ -948,9 +1169,25 @@
             '</div>' +
           '</div>' +
           '<div class="lrn-sec setgrp">' +
+            '<h4>' + t('AI 深度研磨分析') + '</h4>' +
+            '<div class="aigrnd-form">' +
+              '<div class="setrow">' +
+                '<label class="aigrnd-field"><span>' + t('服务商') + '</span><select><option>OpenAI Compatible</option><option>Ollama (Local)</option></select></label>' +
+                '<label class="aigrnd-field wide"><span>Base URL</span><input type="text" value="https://api.example.com/v1"></label>' +
+              '</div>' +
+              '<div class="setrow">' +
+                '<label class="aigrnd-field"><span>Model</span><input type="text" value="mock-model"><button type="button" class="verbtn">' + t('拉取模型') + '</button></label>' +
+                '<label class="aigrnd-field"><span>Max Tokens</span><input type="number" id="aiGrindMaxTok" value="102400"></label>' +
+                '<label class="aigrnd-field"><span>' + t('思考强度') + '</span><select><option>Default</option><option>low</option><option>medium</option></select></label>' +
+                '<button type="button" class="aigrnd-fold">' + t('设置') + ' ▸</button>' +
+                '<button type="button" class="aigrnd-eye" title="Show/Hide">👁</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lrn-sec setgrp">' +
             '<h4>Skin Studio Runtime</h4>' +
             '<div class="lrn-grid">' +
-              '<div class="lrn-card"><div class="k">Mode</div><div class="v good">Zero-Algo</div><div class="s">11 business JS stripped</div></div>' +
+              '<div class="lrn-card"><div class="k">Mode</div><div class="v good">Zero-Algo</div><div class="s">12 business JS stripped</div></div>' +
               '<div class="lrn-card"><div class="k">Viewport DPR</div><div class="v">' + getDpr() + 'x</div><div class="s">' + window.innerWidth + ' × ' + window.innerHeight + '</div></div>' +
               '<div class="lrn-card"><div class="k">Actions</div><div class="v">21 / 21</div><div class="s">All contract actions wired</div></div>' +
             '</div>' +
@@ -1084,11 +1321,20 @@
         '<div class="eq-hero"><div class="sb-hero-glow">' + t('HEC 智萃') + '</div>' +
           '<div class="eq-hero-sub">' + (lang === 'en' ? 'Mock Smart Brew preview — tool recognized' : '模拟智萃预览 — 已识别萃取工具') + '</div></div>' +
         '<div class="eq-body">' +
-          '<div class="eq-pane"><div class="eq-pane-hd"><span class="eq-pane-title">' + t('萃取工具档案') + '</span></div>' +
-            '<div class="eq-tool-list"><div class="tool-row-card active"><span class="tool-dot"></span><span class="tool-name">' + st.equipTool + '</span></div></div></div>' +
+          '<div class="eq-pane">' +
+            '<div class="eq-pane-hd"><span class="eq-pane-title">' + t('已录入萃取工具（每页 6 件）') + '</span>' +
+              '<div class="eq-pager"><button type="button" class="eq-pg-btn" disabled>‹</button><span>1 / 1</span><button type="button" class="eq-pg-btn" disabled>›</button></div></div>' +
+            '<div class="eq-tool-list">' +
+              '<div class="tool-row-card active"><span class="tool-dot"></span><span class="tool-name">' + st.equipTool + '</span></div>' +
+              '<div class="eq-list-card active"><div><div class="eq-list-name">' + st.equipTool + '</div><div class="eq-list-wt">540.2 g ± 1.5 g</div></div>' +
+                '<div style="display:flex;gap:5px"><button type="button" class="eq-card-act cal">' + t('校准') + '</button><button type="button" class="eq-card-act del">' + t('删除') + '</button></div></div>' +
+            '</div>' +
+            '<button type="button" class="eq-btn green" style="width:100%;padding:7px 10px">' + t('共用 DecAid 萃取秤') + '</button>' +
+          '</div>' +
           '<div class="eq-pane"><div class="eq-pane-hd"><span class="eq-pane-title">' + (MOCK_PROFILES[st.curveIdx] || MOCK_PROFILES[0]).name + '</span></div>' +
             '<div class="eq-curve-grid"><div class="crv-thumb-card active"><div class="crv-thumb-hd"><span class="crv-thumb-title">' + (MOCK_PROFILES[st.curveIdx] || MOCK_PROFILES[0]).name + '</span><span class="crv-thumb-badge">Mock</span></div></div></div></div>' +
         '</div>' +
+        '<div class="eq-footer"><span class="sb-pill">DecAid Scale · Ready</span><span class="eq-delta-pill">+0.40 g</span></div>' +
       '</div>';
     dim.onclick = function (e) {
       if (e.target === dim || e.target.closest('[data-close]')) closeAllModals();
@@ -1180,7 +1426,16 @@
     on('curveShareDlBtn', ACTIONS['import-curve-share']);
     on('eqSwitchTrack', function (e) { e.stopPropagation(); ACTIONS['equip-toggle'](); });
     on('eqSwitchRow', function (e) { if (e.target.closest('#eqSwitchTrack')) return; ACTIONS['equip-open'](); });
-    on('cardGrinder', ACTIONS.grinder);
+    on('cardGrinder', function (e) {
+      if (e.target.closest('#grScaleBarHit')) {
+        const seq = ['ready', 'nonzero', 'offline', 'grinding'];
+        st.grScaleVis = seq[(seq.indexOf(st.grScaleVis) + 1) % seq.length];
+        syncDom();
+        showToast('Scale state: ' + st.grScaleVis);
+        return;
+      }
+      ACTIONS.grinder();
+    });
     on('connBtn', ACTIONS.conn);
     on('algModeBtn', ACTIONS['alg-mode']);
     on('sleepBtn', ACTIONS.sleep);
@@ -1272,6 +1527,13 @@
       openSummaryModal();
       return;
     }
+    if (s === 'modal-report') {
+      st.scene = 'idle';
+      st.tareOffset = 0;
+      syncDom();
+      openReportModal('overview');
+      return;
+    }
     closeAllModals();
     if (s === 'idle' || s === 'extracting' || s === 'takeover' || s === 'sleep') {
       st.scene = s;
@@ -1292,6 +1554,7 @@
     if (m === 'kp' || m === 'modal-kp') { openKeypad('temp'); return; }
     if (m === 'curve' || m === 'pick-curve') { openCurvePicker(); return; }
     if (m === 'summary' || m === 'modal-summary') { openSummaryModal(); return; }
+    if (m === 'report' || m === 'modal-report') { openReportModal('overview'); return; }
     if (m === 'sleep') { openSleepModal(); return; }
     if (m === 'settings') { openSettingsModal(); return; }
     if (m === 'conn') { openConnModal(); return; }

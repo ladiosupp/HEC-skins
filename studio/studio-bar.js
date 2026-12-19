@@ -772,6 +772,9 @@
         '<option value="kp">Keypad</option>' +
         '<option value="curve">Pick Curve</option>' +
         '<option value="summary">Summary</option>' +
+        '<option value="report">Report & AI</option>' +
+        '<option value="equip">Smart Brew</option>' +
+        '<option value="grinder">Grinder</option>' +
         '<option value="sleep">Sleep Confirm</option>' +
         '<option value="settings">Settings</option>' +
       '</select>' +

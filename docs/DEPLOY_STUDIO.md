@@ -7,7 +7,7 @@
 ## 1. 从 `HyperExController` 重新提取 `studio/`
 
 ```powershell
-# 1) 重新提取 UI 壳并剥离全部 9 个业务 JS
+# 1) 重新提取 UI 壳并剥离全部 12 个业务 JS
 node d:/vscode/HyperExController/tools/skin-studio/build-skin-studio.mjs
 
 # 2) 同步覆盖到 HEC-skins/studio/

@@ -104,7 +104,14 @@
 :root[data-skin="barista"] .crv-thumb-card,
 :root[data-skin="barista"] .eq-list-card,
 :root[data-skin="barista"] .eq-list-bind-it,
-:root[data-skin="barista"] .eq-bind-row { background: var(--surface-2); border-color: var(--border); }
+:root[data-skin="barista"] .eq-bind-row,
+:root[data-skin="barista"] .eq-ref-bar,
+:root[data-skin="barista"] .eq-sync-row,
+:root[data-skin="barista"] .eq-list-detail { background: var(--surface-2); border-color: var(--border); }
+:root[data-skin="barista"] .eq-confirm-box { background: var(--surface); border-color: var(--border-strong); }
+:root[data-skin="barista"] .eq-confirm-hd { background: var(--bg-header); border-color: var(--border); }
+:root[data-skin="barista"] .eq-pg-btn { background: var(--bg-input); border-color: var(--border-strong); color: var(--fg); }
+:root[data-skin="barista"] .eq-btn.green { background: rgba(109,227,160,.14); border-color: rgba(109,227,160,.45); color: #8fe0b0; }
 :root[data-skin="barista"] .tool-row-card,
 :root[data-skin="barista"] .eq-scan-item,
 :root[data-skin="barista"] .eq-slot { background: var(--bg-card); border-color: var(--border); }
@@ -112,3 +119,28 @@
 :root[data-skin="barista"] .eq-btn { background: var(--surface-2); border-color: var(--border-strong); color: var(--fg); }
 :root[data-skin="barista"] .eq-btn.amber,
 :root[data-skin="barista"] .eq-list-addbtn { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* AI 设置区与报告页暖炭对齐 */
+:root[data-skin="barista"] .aigrnd-field input,
+:root[data-skin="barista"] .aigrnd-field select { background: var(--bg-input); border-color: var(--border-strong); color: var(--fg); }
+:root[data-skin="barista"] .aigrnd-fold,
+:root[data-skin="barista"] .aigrnd-eye { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-sub); }
+:root[data-skin="barista"] .ai-card { background: var(--surface-2); border-color: var(--border); color: var(--fg); }
+:root[data-skin="barista"] .sum-rep-btn { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+:root[data-skin="barista"] .rep-top { background: var(--bg-header); border-bottom-color: var(--border); }
+:root[data-skin="barista"] .rep-card,
+:root[data-skin="barista"] .rep-kpi,
+:root[data-skin="barista"] .rep-ai-card { background: var(--surface-2); border-color: var(--border); }
+:root[data-skin="barista"] .rep-tabs { background: var(--bg-input); border-color: var(--border-strong); }
+:root[data-skin="barista"] .rep-tab.on { background: var(--accent-bg); color: var(--accent); }
+:root[data-skin="barista"] .rep-back,
+:root[data-skin="barista"] .rep-ai-in { background: var(--bg-input); border-color: var(--border-strong); color: var(--fg); }
+:root[data-skin="barista"] .rep-ai-q { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+:root[data-skin="barista"] .rep-chat-msg.u { background: var(--accent-bg); border-color: var(--accent-border); color: var(--fg); }
+:root[data-skin="barista"] .rep-chat-msg.a,
+:root[data-skin="barista"] .rep-ai-empty { background: var(--bg-card); border-color: var(--border); color: var(--text-sub); }
+:root[data-skin="barista"] .rep-ai-send,
+:root[data-skin="barista"] .rep-ai-btn { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+:root[data-skin="barista"] .rep-kv > div,
+:root[data-skin="barista"] .rep-tbl td { border-bottom-color: var(--border-soft); }
+:root[data-skin="barista"] .rep-tbl th { color: var(--fg-muted); }

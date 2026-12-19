@@ -159,3 +159,20 @@
 #skinHome[data-hec-weight-locked="1"] .cc-dial-weight {
   opacity: 0.55;
 }
+
+.cc-eq-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+  margin-right: 6px;
+}
+
+#skinHome[data-hec-equip="1"] .cc-equip {
+  border-color: #6ea8fe;
+}
+
+#skinHome[data-hec-equip="1"] .cc-eq-dot {
+  background: #5ce1a8;
+}

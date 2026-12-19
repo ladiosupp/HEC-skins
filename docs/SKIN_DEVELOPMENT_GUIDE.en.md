@@ -76,7 +76,7 @@ Associate [`skin.schema.json`](../skin.schema.json) in your editor for autocompl
 | --- | --- | --- |
 | `raw` | `#63d89b` | Primary raw cup flow / pressure curve |
 | `raw2` | `#ffffff` | Secondary raw curve |
-| `decaid` | `#c77dff` | Decaid reference curve |
+| `decaid` | `#c77dff` | Calculated cup flow (Decaid) reference curve |
 | `target` | `#f0c75e` | Target profile curve |
 | `cmd` | `#e8833a` | Commanded flow curve |
 | `press` | `#63d89b` | Pressure curve |
@@ -266,7 +266,7 @@ Synced automatically for pure-CSS state styling in `home.css`:
 
 1. Copy [`templates/minimal-color/`](../templates/minimal-color/) or [`templates/custom-home/`](../templates/custom-home/) to a local folder.
 2. Open [https://studio.hec.fan](https://studio.hec.fan) and drop or pick your skin folder (supports local folder hot reload).
-3. Toggle scenes in the top bar: **Idle / Extracting / Summary Modal / 1280×800 / 1920×1080**.
+3. Toggle scenes in the top bar: **Idle / Extracting / Takeover / Sleep / Summary / Report & AI / Smart Brew / 1280×800 / 1920×1080**.
 4. Click **Export ZIP** to generate a ready-to-import skin package.
 
 ### 5.2 On-Device LAN Hot Reload + Skin Demo Mode (HEC v1.7+)
