@@ -245,10 +245,13 @@
   background: rgba(255, 220, 248, 0.06);
   border-bottom-color: var(--border-soft);
 }
-:root[data-skin="rose"] .lrn-sec.setgrp > h4 {
+:root[data-skin="rose"] .lrn-sec.setgrp > h4,
+:root[data-skin="rose"] .setgrp-hd {
   color: #f9d8ff;
   border-bottom-color: var(--border-soft);
 }
+:root[data-skin="rose"] .setgrp-sum,
+:root[data-skin="rose"] .setgrp-caret { color: var(--text-mute); }
 :root[data-skin="rose"] .ftab,
 :root[data-skin="rose"] .edt-ftab { color: var(--text-mute); border-color: var(--border-soft); }
 :root[data-skin="rose"] .ftab.sel,
@@ -475,3 +478,43 @@
   background: rgba(255, 216, 248, 0.26);
   border-radius: 999px;
 }
+/* AI+ 三态滑块、豆源页与提案卡 */
+:root[data-skin="rose"] .edt-mode-slider { background: var(--bg-input); border-color: var(--glass-border); }
+:root[data-skin="rose"] .edt-ai-banner { background: rgba(56,189,248,.14); border-bottom-color: rgba(56,189,248,.38); color: #e0f4ff; }
+:root[data-skin="rose"] .edt-ai-chip,
+:root[data-skin="rose"] .edt-ai-scrow,
+:root[data-skin="rose"] .edt-ai-note { background: var(--bg-input); border-color: var(--glass-border); color: var(--text); }
+:root[data-skin="rose"] .edt-ai-chip[aria-pressed="true"] { background: rgba(56,189,248,.22); border-color: #38bdf8; color: #e0f4ff; }
+:root[data-skin="rose"] .edt-ai-roast .edt-ai-chip[aria-pressed="true"] { background: rgba(245,192,120,.22); border-color: rgba(245,192,120,.82); color: #ffe2b3; }
+:root[data-skin="rose"] .rep-patch-card { background: rgba(34,20,44,.9); border-color: rgba(96,196,255,.45); }
+:root[data-skin="rose"] .rep-patch-sec { background: var(--accent-soft); border-color: var(--accent-bd); color: #fde4f5; }
+:root[data-skin="rose"] .rep-gate-bar.block { background: rgba(244,63,94,.18); border-color: rgba(244,63,94,.52); color: #ffe4e6; }
+:root[data-skin="rose"] .rep-gate-bar.prefer { background: rgba(245,158,11,.16); border-color: rgba(245,158,11,.46); color: #fef3c7; }
+:root[data-skin="rose"] .rep-tune-bar { background: var(--bg-input); border-color: var(--glass-border); color: var(--text); }
+:root[data-skin="rose"] .rep-rollback-btn { background: var(--accent-soft); border-color: var(--accent-bd); color: #fde4f5; }
+:root[data-skin="rose"] .rep-rollback-btn.emph { background: rgba(153,27,27,.84); border-color: #f87171; color: #fee2e2; }
+:root[data-skin="rose"] .rep-taste-btn { background: var(--bg-input); border-color: var(--glass-border); color: var(--text-mute); }
+:root[data-skin="rose"] .edt-ai-chips { background: rgba(255,220,248,.05); border-color: var(--glass-border); }
+:root[data-skin="rose"] .edt-ai-chips.is-edit { background: rgba(34,20,44,.88); border-color: rgba(56,189,248,.48); }
+:root[data-skin="rose"] .edt-ai-hact,
+:root[data-skin="rose"] .edt-ai-addno { background: var(--accent-soft); border-color: var(--accent-bd); color: #fde4f5; }
+:root[data-skin="rose"] .edt-ai-hact[aria-pressed="true"],
+:root[data-skin="rose"] .edt-ai-hact.done,
+:root[data-skin="rose"] .edt-ai-addok { background: rgba(56,189,248,.22); border-color: #38bdf8; color: #e0f4ff; }
+:root[data-skin="rose"] .edt-ai-addin { background: var(--bg-input); border-color: var(--glass-border); color: var(--text); }
+:root[data-skin="rose"] .edt-bdel-box { background: rgba(34,20,44,.96); border-color: rgba(244,63,94,.55); }
+:root[data-skin="rose"] .edt-bdel-no { background: var(--accent-soft); border-color: var(--accent-bd); color: #fde4f5; }
+/* 实时曲线图 4 类紧凑 I/II 滑块 */
+:root[data-skin="rose"] .cst-group, :root[data-skin="rose"] .cst-lb { color: var(--text-mute); }
+:root[data-skin="rose"] .cst-k { color: var(--text-sub); }
+:root[data-skin="rose"] .cst-sw { background: var(--bg-input); border-color: var(--glass-border); }
+:root[data-skin="rose"] .cst-sw:focus-visible { outline-color: var(--accent); }
+:root[data-skin="rose"] .cst-thumb { background: var(--accent); }
+:root[data-skin="rose"] .cst-opt { color: var(--text-mute); }
+:root[data-skin="rose"] .cst-sw[aria-checked="false"] .cst-i,
+:root[data-skin="rose"] .cst-sw[aria-checked="true"] .cst-ii { color: var(--accent-ink); }
+:root[data-skin="rose"] .opt-seg { background: var(--bg-input); border-color: var(--glass-border); }
+:root[data-skin="rose"] .opt-thumb { background: var(--accent); box-shadow: 0 0 8px rgba(244,114,182,.32); }
+:root[data-skin="rose"] .opt-btn { color: var(--text-mute); }
+:root[data-skin="rose"] .opt-btn:focus-visible { outline-color: var(--accent); }
+:root[data-skin="rose"] .opt-btn[aria-checked="true"] { color: var(--accent-ink); }

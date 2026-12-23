@@ -193,6 +193,14 @@
   border-color: var(--glass-border);
   border-radius: 10px;
 }
+:root[data-skin="oled"] .setgrp-hd { color: var(--text); border-bottom-color: var(--border-soft); }
+:root[data-skin="oled"] .setgrp-sum,
+:root[data-skin="oled"] .setgrp-caret { color: var(--text-mute); }
+:root[data-skin="oled"] .opt-seg { background: var(--bg-input); border-color: var(--glass-border); }
+:root[data-skin="oled"] .opt-thumb { background: var(--accent); box-shadow: 0 0 8px rgba(232,131,58,.28); }
+:root[data-skin="oled"] .opt-btn { color: var(--text-mute); }
+:root[data-skin="oled"] .opt-btn:focus-visible { outline-color: var(--accent); }
+:root[data-skin="oled"] .opt-btn[aria-checked="true"] { color: var(--accent-ink); }
 :root[data-skin="oled"] .eq-boot-modal,
 :root[data-skin="oled"] .eq-enroll-modal,
 :root[data-skin="oled"] .eq-list-modal,
@@ -287,3 +295,29 @@
   border-color: var(--glass-border);
 }
 :root[data-skin="oled"] ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+/* AI+ 三态滑块、豆源页与提案卡 */
+:root[data-skin="oled"] .edt-mode-slider { background: var(--bg-input); border-color: var(--glass-border); }
+:root[data-skin="oled"] .edt-ai-banner { background: rgba(56,189,248,.12); border-bottom-color: rgba(56,189,248,.32); }
+:root[data-skin="oled"] .edt-ai-chip,
+:root[data-skin="oled"] .edt-ai-scrow,
+:root[data-skin="oled"] .edt-ai-note { background: var(--bg-input); border-color: var(--glass-border); }
+:root[data-skin="oled"] .edt-ai-chip[aria-pressed="true"] { background: rgba(56,189,248,.22); border-color: #38bdf8; color: #e0f4ff; }
+:root[data-skin="oled"] .edt-ai-roast .edt-ai-chip[aria-pressed="true"] { background: rgba(245,192,120,.22); border-color: rgba(245,192,120,.82); color: #ffe2b3; }
+:root[data-skin="oled"] .rep-patch-card { background: rgba(14,22,38,.92); border-color: rgba(56,189,248,.42); }
+:root[data-skin="oled"] .rep-patch-sec { background: rgba(255,255,255,.06); border-color: var(--glass-border); }
+:root[data-skin="oled"] .rep-gate-bar.block { background: rgba(244,63,94,.16); border-color: rgba(244,63,94,.5); color: #fecdd3; }
+:root[data-skin="oled"] .rep-gate-bar.prefer { background: rgba(245,158,11,.15); border-color: rgba(245,158,11,.46); color: #fde68a; }
+:root[data-skin="oled"] .rep-tune-bar { background: rgba(255,255,255,.04); border-color: var(--glass-border); color: var(--text); }
+:root[data-skin="oled"] .rep-rollback-btn { background: rgba(255,255,255,.07); border-color: var(--glass-border); color: #dbeafe; }
+:root[data-skin="oled"] .rep-rollback-btn.emph { background: rgba(153,27,27,.82); border-color: #f87171; color: #fee2e2; }
+:root[data-skin="oled"] .rep-taste-btn { background: var(--bg-input); border-color: var(--glass-border); color: var(--text-mute); }
+:root[data-skin="oled"] .edt-ai-chips { background: rgba(255,255,255,.03); border-color: var(--glass-border); }
+:root[data-skin="oled"] .edt-ai-chips.is-edit { background: rgba(14,22,38,.86); border-color: rgba(56,189,248,.45); }
+:root[data-skin="oled"] .edt-ai-hact,
+:root[data-skin="oled"] .edt-ai-addno { background: rgba(255,255,255,.06); border-color: var(--glass-border); color: var(--text); }
+:root[data-skin="oled"] .edt-ai-hact[aria-pressed="true"],
+:root[data-skin="oled"] .edt-ai-hact.done,
+:root[data-skin="oled"] .edt-ai-addok { background: rgba(56,189,248,.22); border-color: #38bdf8; color: #e0f4ff; }
+:root[data-skin="oled"] .edt-ai-addin { background: var(--bg-input); border-color: var(--glass-border); color: var(--text); }
+:root[data-skin="oled"] .edt-bdel-box { background: #10141c; border-color: rgba(239,68,68,.55); }
+:root[data-skin="oled"] .edt-bdel-no { background: rgba(255,255,255,.08); border-color: var(--glass-border); color: var(--text); }
