@@ -12,7 +12,8 @@ import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 
 const ID_PATTERN = /^[a-zA-Z0-9_-]{1,40}$/;
-const RESERVED_IDS = new Set(['default', 'light', 'oled', 'barista', 'rose']);
+const SAFE_REL_PATTERN = /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*$/;
+const RESERVED_IDS = new Set(['default', 'light', 'oled', 'barista', 'rose', '_dev_live']);
 const ALLOWED_EXT = new Set([
   '.json', '.css', '.html', '.svg', '.png', '.jpg', '.jpeg', '.webp',
   '.woff2', '.woff', '.ttf', '.otf'
@@ -63,7 +64,10 @@ function isAllowedExt(p) {
 
 function isSafeRelPath(rel) {
   if (typeof rel !== 'string' || rel.length === 0) return false;
-  if (rel.startsWith('/') || rel.startsWith('\\') || rel.includes('..') || rel.includes('\\')) return false;
+  if (rel.includes('..') || rel.includes('\\') || !SAFE_REL_PATTERN.test(rel)) return false;
+  for (const seg of rel.split('/')) {
+    if (seg === '.' || seg === '..') return false;
+  }
   return true;
 }
 

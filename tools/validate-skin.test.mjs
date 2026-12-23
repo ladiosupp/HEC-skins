@@ -1,0 +1,111 @@
+#!/usr/bin/env node
+// H17: validate-skin.mjs 与 APK SkinStore 导入契约对齐回归（合法样例 + 非法样例 + 规则锁）。
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateSkin } from './validate-skin.mjs';
+
+const toolsDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(toolsDir, '..');
+const reportOf = (p) => {
+  const res = validateSkin(p);
+  return res && res.report ? res.report : res;
+};
+const codesOf = (rep) => (rep.errors || []).map((e) => e.code);
+
+const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'hec-skin-validate-'));
+function makeSkin(name, manifest, files) {
+  const dir = path.join(tmpRoot, name);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'skin.json'), JSON.stringify(manifest, null, 2), 'utf8');
+  for (const [rel, content] of Object.entries(files || {})) {
+    const out = path.join(dir, rel);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, content, 'utf8');
+  }
+  return dir;
+}
+
+try {
+  // 1) Existing legal samples pass.
+  for (const rel of ['skins/minimal-amber', 'skins/custom-compact', 'templates/custom-home', 'templates/minimal-color']) {
+    const rep = reportOf(path.join(rootDir, rel));
+    assert.equal(rep.ok, true, rel + ' should be valid: ' + JSON.stringify(rep.errors));
+  }
+  console.log('[PASS] 1. legal sample/template skins validate');
+
+  // 2) _dev_live id (case-insensitive) rejected like SkinStore.
+  for (const id of ['_dev_live', '_DEV_LIVE']) {
+    const dir = makeSkin('id-' + id, {
+      id, name: 'Reserved', version: '1.0.0', themeCss: 'theme.css',
+    }, { 'theme.css': 'body{}' });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false, id + ' must be rejected');
+    assert.ok(codesOf(rep).includes('RESERVED_ID'), id + ' errors=' + codesOf(rep).join(','));
+  }
+  console.log('[PASS] 2. _dev_live reserved id rejected (case-insensitive)');
+
+  // 3) File names with spaces / non-ASCII rejected (SkinStore SAFE_REL_PATTERN).
+  for (const badName of ['bad file.css', '主题.css']) {
+    const dir = makeSkin('bad-' + encodeURIComponent(badName), {
+      id: 'valid-id-' + Math.random().toString(36).slice(2, 8), name: 'Bad Path', version: '1.0.0', themeCss: 'theme.css',
+    }, { 'theme.css': 'body{}', [badName]: '/*extra*/' });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false, badName + ' must be rejected');
+    assert.ok(codesOf(rep).includes('UNSAFE_PATH'), badName + ' errors=' + codesOf(rep).join(','));
+  }
+  // Declared asset path with spaces / colon / quote is also rejected.
+  for (const badRel of ['bad file.css', 'colon:name.css', 'quote"name.css']) {
+    const dir = makeSkin('bad-declared-' + Math.random().toString(36).slice(2, 8), {
+      id: 'bad-declared', name: 'Bad Declared', version: '1.0.0', themeCss: badRel,
+    }, { 'theme.css': 'body{}' });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false, badRel + ' declared path must be rejected');
+    assert.ok(codesOf(rep).includes('INVALID_ASSET_PATH'), badRel + ' errors=' + codesOf(rep).join(','));
+  }
+  console.log('[PASS] 3. spaces / Chinese / colon / quote paths rejected');
+
+  // 4) Path segment '.' and '..' rejection mirrors SkinStore.isSafeRelPath.
+  for (const badRel of ['a/./b.css', 'a/../b.css', '../x.css', 'a//b.css']) {
+    const dir = makeSkin('seg-' + Math.random().toString(36).slice(2, 8), {
+      id: 'seg-' + Math.random().toString(36).slice(2, 8), name: 'Seg', version: '1.0.0', themeCss: 'theme.css',
+    }, { 'theme.css': 'body{}' });
+    // Validate declared path through manifest field (works even when fs cannot create './' names on Windows).
+    const manifestPath = path.join(dir, 'skin.json');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    manifest.themeCss = badRel;
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest), 'utf8');
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false, badRel + ' must be rejected');
+    assert.ok(codesOf(rep).includes('INVALID_ASSET_PATH'), badRel + ' errors=' + codesOf(rep).join(','));
+  }
+  console.log('[PASS] 4. dot/dotdot/empty path segments rejected');
+
+  // 5) Valid fixture with normal nested path still passes.
+  {
+    const dir = makeSkin('valid-fixture', {
+      id: 'valid-fixture', name: 'Valid Fixture', version: '1.0.0', themeCss: 'assets/theme.css',
+    }, { 'assets/theme.css': 'body{color:#fff}' });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, true, JSON.stringify(rep.errors));
+  }
+  console.log('[PASS] 5. legal fixture with nested path passes');
+
+  // 6) Lock contract against APK SkinStore.java when sibling repo is present.
+  const skinStorePath = path.resolve(rootDir, '..', 'HyperExController', 'app', 'src', 'main', 'java', 'com', 'ladios', 'hxcontroller', 'SkinStore.java');
+  assert.ok(fs.existsSync(skinStorePath), 'SkinStore.java must exist for contract lock');
+  const skinStore = fs.readFileSync(skinStorePath, 'utf8');
+  assert.ok(skinStore.includes('Pattern.compile("^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$")'), 'SkinStore SAFE_REL_PATTERN present');
+  assert.ok(skinStore.includes('DEV_LIVE_ID = "_dev_live"'), 'SkinStore _dev_live reserved');
+  assert.ok(skinStore.includes('RESERVED_IDS.contains(id.toLowerCase(Locale.US)) || DEV_LIVE_ID.equalsIgnoreCase(id)'));
+  const validatorSrc = fs.readFileSync(path.join(toolsDir, 'validate-skin.mjs'), 'utf8');
+  assert.ok(validatorSrc.includes('SAFE_REL_PATTERN = /^[A-Za-z0-9._-]+(\\/[A-Za-z0-9._-]+)*$/;'));
+  assert.ok(validatorSrc.includes("'_dev_live'"));
+  console.log('[PASS] 6. validator contract locked against SkinStore.java');
+
+  console.log('ALL VALIDATE-SKIN H17 CHECKS PASSED');
+} finally {
+  try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch (_) {}
+}
