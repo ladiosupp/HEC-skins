@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // H17: validate-skin.mjs 与 APK SkinStore 导入契约对齐回归（合法样例 + 非法样例 + 规则锁）。
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -104,6 +105,35 @@ try {
   assert.ok(validatorSrc.includes('SAFE_REL_PATTERN = /^[A-Za-z0-9._-]+(\\/[A-Za-z0-9._-]+)*$/;'));
   assert.ok(validatorSrc.includes("'_dev_live'"));
   console.log('[PASS] 6. validator contract locked against SkinStore.java');
+
+  // 7) Early-exit failures keep the { report, normalizedFiles } API contract and yield JSON from the CLI.
+  {
+    const missing = path.join(tmpRoot, 'no-such-dir-xyz');
+    const res = validateSkin(missing);
+    assert.equal(res.report?.ok, false);
+    assert.equal(res.report?.errors?.[0]?.code, 'INPUT_NOT_FOUND');
+    assert.deepEqual(res.normalizedFiles, []);
+
+    const cli = spawnSync(process.execPath, [path.join(toolsDir, 'validate-skin.mjs'), missing], { encoding: 'utf8' });
+    assert.equal(cli.status, 1, 'missing path CLI exit=' + cli.status + ' stderr=' + cli.stderr);
+    assert.equal(JSON.parse(cli.stdout).ok, false);
+    assert.ok(!cli.stderr.includes('TypeError'), 'missing path CLI stderr=' + cli.stderr);
+  }
+
+  {
+    const badZip = path.join(tmpRoot, 'bad.zip');
+    fs.writeFileSync(badZip, 'not a zip', 'utf8');
+    const res = validateSkin(badZip);
+    assert.equal(res.report?.ok, false);
+    assert.equal(res.report?.errors?.[0]?.code, 'ZIP_READ_ERROR');
+    assert.deepEqual(res.normalizedFiles, []);
+
+    const cli = spawnSync(process.execPath, [path.join(toolsDir, 'validate-skin.mjs'), badZip], { encoding: 'utf8' });
+    assert.equal(cli.status, 1, 'bad zip CLI exit=' + cli.status + ' stderr=' + cli.stderr);
+    assert.equal(JSON.parse(cli.stdout).ok, false);
+    assert.ok(!cli.stderr.includes('TypeError'), 'bad zip CLI stderr=' + cli.stderr);
+  }
+  console.log('[PASS] 7. early-exit failures keep report contract and CLI JSON');
 
   console.log('ALL VALIDATE-SKIN H17 CHECKS PASSED');
 } finally {

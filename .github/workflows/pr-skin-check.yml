@@ -96,15 +96,23 @@ jobs:
             V_EXIT=$?
 
             # Verify directory name matches skin.json id
-            MANIFEST_ID=$(node -e "const m=JSON.parse(require('fs').readFileSync('${SKIN_DIR}/skin.json','utf8')); console.log((m.id||'').trim());" 2>/dev/null || echo "")
+            MANIFEST_ID=$(SKIN_DIR="$SKIN_DIR" node -e 'const fs=require("fs"); const m=JSON.parse(fs.readFileSync(process.env.SKIN_DIR+"/skin.json","utf8")); console.log((m.id||"").trim());' 2>/dev/null || echo "")
             if [ "$MANIFEST_ID" != "$id" ]; then
               node -e "
                 const fs=require('fs');
                 const p='ci-out/reports/${id}-validate.json';
-                const r=JSON.parse(fs.readFileSync(p,'utf8'));
-                r.ok=false;
-                r.errors=r.errors||[];
-                r.errors.push({code:'DIR_ID_MISMATCH',message:'目录名 (${id}) 必须与 skin.json 的 id (${MANIFEST_ID}) 一致'});
+                let r=null;
+                try {
+                  const parsed=JSON.parse(fs.readFileSync(p,'utf8'));
+                  if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) r=parsed;
+                } catch {}
+                if (!r) {
+                  r={ok:false,errors:[{code:'VALIDATOR_CRASHED',message:'校验器未产生有效报告'}]};
+                } else {
+                  r.ok=false;
+                  r.errors=Array.isArray(r.errors)?r.errors:[];
+                  r.errors.push({code:'DIR_ID_MISMATCH',message:'目录名与 skin.json 的 id 不一致'});
+                }
                 fs.writeFileSync(p, JSON.stringify(r,null,2));
               "
               V_EXIT=1
@@ -147,6 +155,8 @@ jobs:
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const headRepo = context.payload.pull_request.head.repo.full_name;
             const headSha = context.payload.pull_request.head.sha;
+            const validHeadRepo = typeof headRepo === 'string' && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(headRepo);
+            const safeText = (value) => String(value ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').replace(/@/g, '@\u200b');
 
             const lines = [marker, '## HEC Skin CI 校验报告', ''];
 
@@ -169,8 +179,8 @@ jobs:
                 const v = fs.existsSync(vPath) ? JSON.parse(fs.readFileSync(vPath, 'utf8')) : null;
                 const c = fs.existsSync(cPath) ? JSON.parse(fs.readFileSync(cPath, 'utf8')) : null;
 
-                const name = v?.skin?.name || '-';
-                const ver = v?.skin?.version || '-';
+                const name = safeText(v?.skin?.name || '-');
+                const ver = safeText(v?.skin?.version || '-');
                 const fcnt = v?.stats?.fileCount ?? '-';
                 const bytes = v?.stats?.totalBytes != null ? `${(v.stats.totalBytes / 1024).toFixed(1)} KB` : '-';
                 const vStatus = v?.ok ? '✅ 通过' : '❌ 失败';
@@ -181,15 +191,15 @@ jobs:
                 const sec = [`### \`${id}\``];
                 if (v?.errors?.length) {
                   sec.push('**静态校验错误：**');
-                  for (const e of v.errors) sec.push(`- \`${e.code || 'ERR'}\`: ${e.message}`);
+                  for (const e of v.errors) sec.push(`- \`${e.code || 'ERR'}\`: ${safeText(e.message)}`);
                 }
                 if (v?.warnings?.length) {
                   sec.push('**静态校验警告：**');
-                  for (const w of v.warnings) sec.push(`- \`${w.code || 'WARN'}\`: ${w.message}`);
+                  for (const w of v.warnings) sec.push(`- \`${w.code || 'WARN'}\`: ${safeText(w.message)}`);
                 }
                 if (c?.errors?.length) {
                   sec.push('**无头渲染错误：**');
-                  for (const e of c.errors) sec.push(`- ${e}`);
+                  for (const e of c.errors) sec.push(`- ${safeText(e)}`);
                 }
                 if (c?.shots?.length) {
                   sec.push('**已生成截图（见下方 Artifact）：**');
@@ -198,7 +208,7 @@ jobs:
                   }
                 }
                 for (const previewName of ['preview.png', 'preview.webp', 'preview.jpg']) {
-                  if (fs.existsSync(path.join('skins', id, previewName))) {
+                  if (validHeadRepo && fs.existsSync(path.join('skins', id, previewName))) {
                     const imgUrl = `https://raw.githubusercontent.com/${headRepo}/${headSha}/skins/${id}/${previewName}`;
                     sec.push('', `![${id} preview](${imgUrl})`);
                     break;

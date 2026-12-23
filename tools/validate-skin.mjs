@@ -336,14 +336,20 @@ export function validateSkin(inputPath) {
   const errors = [];
   const warnings = [];
   const absInput = path.resolve(inputPath);
-
-  if (!fs.existsSync(absInput)) {
-    return {
+  const failResult = (code, message) => ({
+    report: {
       ok: false,
       input: absInput,
-      errors: [{ code: 'INPUT_NOT_FOUND', message: `路径不存在: ${absInput}` }],
+      skin: null,
+      stats: null,
+      errors: [{ code, message }],
       warnings
-    };
+    },
+    normalizedFiles: []
+  });
+
+  if (!fs.existsSync(absInput)) {
+    return failResult('INPUT_NOT_FOUND', `路径不存在: ${absInput}`);
   }
 
   const stat = fs.statSync(absInput);
@@ -359,22 +365,12 @@ export function validateSkin(inputPath) {
       inputZipSha256 = sha256Hex(zipBuf);
       rawEntries = readZipEntries(zipBuf);
     } catch (e) {
-      return {
-        ok: false,
-        input: absInput,
-        errors: [{ code: 'ZIP_READ_ERROR', message: e.message }],
-        warnings
-      };
+      return failResult('ZIP_READ_ERROR', e.message);
     }
   } else if (stat.isDirectory()) {
     rawEntries = collectDirEntries(absInput, errors);
   } else {
-    return {
-      ok: false,
-      input: absInput,
-      errors: [{ code: 'INVALID_INPUT', message: '输入必须是皮肤目录或 .zip 文件' }],
-      warnings
-    };
+    return failResult('INVALID_INPUT', '输入必须是皮肤目录或 .zip 文件');
   }
 
   // Filter & validate entries (mirrors SkinStore.importZipStream)
