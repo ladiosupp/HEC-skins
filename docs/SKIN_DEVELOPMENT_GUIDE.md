@@ -35,6 +35,7 @@ my-skin/
 ├── theme.css          # 推荐：全局主题样式（作用于全部页面与弹窗）
 ├── home.html          # 可选：自定义控制首页 HTML 片段（仅 Level 2）
 ├── home.css           # 可选：自定义首页专用样式（仅在 homeHtml 生效时加载）
+├── preview.webp       # 推荐：16:10 在线皮肤封面图（960x600 或 1280x800，≤120KB，兼容 preview.png）
 └── assets/            # 可选：图片、SVG 图标或自定义字体（.webp/.png/.svg/.woff2 等）
     ├── bg.webp
     └── custom-font.woff2
@@ -61,6 +62,7 @@ my-skin/
 | `themeCss` | `string` | 否 | `""` | 全局主题 CSS 相对路径（如 `"theme.css"`） |
 | `homeHtml` | `string` | 否 | `""` | 自定义首页 HTML 相对路径（如 `"home.html"`） |
 | `homeCss` | `string` | 否 | `""` | 自定义首页 CSS 相对路径（如 `"home.css"`） |
+| `preview` | `string` | 否 | 自动探测 `preview.webp` / `preview.png` | 16:10 封面图相对路径（仅限 `.webp`/`.png`，建议 `960×600` 或 `1280×800`、≤120KB，硬上限 512KB），用于 HEC 在线皮肤弹窗展示 |
 | `assets` | `string[]` | 否 | `[]` | **局域网热重载专用**：若皮肤引用了额外字体/图片（如 `["assets/bg.webp"]`），需在此列出相对路径以便热重载一并拉取 |
 | `canvas` | `object` | 否 | `DEFAULT_CANVAS` | 覆盖 Canvas 图表颜色（未填项自动继承默认值） |
 
@@ -317,7 +319,7 @@ node tools/capture-skin.mjs skins/<你的皮肤id> --out screenshots/<你的皮�
 1. Fork [ladiosupp/HEC-skins](https://github.com/ladiosupp/HEC-skins)，将皮肤放入 `skins/<id>/`（目录名必须与 `skin.json` 的 `id` 完全一致）。
 2. 向 `main` 分支提交 PR（**仅修改 `skins/<id>/` 内文件**，改动其他路径会被 CI 自动拦截）。
 3. `PR Skin Check` 工作流会自动执行静态校验与 4 场景无头截图（待机 / 萃取 / 弹窗 / 宽屏），并在 PR 评论区回复报告。
-4. 审核合并至 `main` 后，`Release Online Skins` 自动打包并发布至 `https://dl.hec.fan/skins.json`（含 SHA256 与双通道下载），所有 HEC App 用户可在「在线皮肤」中一键下载。
+4. 审核合并至 `main` 后，`Release Online Skins` 自动打包并发布至 `https://dl.hec.fan/skins.json`（含 SHA256、双通道下载及 `<id>-preview.webp` 封面 `preview` / `previewFallback` URL），所有 HEC App 用户可在「在线皮肤」中一键预览与下载。
 
 ---
 

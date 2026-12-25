@@ -178,6 +178,35 @@ function main() {
 
     const encodedTag = encodeURIComponent(opts.releaseTag);
     const encodedFile = encodeURIComponent(file);
+
+    // Auto-detect preview cover (validated preview field, else preview.webp / preview.png)
+    let previewRel = (report.skin && report.skin.preview) || '';
+    if (!previewRel && typeof meta.preview === 'string' && meta.preview.trim()) {
+      previewRel = meta.preview.trim();
+    }
+    if (!previewRel) {
+      for (const cand of ['preview.webp', 'preview.png']) {
+        if (fs.existsSync(path.join(item.fullPath, cand))) {
+          previewRel = cand;
+          break;
+        }
+      }
+    }
+    let previewFile = null;
+    let previewUrl = null;
+    let previewFallback = null;
+    if (previewRel) {
+      const previewExt = path.extname(previewRel).toLowerCase();
+      const previewSrc = path.join(item.fullPath, previewRel);
+      if ((previewExt === '.webp' || previewExt === '.png') && fs.existsSync(previewSrc)) {
+        previewFile = `${id}-preview${previewExt}`;
+        fs.copyFileSync(previewSrc, path.join(opts.outDir, previewFile));
+        const encodedPreview = encodeURIComponent(previewFile);
+        previewUrl = `${opts.cfOrigin}/file/hec/${encodedTag}/${encodedPreview}`;
+        previewFallback = `https://github.com/${opts.releaseRepo}/releases/download/${encodedTag}/${encodedPreview}`;
+      }
+    }
+
     const entry = {
       id,
       name: String(meta.name || id).trim(),
@@ -192,7 +221,8 @@ function main() {
       size: report.pack.bytes,
       sha256: report.pack.sha256,
       cfUrl: `${opts.cfOrigin}/file/hec/${encodedTag}/${encodedFile}`,
-      githubUrl: `https://github.com/${opts.releaseRepo}/releases/download/${encodedTag}/${encodedFile}`
+      githubUrl: `https://github.com/${opts.releaseRepo}/releases/download/${encodedTag}/${encodedFile}`,
+      ...(previewUrl ? { preview: previewUrl, previewFallback } : {})
     };
     catalog.push(entry);
   }
@@ -215,7 +245,13 @@ function main() {
     outDir: opts.outDir,
     catalogPath: errors.length === 0 ? catalogPath : null,
     count: catalog.length,
-    skins: catalog.map((s) => ({ id: s.id, file: s.file, size: s.size, sha256: s.sha256 })),
+    skins: catalog.map((s) => ({
+      id: s.id,
+      file: s.file,
+      size: s.size,
+      sha256: s.sha256,
+      ...(s.preview ? { previewFile: decodeURIComponent(s.preview.split('/').pop() || '') } : {})
+    })),
     warnings,
     errors
   };

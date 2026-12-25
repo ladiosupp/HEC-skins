@@ -15,7 +15,9 @@
 
 ## 2. `skin.json` 清单与 `canvas` 键
 
-顶层字段：`id`*、`name`*、`nameEn`、`version`、`author`、`description`、`colorScheme` (`dark`|`light`)、`themeColor`、`designW` (默认 `1280`)、`designH` (默认 `800`)、`themeCss`、`homeHtml`、`homeCss`、`canvas`。
+顶层字段：`id`*、`name`*、`nameEn`、`version`、`author`、`description`、`colorScheme` (`dark`|`light`)、`themeColor`、`designW` (默认 `1280`)、`designH` (默认 `800`)、`themeCss`、`homeHtml`、`homeCss`、`preview`、`canvas`。
+
+> **封面规范（在线皮肤弹窗展示）**：建议在皮肤根目录提供 `preview.webp`（兼容 `preview.png`），**16:10 横屏**，建议分辨率 `960×600` 或 `1280×800`，建议体积 **≤ 120 KB**（硬上限 512 KB，仅允许 `.webp`/`.png` 且校验图片文件头）。`skin.json` 可选显式声明 `"preview": "preview.webp"`；未声明时构建器会自动探测根目录 `preview.webp` / `preview.png`，上传为 `<id>-preview.webp`（或 `.png`）资产，并在 `skins.json` 对应条目自动写入 `preview`（`https://dl.hec.fan/file/hec/skins/<id>-preview.webp`）与 `previewFallback`（GitHub Release 备用源）字段。缺失封面时校验器仅输出温和 warning，不阻断旧皮肤。
 
 `canvas` 可选覆盖项（未填项自动继承 `DEFAULT_CANVAS`）：
 - **曲线色（12）**：`raw` `raw2` `decaid` `target` `cmd` `press` `press2` `mflow` `temp` `vec` `vecdn` `weight`

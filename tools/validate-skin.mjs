@@ -21,6 +21,10 @@ const ALLOWED_EXT = new Set([
 const MAX_TOTAL_BYTES = 8 * 1024 * 1024;
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_FILES = 60;
+const PREVIEW_EXT = new Set(['.webp', '.png']);
+const PREVIEW_CANDIDATES = ['preview.webp', 'preview.png'];
+const RECOMMENDED_PREVIEW_BYTES = 120 * 1024;
+const MAX_PREVIEW_BYTES = 512 * 1024;
 
 const BLOCKED_TAGS = new Set([
   'script', 'iframe', 'object', 'embed', 'link', 'style',
@@ -60,6 +64,45 @@ function isAllowedExt(p) {
   const dot = lower.lastIndexOf('.');
   if (dot < 0) return false;
   return ALLOWED_EXT.has(lower.slice(dot));
+}
+
+function isPreviewExt(p) {
+  if (typeof p !== 'string') return false;
+  const lower = p.toLowerCase();
+  const dot = lower.lastIndexOf('.');
+  if (dot < 0) return false;
+  return PREVIEW_EXT.has(lower.slice(dot));
+}
+
+function isValidPreviewImage(buf, relPath) {
+  if (!Buffer.isBuffer(buf)) return false;
+  const lower = relPath.toLowerCase();
+  if (lower.endsWith('.png')) {
+    return buf.length >= 24 &&
+      buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47 &&
+      buf[4] === 0x0d && buf[5] === 0x0a && buf[6] === 0x1a && buf[7] === 0x0a;
+  }
+  if (lower.endsWith('.webp')) {
+    return buf.length >= 16 &&
+      buf.toString('ascii', 0, 4) === 'RIFF' &&
+      buf.toString('ascii', 8, 12) === 'WEBP';
+  }
+  return false;
+}
+
+function validatePreviewAsset(rel, asset, errors, warnings) {
+  if (!isPreviewExt(rel)) {
+    errors.push({ code: 'INVALID_PREVIEW_EXT', path: rel, message: `封面图仅支持 .webp 或 .png（推荐 preview.webp）: ${rel}` });
+    return;
+  }
+  if (asset.size > MAX_PREVIEW_BYTES) {
+    errors.push({ code: 'PREVIEW_TOO_LARGE', path: rel, message: `封面图超过 512KB 上限: ${rel} (${asset.size} bytes)` });
+  } else if (asset.size > RECOMMENDED_PREVIEW_BYTES) {
+    warnings.push({ code: 'PREVIEW_SIZE_RECOMMENDED', path: rel, message: `封面图超过建议体积 120KB: ${rel} (${(asset.size / 1024).toFixed(1)} KB)` });
+  }
+  if (!isValidPreviewImage(asset.data, rel)) {
+    errors.push({ code: 'INVALID_PREVIEW_IMAGE', path: rel, message: `封面图文件头无效或非合法图片（防止伪装脚本）: ${rel}` });
+  }
 }
 
 function isSafeRelPath(rel) {
@@ -501,6 +544,47 @@ export function validateSkin(inputPath) {
         validateHomeHtml(asset.data.toString('utf8'), rel, errors, warnings);
       }
     }
+
+    // Validate optional preview cover (declared meta.preview or root preview.webp / preview.png)
+    const rawPreview = meta.preview;
+    if (rawPreview !== undefined && rawPreview !== null && !(typeof rawPreview === 'string' && rawPreview.trim() === '')) {
+      if (typeof rawPreview !== 'string') {
+        errors.push({ code: 'INVALID_ASSET_FIELD', path: 'preview', message: 'preview 必须是字符串' });
+      } else {
+        const rel = rawPreview.trim();
+        if (!isSafeRelPath(rel)) {
+          errors.push({ code: 'INVALID_ASSET_PATH', path: rel, message: `封面路径不合法 (preview): ${rel}` });
+        } else if (!isPreviewExt(rel)) {
+          errors.push({ code: 'INVALID_PREVIEW_EXT', path: rel, message: `封面图仅支持 .webp 或 .png（推荐 preview.webp）: ${rel}` });
+        } else {
+          const asset = contentMap.get(rel);
+          if (!asset) {
+            errors.push({ code: 'MISSING_ASSET', path: rel, message: `缺少声明的封面文件 (preview): ${rel}` });
+          } else {
+            validatePreviewAsset(rel, asset, errors, warnings);
+            meta._resolvedPreview = rel;
+          }
+        }
+      }
+    } else {
+      let foundPreview = null;
+      for (const cand of PREVIEW_CANDIDATES) {
+        const asset = contentMap.get(cand);
+        if (asset) {
+          foundPreview = { rel: cand, asset };
+          break;
+        }
+      }
+      if (foundPreview) {
+        validatePreviewAsset(foundPreview.rel, foundPreview.asset, errors, warnings);
+        meta._resolvedPreview = foundPreview.rel;
+      } else {
+        warnings.push({
+          code: 'MISSING_PREVIEW',
+          message: '缺少封面图 preview.webp（建议 16:10 横屏 960x600 或 1280x800，≤120KB，兼容 preview.png）'
+        });
+      }
+    }
   }
 
   const normalizedFiles = [...contentMap.entries()].map(([relPath, f]) => ({
@@ -515,7 +599,8 @@ export function validateSkin(inputPath) {
     skin: meta ? {
       id: typeof meta.id === 'string' ? meta.id.trim() : null,
       name: typeof meta.name === 'string' ? meta.name.trim() : null,
-      version: meta.version ?? null
+      version: meta.version ?? null,
+      preview: meta._resolvedPreview || null
     } : null,
     stats: {
       fileCount: count,

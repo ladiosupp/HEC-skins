@@ -74,6 +74,11 @@
       "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.css$)",
       "description": "Relative path to stylesheet loaded only when homeHtml is active (.css)."
     },
+    "preview": {
+      "type": "string",
+      "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.(?:webp|png))$",
+      "description": "Optional relative path to a 16:10 cover preview image (.webp recommended, .png supported; 960x600 or 1280x800, recommended <=120KB, max 512KB) used in HEC's online skin catalog."
+    },
     "assets": {
       "type": "array",
       "items": {

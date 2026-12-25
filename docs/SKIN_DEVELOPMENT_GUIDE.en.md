@@ -35,6 +35,7 @@ my-skin/
 ├── theme.css          # Recommended: global theme styles (all views & modals)
 ├── home.html          # Optional: custom Control Mode HTML fragment (Level 2)
 ├── home.css           # Optional: styles loaded only while homeHtml is active
+├── preview.webp       # Recommended: 16:10 catalog cover (960x600 or 1280x800, <=120KB; preview.png also supported)
 └── assets/            # Optional: images, SVGs, or custom fonts (.webp/.png/.svg/.woff2, etc.)
     ├── bg.webp
     └── custom-font.woff2
@@ -61,6 +62,7 @@ Associate [`skin.schema.json`](../skin.schema.json) in your editor for autocompl
 | `themeCss` | `string` | No | `""` | Relative path to global stylesheet (e.g. `"theme.css"`) |
 | `homeHtml` | `string` | No | `""` | Relative path to custom home HTML fragment (e.g. `"home.html"`) |
 | `homeCss` | `string` | No | `""` | Relative path to custom home stylesheet (e.g. `"home.css"`) |
+| `preview` | `string` | No | auto-detect `preview.webp` / `preview.png` | Relative path to 16:10 cover image (`.webp`/`.png` only; recommended `960×600` or `1280×800`, ≤120KB, max 512KB), shown in HEC's online skin catalog |
 | `assets` | `string[]` | No | `[]` | **For LAN Hot Reload**: list extra static asset relative paths (e.g. `["assets/bg.webp"]`) so LAN reload fetches them alongside CSS/HTML |
 | `canvas` | `object` | No | `DEFAULT_CANVAS` | Partial overrides merged onto `DEFAULT_CANVAS` (`window.HecTheme`) |
 
@@ -317,7 +319,7 @@ node tools/capture-skin.mjs skins/<your-skin-id> --out screenshots/<your-skin-id
 1. Fork [ladiosupp/HEC-skins](https://github.com/ladiosupp/HEC-skins) and place your skin under `skins/<id>/` (folder name must exactly match `id` in `skin.json`).
 2. Open a Pull Request targeting `main` (**modify only files inside `skins/<id>/`**; changes elsewhere are blocked by CI).
 3. `PR Skin Check` runs static validation plus 4-scenario headless Chromium screenshots (idle / extracting / summary / widescreen) and posts a report comment on the PR.
-4. Once merged to `main`, `Release Online Skins` automatically builds and publishes to `https://dl.hec.fan/skins.json` (with SHA256 verification and dual CF/GitHub links) for one-tap installation inside HEC App.
+4. Once merged to `main`, `Release Online Skins` automatically builds and publishes to `https://dl.hec.fan/skins.json` (with SHA256 verification, dual CF/GitHub links, and `<id>-preview.webp` `preview` / `previewFallback` URLs) for one-tap preview and installation inside HEC App.
 
 ---
 

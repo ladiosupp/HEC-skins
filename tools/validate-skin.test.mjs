@@ -135,6 +135,81 @@ try {
   }
   console.log('[PASS] 7. early-exit failures keep report contract and CLI JSON');
 
+  // 8) Preview cover contract checks: legal webp/png, missing warning, disguised script, bad ext, size caps.
+  const validPng = Buffer.from([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+    0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+    0x00, 0x00, 0x03, 0xc0, 0x00, 0x00, 0x02, 0x58
+  ]);
+  const validWebp = Buffer.concat([
+    Buffer.from('RIFF', 'ascii'),
+    Buffer.alloc(4),
+    Buffer.from('WEBP', 'ascii'),
+    Buffer.from('VP8 ', 'ascii'),
+    Buffer.alloc(12)
+  ]);
+  {
+    const dir = makeSkin('prev-missing', {
+      id: 'prev-missing', name: 'No Preview', version: '1.0.0', themeCss: 'theme.css'
+    }, { 'theme.css': 'body{}' });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, true, 'missing preview should not block validation');
+    assert.ok((rep.warnings || []).some((w) => w.code === 'MISSING_PREVIEW'), 'expected MISSING_PREVIEW warning');
+    assert.equal(rep.skin.preview, null);
+  }
+  {
+    const dir = makeSkin('prev-webp', {
+      id: 'prev-webp', name: 'With WebP', version: '1.0.0', themeCss: 'theme.css', preview: 'preview.webp'
+    }, { 'theme.css': 'body{}', 'preview.webp': validWebp });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, true, JSON.stringify(rep.errors));
+    assert.equal(rep.skin.preview, 'preview.webp');
+    assert.ok(!(rep.warnings || []).some((w) => w.code === 'MISSING_PREVIEW'));
+  }
+  {
+    const dir = makeSkin('prev-auto-png', {
+      id: 'prev-auto-png', name: 'Auto PNG', version: '1.0.0', themeCss: 'theme.css'
+    }, { 'theme.css': 'body{}', 'preview.png': validPng });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, true, JSON.stringify(rep.errors));
+    assert.equal(rep.skin.preview, 'preview.png');
+  }
+  {
+    const dir = makeSkin('prev-fake', {
+      id: 'prev-fake', name: 'Fake WebP', version: '1.0.0', themeCss: 'theme.css'
+    }, { 'theme.css': 'body{}', 'preview.webp': '<script>alert(1)</script>' });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false);
+    assert.ok(codesOf(rep).includes('INVALID_PREVIEW_IMAGE'), 'errors=' + codesOf(rep).join(','));
+  }
+  {
+    const dir = makeSkin('prev-bad-ext', {
+      id: 'prev-bad-ext', name: 'Bad Ext', version: '1.0.0', themeCss: 'theme.css', preview: 'preview.svg'
+    }, { 'theme.css': 'body{}', 'preview.svg': '<svg></svg>' });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false);
+    assert.ok(codesOf(rep).includes('INVALID_PREVIEW_EXT'), 'errors=' + codesOf(rep).join(','));
+  }
+  {
+    const warnBuf = Buffer.concat([validWebp, Buffer.alloc(130 * 1024)]);
+    const dir = makeSkin('prev-warn-size', {
+      id: 'prev-warn-size', name: 'Warn Size', version: '1.0.0', themeCss: 'theme.css'
+    }, { 'theme.css': 'body{}', 'preview.webp': warnBuf });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, true, JSON.stringify(rep.errors));
+    assert.ok((rep.warnings || []).some((w) => w.code === 'PREVIEW_SIZE_RECOMMENDED'));
+  }
+  {
+    const hugeBuf = Buffer.concat([validWebp, Buffer.alloc(520 * 1024)]);
+    const dir = makeSkin('prev-too-big', {
+      id: 'prev-too-big', name: 'Too Big', version: '1.0.0', themeCss: 'theme.css'
+    }, { 'theme.css': 'body{}', 'preview.webp': hugeBuf });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false);
+    assert.ok(codesOf(rep).includes('PREVIEW_TOO_LARGE'), 'errors=' + codesOf(rep).join(','));
+  }
+  console.log('[PASS] 8. preview cover validation (valid, missing warning, fake header, bad ext, size caps)');
+
   console.log('ALL VALIDATE-SKIN H17 CHECKS PASSED');
 } finally {
   try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch (_) {}

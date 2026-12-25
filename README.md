@@ -34,6 +34,7 @@ HyperExController（HEC）声明式皮肤的公开开发套件、在线工作台
 - **目录范围**：PR 仅允许新增或修改 `skins/<id>/` 内的文件，禁止改动仓库其他路径（CI 会自动拦截）。
 - **命名一致**：目录名 `<id>` 必须与 `skins/<id>/skin.json` 中的 `id` 字段完全一致。
 - **安全与体积限制**（与 HEC 客户端 `SkinStore.java` 严格对齐）：
+  - 推荐在皮肤根目录附带 `preview.webp`（16:10 横屏，建议 `960×600` 或 `1280×800`、≤ **120 KB**，硬上限 **512 KB**，兼容 `preview.png`），供 HEC 在线皮肤弹窗展示；缺失封面仅给 warning 不阻断旧皮肤。
   - 仅允许声明式静态资源：`.json` `.css` `.html` `.svg` `.png` `.jpg` `.jpeg` `.webp` `.woff2` `.woff` `.ttf` `.otf`（**严禁 `.js` / `.mjs`**）。
   - 单文件 ≤ **2 MB**，总大小 ≤ **8 MB**，文件数 ≤ **60**。
   - `home.html` 禁止 `<script>`、`<iframe>`、`on*` 事件属性及危险 URL（详见 [docs/SKIN_CONTRACT.md](docs/SKIN_CONTRACT.md)）。
