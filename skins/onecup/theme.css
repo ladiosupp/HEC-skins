@@ -13,9 +13,9 @@
   --border: rgba(18,51,75,.14);
   --border-soft: rgba(18,51,75,.09);
   --text: #082c46;
-  --text-sub: #2d4c63;
-  --text-mute: #526f87;
-  --text-dim: #7f94a3;
+  --text-sub: #1c3f59;
+  --text-mute: #33536b;
+  --text-dim: #4c6a80;
   --btn-bg: #f1eee6;
   --btn-fg: #082c46;
   --accent: #e88e5d;
@@ -611,3 +611,124 @@
 /* OneCup 顶栏白瓷微调 */
 :root header { background: #faf9f5; border-bottom-color: rgba(18,51,75,.12); box-shadow: none; }
 :root .sum-again { color: #082c46; }
+
+/* 控制中心 / 学习中心 / 记得饮咖 / 在线皮肤弹窗 高对比度修复 (v1.0.1) */
+:root .rawtoggle,
+:root .lrn-toggles-grid .rawtoggle,
+:root .lrn-send-toggle { color: #082c46; font-weight: 500; }
+:root .rawtoggle input:checked + .sw { background: #d9773b; border-color: #c8662a; }
+:root .rawtoggle input:checked + .sw::after { background: #ffffff; }
+:root .keepLb,
+:root .widthctl,
+:root .cst-group,
+:root .cst-lb,
+:root .aigrnd-field,
+:root .verkv,
+:root .srcrow,
+:root .lrn-row .lbl,
+:root .tdsrow .lbl,
+:root .lrn-sec > h4,
+:root .lrn-note,
+:root .lrn-empty,
+:root .lrn-head .src,
+:root .modal .why,
+:root .modal-foot { color: #1e3f58; }
+:root .cst-k,
+:root .verkv b,
+:root .widthctl b { color: #082c46; }
+:root .setgrp-hd,
+:root .lrn-sec.setgrp > h4 { color: #082c46; border-bottom-color: rgba(18,51,75,.16); background: transparent; border-radius: 0; }
+:root .setgrp-sum,
+:root .setgrp-caret { color: #33536b; }
+:root .cst-sw { background: #e3dfd6; border-color: rgba(18,51,75,.20); }
+:root .cst-thumb { background: #f5a77c; }
+:root .cst-opt,
+:root .opt-btn { color: #244660; background: transparent; }
+:root .cst-sw[aria-checked="false"] .cst-i,
+:root .cst-sw[aria-checked="true"] .cst-ii { color: #082c46; }
+:root .opt-seg { background: #ebe8e0; border-color: rgba(18,51,75,.18); }
+:root .opt-thumb { background: #c2551f; }
+:root .opt-btn[aria-checked="true"] { color: #ffffff; background: transparent; }
+:root .verbtn { background: #fdeee3; color: #9a3412; border-color: #e08b55; }
+:root .verbtn:disabled { background: #efede6; color: #3d586c; border-color: rgba(18,51,75,.18); }
+:root .aigrnd-fold,
+:root .aigrnd-eye { background: #efede6; color: #082c46; border-color: rgba(18,51,75,.22); }
+:root input::placeholder,
+:root textarea::placeholder { color: #5c768a; opacity: 1; }
+
+/* 武装 / 直连 raw / 插件卡 */
+:root .armhead { color: #082c46; }
+:root .armhead .scope { background: #e4f2fa; color: #1d4ed8; border-color: #60a5fa; }
+:root .armhead .armcaret { color: #33536b; }
+:root .armdial { color: #1e3f58; }
+:root .armdial .val { color: #082c46; }
+:root .armstatus { color: #33536b; }
+:root .armstatus b { color: #082c46; }
+:root .autooff { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+:root .arm-dim .cbox h3 { color: #9a3412; }
+:root .arm-dim .cbox p { color: #1e3f58; }
+:root .arm-dim .cbtns #armCancel,
+:root .arm-dim .cbtns #stageSendCancel { background: #ebe8e0; color: #082c46; }
+:root .arm-dim .cbtns #armGo,
+:root .arm-dim .cbtns #stageSendGo { background: #f5a77c; color: #082c46; }
+:root .plug .nm { color: #082c46; }
+:root .plug .ver,
+:root .plug .desc { color: #33536b; }
+:root .plug.hx .ico { background: #fde7d9; color: #9a3412; }
+:root .plug.rc .ico { background: #e4f2fa; color: #1d4ed8; }
+:root .plug .badge.ok { background: #dcfce7; color: #15803d; }
+:root .plug .badge.no { background: #fee2e2; color: #b91c1c; }
+:root .ghbtn { background: #efede6; color: #082c46; }
+:root .ghbtn small { color: #33536b; }
+
+/* 在线皮肤弹窗 */
+:root .skin-cat-item { background: #f6f4ee; border-color: rgba(18,51,75,.16); color: #082c46; }
+:root .skin-cat-dot { border-color: rgba(18,51,75,.24); }
+:root .skin-cat-nm { color: #082c46; }
+:root .skin-cat-ver,
+:root .skin-cat-desc,
+:root .skin-cat-empty { color: #33536b; opacity: 1; }
+
+/* 学习中心页签与阶段卡 */
+:root .ftab { color: #33536b; background: transparent; }
+:root .ftab.sel { color: #082c46; background: #ffffff; }
+:root .lrn-tab { background: #f6f4ee; border-color: rgba(18,51,75,.16); color: #2d4c63; }
+:root .lrn-tab .sub { color: #4c6a80; }
+:root .lrn-tab.sel { background: #fde7d9; border-color: #e88e5d; color: #082c46; }
+:root .lrn-tab.sel .sub { color: #7c3a16; }
+:root .lrn-st-name,
+:root .lrn-st-prog-top,
+:root .lrn-st-prog-item span { color: #082c46; }
+:root .lrn-st-key,
+:root .lrn-st-lbl,
+:root .lrn-st-prog-sub,
+:root .lrn-st-meta,
+:root .lrn-dec .t,
+:root .lrn-dec .cmd { color: #33536b; }
+:root .lrn-st-prog-item b { color: #1d4ed8; }
+:root .lrn-bar { background: #e3dfd6; }
+:root .lrn-dec { border-bottom-color: rgba(18,51,75,.10); color: #082c46; }
+:root .lrn-shadow-badge { background: #e4f2fa; border-color: #93c5fd; color: #1d4ed8; }
+:root .lrn-shadow-badge.warn { background: #ffedd5; border-color: #f59e0b; color: #9a3412; }
+:root .lrn-shadow-badge.block { background: #fef3c7; border-color: #d97706; color: #92400e; }
+:root .lrn-reset-btn,
+:root .lrn-mini-btn { background: #efede6; border-color: rgba(18,51,75,.22); color: #082c46; }
+:root .lrn-slot-btn { background: #ffffff; border-color: rgba(18,51,75,.18); color: #2d4c63; }
+:root .lrn-slot-btn[aria-pressed="true"] { background: #fde7d9; border-color: #e88e5d; color: #082c46; }
+:root .lrn-slot-btn.base[aria-pressed="true"] { background: #e4f2fa; border-color: #3b82f6; color: #1d4ed8; }
+:root .lrn-slot-btn.off[aria-pressed="true"] { background: #e3dfd6; border-color: #94a3b8; color: #082c46; }
+:root .lrn-cmp-chk { background: #ffffff; border-color: rgba(18,51,75,.18); color: #2d4c63; }
+:root .lrn-cmp-chk.on { background: #e4f2fa; border-color: #3b82f6; color: #1d4ed8; }
+:root .lrn-cmp-chk .box { background: #ffffff; border-color: rgba(18,51,75,.32); }
+:root .lrn-cmp-chk input:checked + .box { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+
+/* 记得饮咖页签 */
+:root .bean-pill { background: #ebe8e0; color: #2d4c63; }
+:root .bean-pill.on { background: #dcfce7; color: #15803d; }
+:root .bean-pill.warn { background: #ffedd5; color: #9a3412; }
+:root .bean-pill.bad { background: #fee2e2; color: #b91c1c; }
+:root .bean-pill.sync { background: #e4f2fa; border-color: #93c5fd; color: #1d4ed8; }
+:root .bean-notice { color: #15803d; }
+:root .bean-ghostbtn.danger { color: #b91c1c; }
+:root .bean-art-opt.sel,
+:root .bean-seg.sel { background: #fde7d9; border-color: #e88e5d; color: #082c46; }
