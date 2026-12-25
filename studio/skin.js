@@ -286,6 +286,7 @@
     if (!skin.homeHtml) {
       restoreSlots();
       host.innerHTML = '';
+      host.removeAttribute('style');
       homeActive = false;
       homeLoadedFor = '';
       bindCache = Object.create(null);
@@ -362,6 +363,32 @@
         host.setAttribute(k, attrs[k]);
       }
     });
+
+    // 数值型 CSS 自定义属性（供纯 CSS 指针表盘与进度条使用）
+    if (bindCache['var:--hec-num-ready'] !== '1') {
+      bindCache['var:--hec-num-ready'] = '1';
+      host.style.setProperty('--hec-num-ready', '1');
+    }
+    const numMap = [
+      ['pressure', '--hec-num-pressure'],
+      ['mflow', '--hec-num-mflow'],
+      ['flow', '--hec-num-flow'],
+      ['temp', '--hec-num-temp'],
+      ['weight', '--hec-num-weight'],
+      ['targetWeight', '--hec-num-target-weight'],
+      ['targetTemp', '--hec-num-target-temp']
+    ];
+    for (let i = 0; i < numMap.length; i++) {
+      const key = numMap[i][0], cssVar = numMap[i][1];
+      const n = parseFloat(state[key]);
+      const val = Number.isFinite(n) ? String(n) : '';
+      const ck = 'var:' + cssVar;
+      if (bindCache[ck] !== val) {
+        bindCache[ck] = val;
+        if (val) host.style.setProperty(cssVar, val);
+        else host.style.removeProperty(cssVar);
+      }
+    }
 
     // 文本数据绑定
     for (let i = 0; i < cachedBinds.length; i++) {

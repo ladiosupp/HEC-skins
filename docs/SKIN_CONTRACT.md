@@ -66,6 +66,10 @@
 - `data-hec-asleep`（`1` / `0`）
 - `data-hec-equip`（`1` / `0`，智萃开关状态）
 
+同时写入以下无单位数值 CSS 自定义属性（供纯 CSS 指针表盘与进度条使用，非数值时自动移除）：
+- `--hec-num-ready`（恒为 `1`，用于兼容旧版宿主降级）
+- `--hec-num-pressure` / `--hec-num-mflow` / `--hec-num-flow` / `--hec-num-temp` / `--hec-num-weight` / `--hec-num-target-weight` / `--hec-num-target-temp`
+
 ## 7. 校验与打包命令
 
 ```bash

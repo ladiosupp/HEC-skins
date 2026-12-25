@@ -192,3 +192,12 @@
 :root[data-skin="barista"] .opt-btn { color: var(--fg-muted); }
 :root[data-skin="barista"] .opt-btn:focus-visible { outline-color: var(--accent); }
 :root[data-skin="barista"] .opt-btn[aria-checked="true"] { color: var(--accent-ink); }
+
+/* v3：豆子信息页签新增控件（新增弹窗、风味预设）＋ 玻璃豆卡轨 */
+:root[data-skin="barista"] .edt-preset { background: #141a24; border-color: #2b3342; color: #9aa3b2; }
+:root[data-skin="barista"] .edt-preset[aria-pressed="true"] { background: rgba(56,189,248,.22); border-color: #38bdf8; color: #e0f4ff; }
+:root[data-skin="barista"] .edt-badd-box { background: #171a1f; border-color: rgba(56,189,248,.45); }
+:root[data-skin="barista"] .edt-badd-box h3 { color: #e0f4ff; }
+:root[data-skin="barista"] .edt-badd-in { background: #0e1116; border-color: #2e3a4f; color: #e8eaee; }
+:root[data-skin="barista"] .edt-badd-no { background: #2a2f37; border-color: #3b4250; color: #cfd5de; }
+:root[data-skin="barista"] .edt-badd-yes { background: rgba(56,189,248,.24); border-color: #38bdf8; color: #e0f4ff; }

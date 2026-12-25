@@ -1,0 +1,228 @@
+<div class="oc-root">
+  <main class="oc-main">
+    <!-- 待机准备态：左侧白瓷杯 + 品牌标识 -->
+    <div class="oc-cup-stage" aria-hidden="true">
+      <div class="oc-brand-ready"></div>
+      <div class="oc-cup-art"></div>
+    </div>
+
+    <!-- 待机准备态：右侧配方与操作栏 -->
+    <div class="oc-ready-rail">
+      <div class="oc-recipe-head">
+        <div class="oc-eyebrow-row">
+          <span class="oc-eyebrow" data-i18n="曲线选择">曲线选择</span>
+          <div class="oc-curve-icons">
+            <button type="button" class="oc-icon-btn" data-hec-action="new-curve" data-i18n-title="新建曲线" title="新建曲线">＋</button>
+            <button type="button" class="oc-icon-btn" data-hec-action="edit-curve" data-i18n-title="编辑曲线" title="编辑曲线">✎</button>
+            <button type="button" class="oc-icon-btn" data-hec-action="import-curve-share" data-i18n-title="通过分享码下载曲线" title="通过分享码下载曲线">↓</button>
+          </div>
+        </div>
+        <div class="oc-title-row">
+          <button type="button" class="oc-curve-title-btn" data-hec-action="pick-curve">
+            <span class="oc-curve-name" data-hec-bind="curveName">—</span>
+          </button>
+          <button type="button" class="oc-link-btn" data-hec-action="pick-curve">
+            <span data-i18n="曲线选择">换方案</span> ›
+          </button>
+        </div>
+        <p class="oc-curve-sub" data-hec-bind="curveTag">—</p>
+      </div>
+
+      <div class="oc-meta-row">
+        <button type="button" class="oc-meta-item oc-meta-btn" data-hec-action="equip-open">
+          <span class="oc-meta-k" data-i18n="HEC 智萃">智萃</span>
+          <strong class="oc-meta-v">
+            <span class="oc-equip-dot"></span>
+            <span data-hec-bind="equipLabel">开启智萃</span>
+            <span class="oc-equip-tool" data-hec-bind="equipTool" data-hec-show="hasEquipTool"></span>
+          </strong>
+        </button>
+        <div class="oc-meta-sep" data-hec-show="hasGrinder"></div>
+        <button type="button" class="oc-meta-item oc-meta-btn" data-hec-action="grinder" data-hec-show="hasGrinder">
+          <span class="oc-meta-k" data-hec-bind="grinderName">磨豆机</span>
+          <strong class="oc-meta-v">
+            <span data-hec-bind="grinderGap">—</span><small data-hec-bind="grinderUnit">um</small>
+            <span class="oc-meta-sep-dot">·</span>
+            <span data-hec-bind="grinderRpm">—</span><small>rpm</small>
+          </strong>
+        </button>
+      </div>
+
+      <div class="oc-dials">
+        <div class="oc-dial-card oc-dial-temp">
+          <span class="oc-dial-label" data-i18n="萃取温度">萃取温度</span>
+          <div class="oc-dial-ctrl">
+            <button type="button" class="oc-step-btn" data-hec-action="temp-down">−</button>
+            <button type="button" class="oc-dial-val" data-hec-action="temp-keypad">
+              <strong data-hec-bind="targetTemp">92.0</strong><small>°C</small>
+            </button>
+            <button type="button" class="oc-step-btn" data-hec-action="temp-up">＋</button>
+          </div>
+        </div>
+        <div class="oc-dial-card oc-dial-weight">
+          <span class="oc-dial-label">
+            <span data-i18n="萃取液重">萃取液重</span>
+            <em class="oc-hx-tag" data-hec-show="isHx">HX</em>
+          </span>
+          <div class="oc-dial-ctrl">
+            <button type="button" class="oc-step-btn" data-hec-action="weight-down">−</button>
+            <button type="button" class="oc-dial-val" data-hec-action="weight-keypad">
+              <strong data-hec-bind="targetWeight">36.0</strong><small>g</small>
+            </button>
+            <button type="button" class="oc-step-btn" data-hec-action="weight-up">＋</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="oc-primary-btn" data-hec-action="pick-curve">
+        <span data-i18n="曲线选择">曲线选择</span>
+        <span class="oc-primary-arr">›</span>
+      </button>
+
+      <div class="oc-ready-hint">
+        <span class="oc-hint-ring"><span class="oc-hint-dot"></span></span>
+        <span data-hec-bind="state">—</span>
+        <span class="oc-hint-sep">·</span>
+        <span data-hec-bind="waterMm">—</span>
+      </div>
+    </div>
+
+    <!-- 萃取态：左侧淡蓝瓷釉三联指针表盘 + 宿主实时曲线插槽 -->
+    <section class="oc-brew-stage">
+      <div class="oc-gauges-wrap">
+        <div class="oc-gauge oc-g-press">
+          <div class="oc-gauge-face"></div>
+          <div class="oc-gauge-rim"></div>
+          <div class="oc-gauge-hand"></div>
+          <div class="oc-gauge-hub"></div>
+          <div class="oc-gauge-read">
+            <strong data-hec-bind="pressure">—</strong>
+            <span>bar</span>
+          </div>
+          <div class="oc-gauge-label" data-i18n="压力">压力</div>
+        </div>
+
+        <div class="oc-gauge oc-g-flow">
+          <div class="oc-gauge-face"></div>
+          <div class="oc-gauge-rim"></div>
+          <div class="oc-gauge-hand"></div>
+          <div class="oc-gauge-hub"></div>
+          <div class="oc-gauge-read">
+            <strong data-hec-bind="mflow">—</strong>
+            <span>mL/s</span>
+          </div>
+          <div class="oc-gauge-label" data-i18n="机流">机流</div>
+        </div>
+
+        <div class="oc-gauge oc-g-temp">
+          <div class="oc-gauge-face"></div>
+          <div class="oc-gauge-rim"></div>
+          <div class="oc-temp-target"></div>
+          <div class="oc-gauge-hand"></div>
+          <div class="oc-gauge-hub"></div>
+          <div class="oc-gauge-read">
+            <strong data-hec-bind="temp">—</strong>
+            <span>°C</span>
+          </div>
+          <div class="oc-gauge-label" data-i18n="温度">温度</div>
+        </div>
+      </div>
+
+      <div class="oc-takeover" data-hec-slot="takeover"></div>
+      <div class="oc-charts" data-hec-slot="charts"></div>
+    </section>
+
+    <!-- 萃取态：右侧大号出液与时间栏 -->
+    <div class="oc-brew-rail">
+      <div class="oc-brew-recipe">
+        <div class="oc-brew-top">
+          <div class="oc-brand-brew"></div>
+          <span class="oc-phase-pill" data-hec-bind="phase">—</span>
+        </div>
+        <div class="oc-brew-name" data-hec-bind="curveName">—</div>
+        <div class="oc-brew-summary">
+          <span data-hec-bind="targetTemp">92.0</span>°C · <span data-hec-bind="targetWeight">36.0</span>g
+        </div>
+      </div>
+
+      <div class="oc-live-divider"></div>
+
+      <div class="oc-live-yield">
+        <span class="oc-eyebrow" data-i18n="重量">重量</span>
+        <div class="oc-weight-hero">
+          <strong data-hec-bind="weight">—</strong><span>g</span>
+        </div>
+        <div class="oc-cupflow-row">
+          <span class="oc-cupflow-dot"></span>
+          <span data-i18n="杯流">杯流</span>
+          <b data-hec-bind="flow">—</b>
+          <small>g/s</small>
+        </div>
+        <div class="oc-progress-wrap">
+          <div class="oc-progress-track">
+            <div class="oc-progress-fill"></div>
+          </div>
+          <div class="oc-progress-meta">
+            <span>0 g</span>
+            <span><span data-hec-bind="targetWeight">36.0</span> g</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="oc-live-divider"></div>
+
+      <div class="oc-live-time">
+        <span class="oc-eyebrow" data-i18n="时间">时间</span>
+        <div class="oc-time-hero" data-hec-bind="time">0.0</div>
+        <div class="oc-live-mini">
+          <div>
+            <span data-i18n="趋势角">趋势角</span>
+            <b data-hec-bind="trendAng">—</b>
+          </div>
+          <div>
+            <span data-i18n="水位">水位</span>
+            <b data-hec-bind="waterMm">—</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部工具栏 -->
+  <footer class="oc-dock">
+    <div class="oc-dock-ready">
+      <button type="button" class="oc-dock-btn oc-dock-conn" data-hec-action="conn">
+        <span class="oc-conn-dot"></span>
+        <span data-hec-bind="connLabel">—</span>
+      </button>
+      <button type="button" class="oc-dock-btn" data-hec-action="alg-mode" data-hec-show="isHx">
+        <span data-hec-bind="algMode">—</span>
+      </button>
+      <button type="button" class="oc-dock-btn" data-hec-action="equip-toggle">
+        <span class="oc-equip-dot"></span>
+        <span data-hec-bind="equipLabel">开启智萃</span>
+      </button>
+      <button type="button" class="oc-dock-btn" data-hec-action="grinder" data-hec-show="hasGrinder">
+        <span data-hec-bind="grinderName">磨豆机</span>
+      </button>
+      <button type="button" class="oc-dock-btn" data-hec-action="tare" data-i18n="去皮">去皮</button>
+      <button type="button" class="oc-dock-btn" data-hec-action="sleep" data-hec-show="connected">
+        <span data-hec-bind="sleepLabel">休眠</span>
+      </button>
+      <button type="button" class="oc-dock-btn" data-hec-action="mode-replay" data-i18n="回放">回放</button>
+      <button type="button" class="oc-dock-btn" data-hec-action="review-score" data-i18n="评分">评分</button>
+      <button type="button" class="oc-dock-btn oc-dock-accent" data-hec-action="settings" data-i18n="设置">设置</button>
+    </div>
+    <div class="oc-dock-brew">
+      <button type="button" class="oc-dock-btn oc-dock-tare" data-hec-action="tare">
+        <span data-i18n="去皮">去皮</span> · <strong data-hec-bind="weight">—</strong> g
+      </button>
+      <button type="button" class="oc-dock-btn" data-hec-action="alg-mode" data-hec-show="isHx">
+        <span data-hec-bind="algMode">—</span>
+      </button>
+      <button type="button" class="oc-dock-btn" data-hec-action="review-score" data-i18n="评分">评分</button>
+      <button type="button" class="oc-dock-btn" data-hec-action="mode-replay" data-i18n="回放">回放</button>
+      <button type="button" class="oc-dock-btn oc-dock-accent" data-hec-action="settings" data-i18n="设置">设置</button>
+    </div>
+  </footer>
+</div>

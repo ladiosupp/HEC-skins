@@ -1,0 +1,913 @@
+/* 这一杯 · OneCup — HEC Level 2 自定义首页布局
+ * 原创视觉设计与授权素材归属：Chowjw's Vibe Coding Lab (https://github.com/Chowjw-Vibecode/OneCup)
+ * 遵循 HEC 零脚本契约与 Android WebView 性能规范（图表与高频区域禁用 backdrop-filter）。
+ */
+.oc-root {
+  --oc-paper: #faf9f5;
+  --oc-raised: #fffefa;
+  --oc-input: #f2efe8;
+  --oc-ink: #082c46;
+  --oc-muted: #526f87;
+  --oc-faint: #7d92a2;
+  --oc-line: rgba(18, 51, 75, 0.14);
+  --oc-accent: #f5a77c;
+  --oc-accent-deep: #e88e5d;
+  --oc-accent-soft: #fde7d9;
+  --oc-green: #17c29a;
+  --oc-blue: #0358cf;
+  --oc-red: #e56372;
+  --oc-brown: #806e61;
+  --oc-serif: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', Georgia, 'Times New Roman', serif;
+  --oc-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 62px;
+  color: var(--oc-ink);
+  font-family: var(--oc-sans);
+  background-color: var(--oc-paper);
+  background-image:
+    radial-gradient(960px 440px at 22% 16%, rgba(223, 242, 250, 0.30), transparent 68%),
+    url('./assets/paper.webp');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.oc-main {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 待机 ↔ 萃取双态纯 CSS 切换 */
+#skinHome .oc-ready-rail,
+#skinHome .oc-brew-rail {
+  width: auto;
+  border-right: 0;
+  overflow: visible;
+}
+#skinHome button.oc-curve-title-btn,
+#skinHome button.oc-link-btn,
+#skinHome button.oc-meta-btn {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#skinHome[data-hec-extracting="0"] .oc-brew-stage,
+#skinHome[data-hec-extracting="0"] .oc-brew-rail,
+#skinHome[data-hec-extracting="0"] .oc-dock-brew {
+  display: none;
+}
+#skinHome[data-hec-extracting="1"] .oc-cup-stage,
+#skinHome[data-hec-extracting="1"] .oc-ready-rail,
+#skinHome[data-hec-extracting="1"] .oc-dock-ready {
+  display: none;
+}
+
+/* ==================== 待机准备态 ==================== */
+#skinHome[data-hec-extracting="0"] .oc-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(490px, 560px);
+  gap: clamp(18px, 2.8vw, 48px);
+  align-items: stretch;
+  padding: clamp(10px, 1.8vh, 22px) clamp(24px, 3vw, 48px) clamp(12px, 1.8vh, 20px) 0;
+}
+
+.oc-cup-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.oc-brand-ready {
+  position: absolute;
+  left: clamp(20px, 2.4vw, 34px);
+  top: clamp(2px, 0.8vh, 10px);
+  width: clamp(180px, 18vw, 260px);
+  height: clamp(28px, 3.6vh, 38px);
+  background: url('./assets/onecup-brand.webp') left center / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.96;
+  z-index: 2;
+}
+
+.oc-cup-art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: clamp(18px, 2.8vh, 34px);
+  background: url('./assets/cup-art.webp') left center / contain no-repeat;
+  transition: opacity 0.25s ease;
+}
+
+#skinHome[data-hec-asleep="1"] .oc-cup-art {
+  opacity: 0.56;
+}
+
+.oc-ready-rail {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(10px, 1.5vh, 18px);
+  padding: clamp(6px, 1.2vh, 18px) 0 clamp(4px, 0.8vh, 10px);
+}
+
+.oc-recipe-head {
+  padding-bottom: clamp(12px, 1.8vh, 18px);
+  border-bottom: 1px solid var(--oc-line);
+  min-width: 0;
+}
+
+.oc-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.oc-eyebrow {
+  font-size: clamp(12px, 1.05vw, 15px);
+  letter-spacing: 0.05em;
+  color: var(--oc-muted);
+  font-weight: 500;
+}
+
+.oc-curve-icons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#skinHome .oc-icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--oc-line);
+  background: var(--oc-raised);
+  color: var(--oc-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.oc-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.oc-curve-title-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.oc-curve-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-family: var(--oc-serif);
+  font-size: clamp(28px, 3.2vw, 48px);
+  line-height: 1.18;
+  font-weight: 600;
+  color: var(--oc-ink);
+  letter-spacing: 0.015em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.oc-link-btn {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  font-size: clamp(13px, 1.15vw, 16px);
+  color: var(--oc-muted);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oc-curve-sub {
+  margin: 8px 0 0;
+  font-size: clamp(13px, 1.1vw, 15px);
+  color: var(--oc-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oc-meta-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 20px);
+  padding: clamp(10px, 1.6vh, 16px) 0;
+  border-bottom: 1px solid var(--oc-line);
+  min-width: 0;
+}
+
+.oc-meta-btn {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oc-meta-sep {
+  width: 1px;
+  height: 36px;
+  background: rgba(18, 51, 75, 0.16);
+  flex: 0 0 auto;
+}
+
+.oc-meta-k {
+  font-size: 12px;
+  color: var(--oc-faint);
+}
+
+.oc-meta-v {
+  font-size: clamp(14px, 1.2vw, 16.5px);
+  font-weight: 600;
+  color: var(--oc-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oc-meta-v small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--oc-muted);
+}
+
+.oc-meta-sep-dot {
+  color: var(--oc-faint);
+  font-weight: 400;
+}
+
+.oc-equip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a5b4be;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+#skinHome[data-hec-equip="1"] .oc-equip-dot {
+  background: var(--oc-green);
+  box-shadow: 0 0 0 3px rgba(23, 194, 154, 0.22);
+}
+
+.oc-equip-tool {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e2f2fb;
+  color: #0f5f8f;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.oc-equip-tool[hidden] { display: none; }
+
+.oc-dials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.3vw, 18px);
+}
+
+.oc-dial-card {
+  background: linear-gradient(155deg, #fffefa, #f6f3ec);
+  border: 1px solid rgba(18, 51, 75, 0.12);
+  border-radius: 18px;
+  padding: clamp(12px, 1.7vh, 16px) clamp(12px, 1.2vw, 16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 16px rgba(18, 51, 75, 0.06);
+  min-width: 0;
+}
+
+#skinHome[data-hec-locked="1"] .oc-dial-temp,
+#skinHome[data-hec-weight-locked="1"] .oc-dial-weight {
+  opacity: 0.52;
+}
+
+.oc-dial-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--oc-muted);
+  margin-bottom: 10px;
+}
+
+.oc-hx-tag {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #e2f2fb;
+  color: #0f5f8f;
+}
+
+.oc-dial-ctrl {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 8px;
+}
+
+#skinHome .oc-step-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(18, 51, 75, 0.14);
+  background: linear-gradient(150deg, #fffefa, #ece7dc);
+  color: var(--oc-ink);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 2px #fff, 0 3px 6px rgba(18, 51, 75, 0.08);
+  cursor: pointer;
+}
+
+#skinHome .oc-dial-val {
+  min-width: 0;
+  height: clamp(48px, 6.4vh, 58px);
+  padding: 0 6px;
+  border: 1px solid rgba(18, 51, 75, 0.09);
+  border-radius: 12px;
+  background: var(--oc-input);
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  color: var(--oc-ink);
+  box-shadow: inset 0 2px 5px rgba(80, 72, 56, 0.09);
+  cursor: pointer;
+}
+
+.oc-dial-val strong {
+  font-family: var(--oc-serif);
+  font-size: clamp(26px, 2.7vw, 36px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-dial-val small {
+  font-family: var(--oc-serif);
+  font-size: 15px;
+  color: var(--oc-muted);
+}
+
+#skinHome .oc-primary-btn {
+  height: clamp(54px, 7.6vh, 66px);
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid #ebaa84;
+  background: linear-gradient(145deg, #ffc8a8, #f5a77c 80%);
+  color: var(--oc-ink);
+  padding: 0 clamp(20px, 2vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--oc-serif);
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.65),
+    0 8px 18px rgba(176, 108, 66, 0.16);
+  cursor: pointer;
+}
+
+.oc-primary-arr {
+  font-size: 28px;
+  font-weight: 400;
+  opacity: 0.78;
+}
+
+.oc-ready-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: clamp(13px, 1.1vw, 15px);
+  color: var(--oc-muted);
+  padding: 2px 0;
+}
+
+.oc-hint-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--oc-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oc-hint-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--oc-accent-deep);
+  display: block;
+}
+
+.oc-hint-sep {
+  color: var(--oc-faint);
+}
+
+/* ==================== 萃取态 ==================== */
+#skinHome[data-hec-extracting="1"] .oc-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 25.5vw, 350px);
+  align-items: stretch;
+}
+
+.oc-brew-stage {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 14px 10px 0;
+}
+
+.oc-gauges-wrap {
+  position: relative;
+  flex: 0 0 clamp(210px, 34vh, 276px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  padding: 10px 26px 12px 22px;
+  min-width: 0;
+}
+
+.oc-gauges-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0 8px 2px -20px;
+  background: linear-gradient(125deg, #e5f5fc 0%, #d8eff9 68%, #d2ebf7 100%);
+  border-radius: 0 150px 150px 0 / 0 138px 138px 0;
+  box-shadow: inset 0 -1px 0 rgba(8, 44, 70, 0.06), 0 8px 20px rgba(32, 92, 128, 0.07);
+  z-index: 0;
+}
+
+.oc-gauge {
+  position: relative;
+  width: clamp(174px, 29.5vh, 240px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: 0 9px 20px rgba(35, 60, 77, 0.16), 0 2px 5px rgba(35, 60, 77, 0.10);
+}
+
+.oc-gauge-face,
+.oc-gauge-rim,
+.oc-gauge-hand,
+.oc-temp-target {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.oc-g-press .oc-gauge-face { background-image: url('./assets/dial-press.svg'); }
+.oc-g-flow  .oc-gauge-face { background-image: url('./assets/dial-flow.svg'); }
+.oc-g-temp  .oc-gauge-face { background-image: url('./assets/dial-temp.svg'); }
+
+/* 瓷釉外圈纹理叠加，遮罩保留表盘刻度清晰 */
+.oc-gauge-rim {
+  background-image: url('./assets/dial-rim.webp');
+  border-radius: 50%;
+  opacity: 0.62;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle, transparent 0 60%, #000 63% 71%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 0 60%, #000 63% 71%, transparent 72%);
+}
+
+/* 动态目标温度刻度线（由 --hec-num-target-temp 驱动，兼容旧宿主隐藏） */
+.oc-temp-target {
+  opacity: var(--hec-num-ready, 0);
+  transform-origin: 50% 50%;
+  transform: rotate(calc(-135deg + clamp(0, (var(--hec-num-target-temp, 92) - 80) / 20, 1) * 270deg));
+}
+.oc-temp-target::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7.5%;
+  width: 2.5px;
+  height: 5.8%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--oc-red);
+  opacity: 0.9;
+}
+
+/* GPU 合成层驱动立体指针（旧版 APK 无 --hec-num-ready 时平滑降级为隐藏指针） */
+.oc-gauge-hand {
+  opacity: var(--hec-num-ready, 0);
+  transform-origin: 50% 50%;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.oc-g-press .oc-gauge-hand {
+  background-image: url('./assets/hand-press.svg');
+  transform: rotate(calc(-135deg + clamp(0, var(--hec-num-pressure, 0) / 12, 1) * 270deg));
+}
+.oc-g-flow .oc-gauge-hand {
+  background-image: url('./assets/hand-flow.svg');
+  transform: rotate(calc(-135deg + clamp(0, var(--hec-num-mflow, 0) / 10, 1) * 270deg));
+}
+.oc-g-temp .oc-gauge-hand {
+  background-image: url('./assets/hand-temp.svg');
+  transform: rotate(calc(-135deg + clamp(0, (var(--hec-num-temp, 80) - 80) / 20, 1) * 270deg));
+}
+
+.oc-gauge-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9.2%;
+  height: 9.2%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffef9 0%, #f1ece0 62%, #d5cebe 100%);
+  border: 1.5px solid #fffdf5;
+  box-shadow: 0 2px 5px rgba(64, 58, 46, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.oc-gauge-read {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 60%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.oc-gauge-read strong {
+  font-family: var(--oc-serif);
+  font-size: clamp(22px, 2.3vw, 31px);
+  font-weight: 600;
+  color: var(--oc-ink);
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-gauge-read span {
+  font-size: clamp(10.5px, 0.9vw, 12px);
+  color: var(--oc-muted);
+  margin-top: 2px;
+}
+
+.oc-gauge-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6.5%;
+  text-align: center;
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 500;
+  color: var(--oc-ink);
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+.oc-takeover { display: contents; }
+.oc-takeover .takeover {
+  margin: 0 0 0 18px;
+}
+
+.oc-charts {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+}
+
+.oc-charts .hec-chartbox {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(18, 51, 75, 0.12);
+  background: #fffef9;
+  box-shadow: 0 4px 14px rgba(18, 51, 75, 0.04);
+}
+
+/* 萃取右侧出液栏 */
+.oc-brew-rail {
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--oc-line);
+  padding: clamp(12px, 2vh, 22px) clamp(18px, 2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.oc-brew-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.oc-brand-brew {
+  width: 128px;
+  height: 20px;
+  background: url('./assets/onecup-brand.webp') left center / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  flex: 0 0 auto;
+}
+
+.oc-phase-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(23, 194, 154, 0.14);
+  color: #0e7c61;
+  border: 1px solid rgba(23, 194, 154, 0.34);
+  white-space: nowrap;
+}
+
+.oc-brew-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-family: var(--oc-serif);
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--oc-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.oc-brew-summary {
+  margin-top: 6px;
+  font-family: var(--oc-serif);
+  font-size: clamp(14px, 1.3vw, 18px);
+  color: var(--oc-muted);
+}
+
+.oc-live-divider {
+  height: 1px;
+  background: var(--oc-line);
+  flex: 0 0 auto;
+}
+
+.oc-weight-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.oc-weight-hero strong {
+  font-family: var(--oc-serif);
+  font-size: clamp(46px, 5.4vw, 74px);
+  line-height: 1;
+  font-weight: 600;
+  color: var(--oc-ink);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-weight-hero span {
+  font-family: var(--oc-serif);
+  font-size: clamp(20px, 2vw, 28px);
+  color: var(--oc-muted);
+}
+
+.oc-cupflow-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: clamp(14px, 1.25vw, 17px);
+  color: var(--oc-brown);
+}
+
+.oc-cupflow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--oc-brown);
+  flex: 0 0 auto;
+}
+
+.oc-cupflow-row b {
+  font-family: var(--oc-serif);
+  font-size: clamp(17px, 1.55vw, 21px);
+  font-weight: 600;
+}
+
+.oc-cupflow-row small {
+  font-size: 13px;
+  color: var(--oc-muted);
+}
+
+.oc-progress-wrap {
+  margin-top: 14px;
+}
+
+.oc-progress-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #dde7ec;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(8, 44, 70, 0.1);
+}
+
+.oc-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #17c29a, #54d5b6);
+  width: calc(clamp(0, var(--hec-num-weight, 0) / max(var(--hec-num-target-weight, 36), 1), 1) * 100%);
+  transition: width 0.18s linear;
+}
+
+.oc-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--oc-muted);
+}
+
+.oc-time-hero {
+  margin-top: 6px;
+  font-family: var(--oc-serif);
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.05;
+  font-weight: 600;
+  color: var(--oc-ink);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.oc-live-mini {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.oc-live-mini > div {
+  background: rgba(255, 254, 250, 0.88);
+  border: 1px solid var(--oc-line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.oc-live-mini span {
+  font-size: 11px;
+  color: var(--oc-faint);
+}
+
+.oc-live-mini b {
+  font-family: var(--oc-serif);
+  font-size: clamp(14px, 1.25vw, 17px);
+  color: var(--oc-ink);
+}
+
+/* ==================== 底部工具栏 ==================== */
+.oc-dock {
+  border-top: 1px solid var(--oc-line);
+  padding: 9px clamp(14px, 1.8vw, 24px);
+  display: flex;
+  align-items: center;
+  background: rgba(250, 249, 245, 0.72);
+}
+
+.oc-dock-ready,
+.oc-dock-brew {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#skinHome .oc-dock-btn {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--oc-line);
+  background: rgba(255, 254, 250, 0.92);
+  color: var(--oc-ink);
+  font-family: var(--oc-sans);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+#skinHome .oc-dock-btn[hidden] { display: none; }
+
+#skinHome .oc-dock-conn {
+  flex: 1.35;
+}
+
+.oc-conn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a5b4be;
+  flex: 0 0 auto;
+}
+#skinHome[data-hec-conn="ok"] .oc-conn-dot {
+  background: #5ca676;
+  box-shadow: 0 0 0 3px rgba(92, 166, 118, 0.2);
+}
+#skinHome[data-hec-conn="bad"] .oc-conn-dot {
+  background: #dc2626;
+}
+
+#skinHome .oc-dock-tare {
+  flex: 1.5;
+  background: linear-gradient(150deg, #fffefa, #f0ece3);
+  font-weight: 600;
+}
+
+#skinHome .oc-dock-accent {
+  background: var(--oc-accent-soft);
+  border-color: #eab392;
+  color: var(--oc-ink);
+  font-weight: 600;
+}

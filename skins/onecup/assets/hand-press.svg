@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <linearGradient id="hp-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop stop-color="#fffdf4"/>
+      <stop offset=".38" stop-color="#7ee6ca"/>
+      <stop offset="1" stop-color="#17c29a"/>
+    </linearGradient>
+    <linearGradient id="hp-d" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop stop-color="#17c29a"/>
+      <stop offset="1" stop-color="#0c5c4a"/>
+    </linearGradient>
+    <filter id="hp-s" x="-100%" y="-20%" width="300%" height="150%">
+      <feDropShadow dx="0.8" dy="1.6" stdDeviation="1.3" flood-color="#403c32" flood-opacity=".30"/>
+    </filter>
+  </defs>
+  <g filter="url(#hp-s)">
+    <path d="M110 29L105.2 112L110 116Z" fill="url(#hp-l)"/>
+    <path d="M110 29L110 116L114.8 112Z" fill="url(#hp-d)"/>
+    <path d="M110 31.5L110 106" fill="none" stroke="#fffef6" stroke-opacity=".55" stroke-width=".6"/>
+  </g>
+</svg>
