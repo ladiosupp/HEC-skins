@@ -3,7 +3,7 @@
   "id": "onecup",
   "name": "这一杯 · OneCup",
   "nameEn": "OneCup",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Chowjw's Vibe Coding Lab (HEC Port)",
   "description": "改编自 Decaid 皮肤「这一杯 · OneCup」（原作者 Chowjw's Vibe Coding Lab，已获素材授权）：白瓷纸纹待机页与淡蓝瓷釉三联指针表盘萃取页。",
   "colorScheme": "light",
@@ -28,20 +28,20 @@
   "canvas": {
     "raw": "#806e61",
     "raw2": "#082c46",
-    "decaid": "#9b5de5",
-    "target": "#c58f1a",
-    "cmd": "#e07a3f",
-    "press": "#17c29a",
-    "press2": "#17c29a",
+    "decaid": "#7c3aed",
+    "target": "#9a6b06",
+    "cmd": "#b84a14",
+    "press": "#0d7a62",
+    "press2": "#0d7a62",
     "mflow": "#0358cf",
-    "temp": "#e56372",
-    "vec": "#0284c7",
+    "temp": "#be3447",
+    "vec": "#0369a1",
     "vecdn": "#b45309",
-    "weight": "#a855f7",
-    "grid": "rgba(18,51,75,0.10)",
+    "weight": "#7e22ce",
+    "grid": "rgba(18,51,75,0.13)",
     "axis": "#526f87",
     "halo": "#fffef9",
-    "bandTxt": "rgba(8,44,70,0.56)",
+    "bandTxt": "rgba(8,44,70,0.72)",
     "nowLine": "rgba(8,44,70,0.32)",
     "nowTxt": "#082c46",
     "stepAltA": "rgba(23,194,154,0.065)",
@@ -57,11 +57,11 @@
     "replayAxis": "#526f87",
     "phasePill": {
       "stage1": ["#dff2fa", "#0358cf"],
-      "stage2": ["#fde7d9", "#b45309"],
+      "stage2": ["#fde7d9", "#92400e"],
       "stage3": ["#dcfce7", "#0e7c61"],
       "dumping": ["#ffe4e6", "#be123c"],
       "soak": ["#f3e8ff", "#7e22ce"],
-      "idle": ["#eceae2", "#526f87"]
+      "idle": ["#eceae2", "#33536b"]
     }
   }
 }

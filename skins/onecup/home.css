@@ -285,13 +285,13 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #a5b4be;
+  background: #6c8396;
   display: inline-block;
   flex: 0 0 auto;
 }
 #skinHome[data-hec-equip="1"] .oc-equip-dot {
-  background: var(--oc-green);
-  box-shadow: 0 0 0 3px rgba(23, 194, 154, 0.22);
+  background: #0f8f71;
+  box-shadow: 0 0 0 3px rgba(15, 143, 113, 0.22);
 }
 
 .oc-equip-tool {
@@ -455,7 +455,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--oc-accent-deep);
+  background: #c2551f;
   display: block;
 }
 
@@ -550,8 +550,8 @@
   height: 5.8%;
   transform: translateX(-50%);
   border-radius: 2px;
-  background: var(--oc-red);
-  opacity: 0.9;
+  background: #c8374b;
+  opacity: 0.96;
 }
 
 /* GPU 合成层驱动立体指针（旧版 APK 无 --hec-num-ready 时平滑降级为隐藏指针） */
@@ -687,9 +687,9 @@
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
-  background: rgba(23, 194, 154, 0.14);
-  color: #0e7c61;
-  border: 1px solid rgba(23, 194, 154, 0.34);
+  background: rgba(15, 143, 113, 0.14);
+  color: #0b664f;
+  border: 1px solid rgba(15, 143, 113, 0.36);
   white-space: nowrap;
 }
 
@@ -786,7 +786,7 @@
 .oc-progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #17c29a, #54d5b6);
+  background: #0f8f71;
   width: calc(clamp(0, var(--hec-num-weight, 0) / max(var(--hec-num-target-weight, 36), 1), 1) * 100%);
   transition: width 0.18s linear;
 }
@@ -888,15 +888,15 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #a5b4be;
+  background: #6c8396;
   flex: 0 0 auto;
 }
 #skinHome[data-hec-conn="ok"] .oc-conn-dot {
-  background: #5ca676;
-  box-shadow: 0 0 0 3px rgba(92, 166, 118, 0.2);
+  background: #15803d;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.2);
 }
 #skinHome[data-hec-conn="bad"] .oc-conn-dot {
-  background: #dc2626;
+  background: #b91c1c;
 }
 
 #skinHome .oc-dock-tare {

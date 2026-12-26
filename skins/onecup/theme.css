@@ -50,10 +50,10 @@
 :root .de1pill.espresso { background: #ffedd5; color: #c2410c; }
 :root .de1pill.heating { background: #fef3c7; color: #b45309; }
 :root .de1pill.sleep, :root .de1pill.sleeping { background: #dbeafe; color: #1d4ed8; }
-:root .de1pill.off { background: #e3dfd6; color: #526f87; }
+:root .de1pill.off { background: #e3dfd6; color: #33536b; }
 :root .hb.ok { background: #dcfce7; color: #15803d; }
 :root .hb.bad { background: #fee2e2; color: #b91c1c; }
-:root .hb.off { background: #e3dfd6; color: #526f87; }
+:root .hb.off { background: #e3dfd6; color: #33536b; }
 :root .hb.rec { background: #dbeafe; color: #1d4ed8; }
 :root .telepill { background: #eef7fc; border-color: #bfdbfe; color: #1d4ed8; }
 :root .telepill.stale { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
@@ -217,7 +217,7 @@
 :root .edt-script-txt { color: #1d4ed8; }
 :root .ic-btn { background: #ffffff; border-color: var(--border); color: #2d4c63; }
 :root .ic-btn.blue { border-color: #93c5fd; color: #1d4ed8; }
-:root .ic-btn.pri { background: #f5a77c; border-color: #f5a77c; color: #ffffff; }
+:root .ic-btn.pri { background: #f5a77c; border-color: #f5a77c; color: #082c46; }
 :root .gp-name,
 :root .gp-metric b,
 :root .armhead,
@@ -323,13 +323,13 @@
 :root .crv-pop-copy { background: #eef7fc; border-color: #93c5fd; color: #1d4ed8; }
 :root .crv-dlbtn:hover,
 :root .crv-pop-share:hover:not(:disabled) { background: #dbeafe; border-color: #60a5fa; }
-:root .crv-pop-share.cancel { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
+:root .crv-pop-share.cancel { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
 :root .crv-pop-share.cancel:hover:not(:disabled) { background: #fee2e2; border-color: #f87171; }
 :root .crv-pop-sharebar { background: #f0fdf4; border-color: #86efac; }
 :root .crv-pop-code { color: #15803d; }
 :root .crv-pop-shmeta { color: #475569; }
 :root .crv-it .shb { background: #dcfce7; color: #15803d; border-color: #86efac; }
-:root .share-dl-msg { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
+:root .share-dl-msg { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
 :root .share-dl-conflict { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
 :root .share-dl-title-row .favb { background: #ffedd5; color: #c2410c; }
 
@@ -346,7 +346,7 @@
 :root .sb-knob { background: #ffffff; box-shadow: 0 1px 3px rgba(15,23,42,.25); }
 :root .crv-pop-eq.unbound { color: #526f87; background: #efede6; border-color: #cbd5e1; }
 :root .crv-pop-eq.unbound:hover { color: #2d4c63; background: #e3dfd6; border-color: #94a3b8; }
-:root .crv-pop-eq.bound { color: #b45309; background: #ffedd5; border-color: #f59e0b; box-shadow: none; }
+:root .crv-pop-eq.bound { color: #92400e; background: #ffedd5; border-color: #f59e0b; box-shadow: none; }
 :root .crv-pop-eq.bound:hover { background: #fed7aa; border-color: #d97706; }
 :root .crv-eq-ctx { background: #eef7fc; border-color: #93c5fd; color: #1e3a8a; }
 :root .crv-eq-ctx b { color: #c2410c; }
@@ -388,7 +388,7 @@
 :root .eq-list-detail { background: #eef7fc; border-color: #93c5fd; }
 :root .eq-list-detail-t { color: #1e3a8a; }
 :root .eq-list-badge { background: #eef7fc; color: #1d4ed8; border-color: #93c5fd; }
-:root .eq-list-badge.empty { background: #e3dfd6; color: #526f87; border-color: #cbd5e1; }
+:root .eq-list-badge.empty { background: #e3dfd6; color: #33536b; border-color: #cbd5e1; }
 :root .eq-list-bind-val { color: #c2410c; }
 :root .tool-row-card,
 :root .crv-thumb-card,
@@ -407,7 +407,7 @@
 :root .eq-foot-btn { background: #eef7fc; border-color: #93c5fd; color: #1d4ed8; }
 :root .eq-btn.amber,
 :root .eq-list-addbtn,
-:root .crv-thumb-badge { background: #f5a77c; border-color: #f5a77c; color: #ffffff; }
+:root .crv-thumb-badge { background: #f5a77c; border-color: #f5a77c; color: #082c46; }
 :root .eq-btn.danger,
 :root .eq-card-act.del { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
 :root .eq-card-act.cal { background: #eef7fc; border-color: #93c5fd; color: #1d4ed8; }
@@ -732,3 +732,180 @@
 :root .bean-ghostbtn.danger { color: #b91c1c; }
 :root .bean-art-opt.sel,
 :root .bean-seg.sel { background: #fde7d9; border-color: #e88e5d; color: #082c46; }
+
+/* 补齐相对 built-in light 缺失的 9 个选择器 (v1.0.2) */
+:root .skin-cat-head { background: #f6f4ee; border-bottom-color: var(--border); }
+:root .skin-cat-count { background: #e4f2fa; border-color: #93c5fd; color: #1d4ed8; }
+:root .skin-cat-card { background: #f6f4ee; border-color: var(--border); }
+:root .skin-cat-card.is-active { border-color: #4ade80; }
+:root .sum-bean-pill { background: #fff7ed; color: #92400e; border-color: #fdba74; }
+:root .sum-merged-pill { border-color: #93c5fd; }
+:root .sum-merged-pill .seg-eq { background: #eef7fc; color: #1d4ed8; }
+:root .sum-merged-pill .seg-bk { background: #ecfdf5; color: #047857; border-left-color: #cbd5e1; }
+:root .sum-merged-pill .seg-bk.step { background: #fffbeb; color: #92400e; }
+
+/* 补齐高频未覆盖宿主 CSS 规则 · 白瓷浅色高对比度 (v1.0.2) */
+/* 顶栏忙碌态与下拉滚动条/异常项 */
+:root header .status.busy { color: #92400e; }
+:root .cupdrop-panel::-webkit-scrollbar-track { background: #efede6; }
+:root .cupdrop-panel::-webkit-scrollbar-thumb { background: #cbd5e1; border-color: #efede6; }
+:root .cupdrop-panel::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+:root .cupdrop-panel { scrollbar-color: #cbd5e1 #efede6; }
+:root .cupdrop-item.bad { background: #fef2f2; color: #b91c1c; }
+:root .cupdrop-item.bad:hover { background: #fee2e2; }
+:root .cupdrop-item.bad.sel { background: #fee2e2; color: #991b1b; box-shadow: inset 3px 0 0 #b91c1c; }
+:root .takeover { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+:root .evdata { color: #1c3f59; }
+:root .modal-note,
+:root .sleep-note { color: #33536b; }
+:root .sleep-ask { color: #082c46; }
+:root .modal input[type=text] { background: #fffefa; color: #082c46; border-color: var(--border); }
+:root #clearArchive { color: #b91c1c !important; }
+
+/* 曲线预览浮窗、曲线库与收藏卡 */
+:root .crv-pop-gr.unbound { color: #33536b; background: #efede6; border-color: #cbd5e1; }
+:root .crv-pop-gr.unbound:hover { color: #2d4c63; background: #e3dfd6; border-color: #94a3b8; }
+:root .crv-pop-gr.bound { color: #1e3f58; background: #eef7fc; border-color: #93c5fd; }
+:root .crv-pop-gr.bound:hover { background: #dbeafe; border-color: #60a5fa; }
+:root .crv-pop-tag { color: #1d4ed8; background: #eef7fc; border-color: #93c5fd; }
+:root .crv-pop-stats { color: #33536b; }
+:root .crv-it .favb { background: #ffedd5; color: #9a3412; }
+:root .crv-it .grb { background: #eef7fc; color: #1d4ed8; border-color: #93c5fd; }
+:root .crv-it .crv-hide { background: #e3dfd6; color: #33536b; }
+:root .fav .fn { color: #33536b; }
+:root .lp-it .n { background: #e3dfd6; color: #1c3f59; }
+
+/* 杯末总结与倒计时 */
+:root .sumcount .bg { stroke: #e3dfd6; }
+:root .sumcount .fg { stroke: #b45309; }
+:root .sumcount .n { color: #082c46; }
+:root .sumcount .lb { color: #33536b; }
+:root .n.ready { color: #b45309; text-shadow: none; }
+:root .sum-bean-btn { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+:root .sum-bean-btn:hover { background: #ffedd5; border-color: #f59e0b; }
+
+/* 磨豆机 / 蓝牙扫描 / 绑定弹窗 */
+:root .gp-sc-item .nm,
+:root .gp-ble-item .nm { color: #082c46; }
+:root .gp-sc-item .proto { color: #1d4ed8; background: #e4f2fa; }
+:root .gp-sc-item .meta { color: #33536b; }
+:root .gp-ble-add { border-color: #93c5fd; background: #eef7fc; color: #1d4ed8; }
+:root .gp-metric.rpm b { color: #1d4ed8; }
+:root .gp-ble-pane.refracto { border-color: #5eead4; }
+:root .gp-ble-pane.refracto .gp-ble-hd span:first-child { color: #0f766e; }
+:root .gp-cur { color: #1d4ed8; background: #e4f2fa; }
+:root #gpScanBleBtn { border-color: #93c5fd; background: #eef7fc; color: #1d4ed8; }
+:root #gpScanBleBtn:hover { background: #dbeafe; border-color: #60a5fa; }
+:root .gp-ble-hd { color: #1d4ed8; }
+:root .gp-ble-hd .gp-ble-st { color: #33536b; }
+:root .gp-ble-hd .gp-ble-x { border-color: #cbd5e1; background: #efede6; color: #2d4c63; }
+:root .gp-plug,
+:root .gp-scale-btn { border-color: #93c5fd; background: #eef7fc; color: #1d4ed8; }
+:root .gp-scale-btn.bound,
+:root .gp-rf-btn.bound { border-color: #86efac; background: #dcfce7; color: #15803d; }
+:root .gp-sw { color: #15803d; }
+:root .gp-ble-tag.ok { color: #15803d; background: #dcfce7; border-color: #86efac; }
+:root .gp-ble-tag.rec { color: #92400e; background: #ffedd5; border-color: #fdba74; }
+:root .gp-del,
+:root .gp-unbind,
+:root .grnd-picker .crv-head .gp-unbind { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
+:root .grnd-picker .crv-head .gp-unbind:hover { background: #fee2e2; border-color: #f87171; }
+:root .gp-unit2 { color: #33536b; }
+:root .gp-add { border-top-color: var(--border); }
+:root .gp-add input { background: #fffefa; color: #082c46; border-color: var(--border); }
+:root .gp-add input:disabled { background: #efede6; color: #4c6a80; }
+:root .grnd-bind-pill { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+:root .grnd-bind-scpill { background: #efede6; border-color: #cbd5e1; color: #33536b; }
+:root .grnd-bind-scpill .sdot { background: #6c8396; }
+:root .grnd-bind-scpill.on,
+:root .grnd-bind-scpill.eq.on { background: #dcfce7; border-color: #86efac; color: #15803d; }
+:root .grnd-bind-scpill.on .sdot,
+:root .grnd-bind-scpill.eq.on .sdot { background: #15803d; box-shadow: none; }
+:root .grnd-bind-scpill.eq { background: #eef7fc; border-color: #93c5fd; color: #1d4ed8; }
+:root .grnd-bind-scpill.eq .sdot { background: #1d4ed8; }
+:root .grnd-sc-tag { color: #15803d; background: #dcfce7; border-color: #86efac; }
+:root .grnd-sc-tag.off { color: #33536b; background: #efede6; border-color: #cbd5e1; }
+:root .grnd-sc-tag.manual,
+:root .grnd-sc-tag.wait { color: #1d4ed8; background: #eef7fc; border-color: #93c5fd; }
+:root .grnd-tare { border-color: #93c5fd; background: #eef7fc; color: #1d4ed8; }
+:root .grnd-tare:active { background: #dbeafe; }
+:root .grnd-bind-acts { border-top-color: var(--border); background: #f6f4ee; }
+:root .grnd-bind-acts .primary { background: #f5a77c; color: #082c46; }
+:root .grnd-bind-acts .ghost { background: #ebe8e0; color: #2d4c63; }
+
+/* AI 报告补充 */
+:root .rep-patch-warn { color: #92400e; background: #fffbeb; border-color: #fcd34d; }
+:root .rep-taste-btn[aria-pressed="true"] { border-color: #0ea5e9; background: #e0f2fe; color: #0369a1; }
+
+/* 曲线编辑器 (HX / HX+ / AI+) */
+:root .edt-knum { color: #082c46; }
+:root .edt-help-item { color: #33536b; }
+:root .edt-help-item b { color: #082c46; }
+:root .edt-cp-sim { color: #33536b; }
+:root .edt-cp-sim b { color: #082c46; }
+:root .edt-green { border-left-color: #0f766e; }
+:root .edt-green .edt-dk span:first-child,
+:root .edt-green .edt-dnum .dv { color: #0f766e; }
+:root .edt-dnum .dv { color: #082c46; }
+:root .edt-hx-top { color: #1c3f59; }
+:root .edt-raw-lb { color: #92400e; }
+:root .step-chip[data-active="true"] { border-color: #e88e5d; box-shadow: inset 2px 0 0 #e88e5d; background: #fff7ed; }
+:root .step-chip .sc-grip,
+:root .step-chip .sc-bot { color: #33536b; }
+:root .step-chip .sc-tag { color: #92400e; }
+:root .edt-zbtn { color: #1d4ed8; }
+:root .edt-hx-flow { color: #33536b; }
+:root .edt-hx-flow b { color: #1d4ed8; }
+:root .edt-g-head-slim .edt-g-title { color: #1d4ed8; }
+:root .edt-hx-rlbox.ok { border-color: #86efac; }
+:root .edt-hx-rlbox.err { border-color: #fca5a5; }
+:root .edt-hx-rlring { border-color: #e3dfd6; border-top-color: #e88e5d; }
+:root .edt-hx-rlring.ok { border-color: #15803d; background: #dcfce7; }
+:root .edt-hx-rlring.err { border-color: #b91c1c; background: #fef2f2; }
+:root .edt-hx-rlsec { color: #92400e; }
+:root .edt-hx-rlsec.ok { color: #15803d; }
+:root .edt-hx-rlsec.err { color: #b91c1c; }
+:root .edt-hx-rltitlewrap p { color: #33536b; }
+:root .edt-hx-rlsteps .ok { color: #15803d; }
+:root .edt-hx-rlsteps .warn { color: #92400e; }
+:root .edt-hx-rlsteps .err { color: #b91c1c; }
+:root .edt-hx-rlsteps .mute { color: #4c6a80; }
+:root .edt-badd-err { color: #b91c1c; }
+:root .edt-ai-status.err { color: #b91c1c; border-color: #fca5a5; background: #fef2f2; }
+:root .ic-btn.edt-p { color: #0f766e; }
+:root .ic-btn.edt-f { color: #1d4ed8; }
+:root .edt-legend { color: #33536b; }
+:root .edt-legend .raw-lg { color: #9a3412; }
+:root .edt-model-diag.ok { background: #dcfce7; color: #15803d; }
+:root .edt-model-diag.warn { background: #fffbeb; color: #92400e; }
+:root .edt-model-diag.block { background: #fef2f2; color: #b91c1c; }
+:root .edt-title-in,
+:root .edt-sname { background: #fffefa; color: #082c46; border-color: var(--border); }
+:root .edt-foot-meta { color: #4c6a80; border-top-color: var(--border-soft); }
+
+/* 豆仓补充（保留 .air-card 等深色玻璃豆卡轨不动） */
+:root .bean-err { color: #b91c1c; }
+:root .bean-empty.bad { color: #b91c1c; }
+:root .bean-mpbadge { color: #92400e; }
+:root .bean-dstock-hint { color: #92400e; }
+:root .bean-dflavor { background: linear-gradient(135deg, #fff7ed, #fffefa); border-color: #fdba74; }
+:root .bean-dflavor .k { color: #9a3412; }
+:root .bean-brew-target { border-color: #fdba74; background: #fffbeb; }
+:root .bean-brew-target b { color: #92400e; }
+:root .bean-pchip { background: #fffefa; border-color: var(--border); color: #1c3f59; }
+:root .bean-pchip.sel { background: #ffedd5; border-color: #e88e5d; color: #9a3412; }
+:root .bean-pchip.whole { border-color: #93c5fd; color: #1d4ed8; }
+:root .bean-pchip.whole.sel { background: #e4f2fa; border-color: #3b82f6; color: #1e3a8a; }
+:root .bean-pchip .rack { background: #efede6; color: #33536b; }
+:root .bean-confirm { color: #92400e; }
+:root .bean-sidecard { background: linear-gradient(180deg, #fffefa, #f6f4ee); border-color: var(--border); }
+:root .bean-sidecard:hover { border-color: #fdba74; }
+:root .bean-sc-name { color: #082c46; }
+:root .bean-sc-left { color: #9a3412; }
+:root .bean-badge { background: #e3dfd6; color: #33536b; }
+:root .bean-badge.p { background: #ffedd5; color: #9a3412; }
+:root .bean-badge.warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+:root .bean-badge.kids { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+:root .bean-btn-sec { border-color: #93c5fd; background: #eef7fc; color: #1d4ed8; }
+:root .bean-drest { background: #eef7fc; color: #1d4ed8; border-color: #93c5fd; }
+:root .bean-drest.rest { background: #dcfce7; color: #15803d; border-color: #86efac; }
