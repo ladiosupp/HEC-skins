@@ -113,20 +113,81 @@
     rose:    { clock: '#ffffff', colon: '#ffffff', date: '#e5e6ff', glassClock: true }
   };
 
-  function standbyBubbleSvg(cx, cy, r, uid) {
-    const hlX = (cx - r * 0.34).toFixed(1);
-    const hlY = (cy - r * 0.34).toFixed(1);
-    const hlRx = (r * 0.29).toFixed(1);
-    const hlRy = (r * 0.16).toFixed(1);
-    const glX = (cx + r * 0.36).toFixed(1);
-    const glY = (cy + r * 0.38).toFixed(1);
-    const glR = Math.max(1.4, r * 0.13).toFixed(1);
-    return '<g>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 1.06).toFixed(1) + '" fill="url(#bub_soft_' + uid + ')" filter="url(#bub_feather_' + uid + ')"/>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="url(#bub_rim_' + uid + ')" stroke-width="' + Math.max(1.6, r * 0.12).toFixed(2) + '" filter="url(#bub_edge_blur_' + uid + ')" opacity="0.82"/>' +
-      '<ellipse cx="' + hlX + '" cy="' + hlY + '" rx="' + hlRx + '" ry="' + hlRy + '" transform="rotate(-35 ' + hlX + ' ' + hlY + ')" fill="#ffffff" fill-opacity="0.72" filter="url(#bub_hl_blur_' + uid + ')"/>' +
-      '<circle cx="' + glX + '" cy="' + glY + '" r="' + glR + '" fill="#a5f3fc" fill-opacity="0.48" filter="url(#bub_hl_blur_' + uid + ')"/>' +
-    '</g>';
+  // v8 统一左上全局主光源（与 HEC 字母高光同源）+ 每颗泡泡独立受光角/距离衰减/字母面反光弧
+  const ROSE_KEY_X = 130, ROSE_KEY_Y = 130;
+  const ROSE_BUBBLES = [
+    { cx: 174, cy: 356, r: 22, refX: 230, refY: 420 },
+    { cx: 158, cy: 414, r: 10.5, refX: 220, refY: 440 },
+    { cx: 316, cy: 424, r: 13.5, refX: 340, refY: 490 },
+    { cx: 634, cy: 346, r: 17.5, refX: 600, refY: 420 },
+    { cx: 668, cy: 374, r: 8.5, refX: 670, refY: 440 },
+    { cx: 846, cy: 636, r: 19.5, refX: 770, refY: 590 },
+    { cx: 816, cy: 674, r: 9.5, refX: 760, refY: 620 },
+    { cx: 554, cy: 576, r: 12.5, refX: 520, refY: 550 }
+  ];
+
+  function buildRoseBubbles(uid) {
+    let defs = '';
+    let shapes = '';
+    for (let idx = 0; idx < ROSE_BUBBLES.length; idx++) {
+      const b = ROSE_BUBBLES[idx];
+      const dx = ROSE_KEY_X - b.cx, dy = ROSE_KEY_Y - b.cy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist, uy = dy / dist;
+      const keyDeg = Math.atan2(uy, ux) * 180 / Math.PI;
+      const atten = Math.max(0.55, Math.min(1.0, 1.12 - dist / 1150));
+
+      const rx = b.refX - b.cx, ry = b.refY - b.cy;
+      const rdist = Math.hypot(rx, ry) || 1;
+      const rux = rx / rdist, ruy = ry / rdist;
+      const bounceDeg = Math.atan2(ruy, rux) * 180 / Math.PI;
+
+      const fx = (50 + ux * 28).toFixed(1) + '%';
+      const fy = (50 + uy * 28).toFixed(1) + '%';
+      const x1 = (50 + ux * 50).toFixed(1) + '%';
+      const y1 = (50 + uy * 50).toFixed(1) + '%';
+      const x2 = (50 - ux * 50).toFixed(1) + '%';
+      const y2 = (50 - uy * 50).toFixed(1) + '%';
+
+      const fillId = 'bf_' + uid + '_' + idx;
+      const rimId = 'br_' + uid + '_' + idx;
+      defs +=
+        '<radialGradient id="' + fillId + '" cx="50%" cy="50%" r="54%" fx="' + fx + '" fy="' + fy + '">' +
+          '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + (0.14 * atten).toFixed(2) + '"/>' +
+          '<stop offset="46%" stop-color="#5a5b9f" stop-opacity="0.02"/>' +
+          '<stop offset="76%" stop-color="#8788d4" stop-opacity="' + (0.16 * atten).toFixed(2) + '"/>' +
+          '<stop offset="91%" stop-color="#a5f3fc" stop-opacity="' + (0.28 * atten).toFixed(2) + '"/>' +
+          '<stop offset="100%" stop-color="#5a5b9f" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="' + rimId + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '">' +
+          '<stop offset="0%" stop-color="#ffffff" stop-opacity="' + (0.88 * atten).toFixed(2) + '"/>' +
+          '<stop offset="30%" stop-color="#a5f3fc" stop-opacity="' + (0.62 * atten).toFixed(2) + '"/>' +
+          '<stop offset="68%" stop-color="#8788d4" stop-opacity="0.34"/>' +
+          '<stop offset="100%" stop-color="#3f407a" stop-opacity="0.18"/>' +
+        '</linearGradient>';
+
+      const hlX = (b.cx + ux * b.r * 0.46).toFixed(1);
+      const hlY = (b.cy + uy * b.r * 0.46).toFixed(1);
+      const hlRx = (b.r * 0.27).toFixed(1);
+      const hlRy = (b.r * 0.13).toFixed(1);
+      const hlRot = (keyDeg + 90).toFixed(1);
+
+      const bnX = (b.cx + rux * b.r * 0.56).toFixed(1);
+      const bnY = (b.cy + ruy * b.r * 0.56).toFixed(1);
+      const bnRx = (b.r * 0.22).toFixed(1);
+      const bnRy = (b.r * 0.09).toFixed(1);
+      const bnRot = (bounceDeg + 90).toFixed(1);
+
+      const sw = Math.max(1.15, b.r * 0.088).toFixed(2);
+      shapes +=
+        '<g>' +
+          '<circle cx="' + b.cx + '" cy="' + b.cy + '" r="' + (b.r * 1.03).toFixed(1) + '" fill="url(#' + fillId + ')" filter="url(#bub_soft_f_' + uid + ')"/>' +
+          '<circle cx="' + b.cx + '" cy="' + b.cy + '" r="' + b.r + '" fill="none" stroke="url(#' + rimId + ')" stroke-width="' + sw + '" filter="url(#bub_rim_f_' + uid + ')"/>' +
+          '<ellipse cx="' + hlX + '" cy="' + hlY + '" rx="' + hlRx + '" ry="' + hlRy + '" transform="rotate(' + hlRot + ' ' + hlX + ' ' + hlY + ')" fill="#ffffff" fill-opacity="' + (0.84 * atten).toFixed(2) + '" filter="url(#bub_hl_f_' + uid + ')"/>' +
+          '<ellipse cx="' + bnX + '" cy="' + bnY + '" rx="' + bnRx + '" ry="' + bnRy + '" transform="rotate(' + bnRot + ' ' + bnX + ' ' + bnY + ')" fill="#9e9fe6" fill-opacity="0.46" filter="url(#bub_rim_f_' + uid + ')"/>' +
+        '</g>';
+    }
+    return { defs: defs, shapes: shapes };
   }
 
   const STANDBY_BIND_KEYS = new Set([
@@ -272,6 +333,7 @@
         '</g>' +
       '</svg>';
     }
+    const bub = buildRoseBubbles(uid);
     return '<svg viewBox="135 285 755 455" xmlns="http://www.w3.org/2000/svg">' +
       '<defs>' +
         '<clipPath id="' + cp + '"><path d="' + STANDBY_HEC_PATH + '"/></clipPath>' +
@@ -282,8 +344,8 @@
           '<stop offset="84%" stop-color="#3f407a"/>' +
           '<stop offset="100%" stop-color="#7677c4"/>' +
         '</linearGradient>' +
-        '<linearGradient id="sbgl_' + uid + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
-          '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.40"/>' +
+        '<linearGradient id="sbgl_' + uid + '" x1="0%" y1="0%" x2="35%" y2="100%">' +
+          '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>' +
           '<stop offset="46%" stop-color="#ffffff" stop-opacity="0.04"/>' +
           '<stop offset="100%" stop-color="#5a5b9f" stop-opacity="0.22"/>' +
         '</linearGradient>' +
@@ -292,33 +354,14 @@
           '<stop offset="52%" stop-color="#9e9fe6"/>' +
           '<stop offset="100%" stop-color="#5a5b9f"/>' +
         '</linearGradient>' +
-        '<radialGradient id="bub_soft_' + uid + '" cx="38%" cy="34%" r="64%">' +
-          '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>' +
-          '<stop offset="44%" stop-color="#5a5b9f" stop-opacity="0.02"/>' +
-          '<stop offset="72%" stop-color="#8788d4" stop-opacity="0.20"/>' +
-          '<stop offset="86%" stop-color="#a5f3fc" stop-opacity="0.34"/>' +
-          '<stop offset="94%" stop-color="#c3c4f5" stop-opacity="0.22"/>' +
-          '<stop offset="100%" stop-color="#5a5b9f" stop-opacity="0"/>' +
-        '</radialGradient>' +
-        '<linearGradient id="bub_rim_' + uid + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
-          '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>' +
-          '<stop offset="35%" stop-color="#a5f3fc" stop-opacity="0.62"/>' +
-          '<stop offset="70%" stop-color="#9e9fe6" stop-opacity="0.62"/>' +
-          '<stop offset="100%" stop-color="#5a5b9f" stop-opacity="0.55"/>' +
-        '</linearGradient>' +
         '<filter id="sbf_' + uid + '" x="-20%" y="-20%" width="140%" height="140%">' +
           '<feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#5a5b9f" flood-opacity="0.68"/>' +
           '<feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#9e9fe6" flood-opacity="0.32"/>' +
         '</filter>' +
-        '<filter id="bub_feather_' + uid + '" x="-40%" y="-40%" width="180%" height="180%">' +
-          '<feGaussianBlur stdDeviation="2.6"/>' +
-        '</filter>' +
-        '<filter id="bub_edge_blur_' + uid + '" x="-40%" y="-40%" width="180%" height="180%">' +
-          '<feGaussianBlur stdDeviation="1.9"/>' +
-        '</filter>' +
-        '<filter id="bub_hl_blur_' + uid + '" x="-60%" y="-60%" width="220%" height="220%">' +
-          '<feGaussianBlur stdDeviation="1.1"/>' +
-        '</filter>' +
+        '<filter id="bub_soft_f_' + uid + '" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="0.95"/></filter>' +
+        '<filter id="bub_rim_f_' + uid + '" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="0.65"/></filter>' +
+        '<filter id="bub_hl_f_' + uid + '" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.45"/></filter>' +
+        bub.defs +
       '</defs>' +
       '<g filter="url(#sbf_' + uid + ')">' +
         '<path d="' + STANDBY_HEC_PATH + '" fill="url(#g_' + uid + ')" stroke="url(#sbrim_' + uid + ')" stroke-width="4" stroke-linejoin="round"/>' +
@@ -326,16 +369,7 @@
           '<rect x="155" y="305" width="715" height="415" fill="url(#sbgl_' + uid + ')"/>' +
         '</g>' +
       '</g>' +
-      '<g>' +
-        standbyBubbleSvg(176, 358, 23, uid) +
-        standbyBubbleSvg(158, 414, 11, uid) +
-        standbyBubbleSvg(316, 424, 14, uid) +
-        standbyBubbleSvg(634, 344, 18, uid) +
-        standbyBubbleSvg(668, 374, 9, uid) +
-        standbyBubbleSvg(846, 636, 20, uid) +
-        standbyBubbleSvg(818, 674, 10, uid) +
-        standbyBubbleSvg(552, 578, 13, uid) +
-      '</g>' +
+      '<g>' + bub.shapes + '</g>' +
     '</svg>';
   }
 
