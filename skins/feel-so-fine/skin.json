@@ -2,7 +2,7 @@
   "id": "feel-so-fine",
   "name": "feel so fine coffee",
   "nameEn": "feel so fine coffee",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "feel so fine coffee",
   "description": "基于默认暗色的定制主题：左侧新增常用 1/2 快捷曲线卡（明显选中高亮），待机页、实时曲线区、智萃窗口与杯末评分窗口统一搭配水平白线稿底纹，并支持官方 B2 鉴权直连。",
   "colorScheme": "dark",
