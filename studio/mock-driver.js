@@ -314,7 +314,12 @@
       hasGrinder: true,
       takeover: isTakeover,
       equipOn: !!st.equipOn,
-      hasEquipTool: !!(st.equipOn && st.equipTool)
+      hasEquipTool: !!(st.equipOn && st.equipTool),
+      fav1Name: MOCK_PROFILES[0].name,
+      fav2Name: MOCK_PROFILES[1].name,
+      fav1Empty: false,
+      fav2Empty: false,
+      activeFav: st.curveIdx === 0 ? 1 : (st.curveIdx === 1 ? 2 : 0)
     };
   }
 
@@ -1346,6 +1351,18 @@
   // ---- 21 Mock Actions (100% aligned with validate-skin.mjs KNOWN_ACTIONS) ----
   const ACTIONS = {
     'pick-curve': function () { openCurvePicker(); },
+    'select-fav-1': function () {
+      st.curveIdx = 0;
+      st.targetTemp = MOCK_PROFILES[0].temp;
+      st.targetWeight = MOCK_PROFILES[0].weight;
+      syncDom();
+    },
+    'select-fav-2': function () {
+      st.curveIdx = 1;
+      st.targetTemp = MOCK_PROFILES[1].temp;
+      st.targetWeight = MOCK_PROFILES[1].weight;
+      syncDom();
+    },
     'new-curve': function () { openEditorModal(true); },
     'edit-curve': function () { openEditorModal(false); },
     'import-curve-share': function () { showToast(t('通过分享码下载曲线') + ' (Mock)'); },

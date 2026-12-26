@@ -1,0 +1,151 @@
+<div class="fsf-root">
+  <aside class="fsf-aside">
+    <!-- 主曲线卡片（现有入口） -->
+    <div class="fsf-card fsf-curve-card">
+      <div class="fsf-card-head">
+        <span class="fsf-k" data-i18n="曲线选择">曲线选择</span>
+        <div class="fsf-head-badges">
+          <span class="fsf-active-badge fsf-badge-main"><i class="fsf-badge-dot"></i>当前</span>
+          <span class="fsf-eq-pill" data-hec-bind="equipTool" data-hec-show="hasEquipTool"></span>
+        </div>
+      </div>
+
+      <button type="button" class="fsf-curve-btn" data-hec-action="pick-curve">
+        <span class="fsf-curve-name" data-hec-bind="curveName">—</span>
+        <span class="fsf-arr">▾</span>
+      </button>
+
+      <div class="fsf-curve-acts">
+        <button type="button" class="fsf-actbtn" data-hec-action="new-curve" data-i18n-title="新建曲线" title="新建曲线">＋</button>
+        <button type="button" class="fsf-actbtn" data-hec-action="edit-curve" data-i18n-title="编辑曲线" title="编辑曲线">✎</button>
+        <button type="button" class="fsf-actbtn" data-hec-action="import-curve-share" data-i18n-title="通过分享码下载曲线" title="通过分享码下载曲线">↓</button>
+      </div>
+
+      <div class="fsf-sb-row">
+        <button type="button" class="fsf-sb-main" data-hec-action="equip-open">
+          <span class="fsf-sb-spark"></span>
+          <span class="fsf-sb-txt" data-hec-bind="equipLabel">开启智萃</span>
+        </button>
+        <button type="button" class="fsf-sb-track" data-hec-action="equip-toggle" data-i18n-title="点击切换开/关" title="点击切换开/关">
+          <span class="fsf-sb-knob"></span>
+        </button>
+      </div>
+
+      <div class="fsf-tags">
+        <span class="fsf-tag" data-hec-bind="curveTag">—</span>
+      </div>
+    </div>
+
+    <!-- 新增：收窄的上下双常用曲线卡片（无温重行，点击同步刷新下方拨轮） -->
+    <div class="fsf-favs">
+      <button type="button" class="fsf-fav-card fsf-fav-1" data-hec-action="select-fav-1">
+        <span class="fsf-fav-top">
+          <span class="fsf-fav-k">常用 1</span>
+          <span class="fsf-active-badge fsf-badge-fav1"><i class="fsf-badge-dot"></i>当前</span>
+        </span>
+        <span class="fsf-fav-name" data-hec-bind="fav1Name">空位</span>
+      </button>
+
+      <button type="button" class="fsf-fav-card fsf-fav-2" data-hec-action="select-fav-2">
+        <span class="fsf-fav-top">
+          <span class="fsf-fav-k">常用 2</span>
+          <span class="fsf-active-badge fsf-badge-fav2"><i class="fsf-badge-dot"></i>当前</span>
+        </span>
+        <span class="fsf-fav-name" data-hec-bind="fav2Name">空位</span>
+      </button>
+    </div>
+
+    <!-- 温度拨盘 -->
+    <div class="fsf-dial fsf-dial-temp">
+      <div class="fsf-k" data-i18n="萃取温度">萃取温度</div>
+      <div class="fsf-dial-body">
+        <button type="button" class="fsf-dial-num" data-hec-action="temp-keypad">
+          <span class="fsf-dv" data-hec-bind="targetTemp">92.0</span><small>°C</small>
+        </button>
+        <div class="fsf-dial-tri">
+          <button type="button" data-hec-action="temp-up" aria-label="温度加">▲</button>
+          <button type="button" data-hec-action="temp-down" aria-label="温度减">▼</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 液重拨盘 -->
+    <div class="fsf-dial fsf-dial-weight">
+      <div class="fsf-k" data-i18n="萃取液重">萃取液重</div>
+      <div class="fsf-dial-body">
+        <button type="button" class="fsf-dial-num" data-hec-action="weight-keypad">
+          <span class="fsf-dv" data-hec-bind="targetWeight">36.0</span><small>g</small>
+        </button>
+        <div class="fsf-dial-tri">
+          <button type="button" data-hec-action="weight-up" aria-label="液重加">▲</button>
+          <button type="button" data-hec-action="weight-down" aria-label="液重减">▼</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 宿主插槽：磨豆机 & 记得饮咖侧栏卡 -->
+    <div class="fsf-slot-grinder" data-hec-slot="grinder"></div>
+    <div class="fsf-slot-bean" data-hec-slot="bean"></div>
+
+    <div class="fsf-spacer"></div>
+
+    <!-- 连接与控制模式 -->
+    <div class="fsf-conn-block">
+      <div class="fsf-side-k" data-i18n="Decaid 地址">Decaid 地址</div>
+      <button type="button" class="fsf-connbtn fsf-conn" data-hec-action="conn">
+        <span class="fsf-dot"></span>
+        <span class="fsf-conn-lb" data-hec-bind="connLabel">—</span>
+        <span class="fsf-arr">▾</span>
+      </button>
+    </div>
+
+    <div class="fsf-conn-block" data-hec-show="isHx">
+      <div class="fsf-side-k" data-i18n="控制模式">控制模式</div>
+      <button type="button" class="fsf-connbtn fsf-alg" data-hec-action="alg-mode">
+        <span class="fsf-dot"></span>
+        <span class="fsf-conn-lb" data-hec-bind="algMode">—</span>
+        <span class="fsf-arr">▾</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 右侧遥测 + 统一居中 20% 底纹的实时曲线区 -->
+  <section class="fsf-main">
+    <div class="fsf-takeover" data-hec-slot="takeover"></div>
+
+    <div class="fsf-cards">
+      <div class="fsf-stat">
+        <span class="fsf-sk" data-i18n="时刻">时刻</span>
+        <b class="fsf-sv" data-hec-bind="time">0:00.0</b>
+      </div>
+      <button type="button" class="fsf-stat fsf-tare" data-hec-action="tare" data-i18n-title="去皮" title="去皮">
+        <span class="fsf-sk" data-i18n="秤重">秤重</span>
+        <b class="fsf-sv"><span data-hec-bind="weight">—</span><small>g</small></b>
+      </button>
+      <div class="fsf-stat">
+        <span class="fsf-sk" data-i18n="杯流">杯流</span>
+        <b class="fsf-sv fsf-c-flow"><span data-hec-bind="flow">—</span><small>g/s</small></b>
+      </div>
+      <div class="fsf-stat">
+        <span class="fsf-sk" data-i18n="压力">压力</span>
+        <b class="fsf-sv fsf-c-press"><span data-hec-bind="pressure">—</span><small>bar</small></b>
+      </div>
+      <div class="fsf-stat">
+        <span class="fsf-sk" data-i18n="温度">温度</span>
+        <b class="fsf-sv fsf-c-temp"><span data-hec-bind="temp">—</span><small>°C</small></b>
+      </div>
+      <div class="fsf-stat">
+        <span class="fsf-sk" data-i18n="阶段">阶段</span>
+        <span class="fsf-phase-pill" data-hec-bind="phase">—</span>
+      </div>
+      <div class="fsf-stat" data-hec-show="isHx">
+        <span class="fsf-sk" data-i18n="趋势">趋势</span>
+        <b class="fsf-sv fsf-c-gold" data-hec-bind="trendAng">—</b>
+      </div>
+    </div>
+
+    <div class="fsf-charts-stage">
+      <div class="fsf-charts-slot" data-hec-slot="charts"></div>
+    </div>
+  </section>
+</div>

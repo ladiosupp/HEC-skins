@@ -1,0 +1,75 @@
+/* feel so fine coffee — 全局暗色覆盖与智萃弹窗线稿底纹（零 backdrop-filter） */
+:root[data-skin="feel-so-fine"] {
+  color-scheme: dark;
+  --fsf-bg: #121418;
+  --fsf-surface: #14171c;
+  --fsf-card: #191d23;
+  --fsf-border: #262a31;
+  --fsf-border-hi: #2a2f38;
+  --fsf-accent: #e8833a;
+  --fsf-accent-soft: rgba(232, 131, 58, 0.18);
+  --fsf-blue: #6ea8fe;
+  --fsf-green: #7ed492;
+  --fsf-gold: #f5c078;
+}
+
+/* 智萃窗口底纹（识别窗 / 工具列表窗 / 5 次称重录入窗） */
+:root[data-skin="feel-so-fine"] .eq-boot-modal,
+:root[data-skin="feel-so-fine"] .eq-list-modal,
+:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal {
+  position: relative;
+  overflow: hidden;
+  background: #171a20;
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal::before,
+:root[data-skin="feel-so-fine"] .eq-list-modal::before,
+:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('./assets/feel-so-fine-lockup.png') center center / min(58%, 500px) auto no-repeat;
+  opacity: 0.10;
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal > *,
+:root[data-skin="feel-so-fine"] .eq-list-modal > *,
+:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-top,
+:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-footer,
+:root[data-skin="feel-so-fine"] .eq-list-modal .eq-list-head,
+:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal .eq-enroll-foot {
+  background: rgba(20, 23, 28, 0.90);
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-hero {
+  background: linear-gradient(180deg, rgba(26, 34, 48, 0.42), transparent);
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-pane {
+  background: rgba(20, 23, 28, 0.62);
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-card {
+  background: rgba(20, 23, 28, 0.80);
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-card.active {
+  background: rgba(34, 26, 18, 0.88);
+  border-color: #e8833a;
+  box-shadow: inset 3px 0 0 #e8833a;
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .tool-row-card {
+  background: rgba(23, 27, 34, 0.82);
+}
+
+:root[data-skin="feel-so-fine"] .eq-list-modal .eq-list-scroll {
+  background: transparent;
+}

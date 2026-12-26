@@ -32,7 +32,7 @@
 `publishSkinState()` 发布以下 **34** 个状态键（25 文本 + 9 布尔，`null`/`undefined` 在 `data-hec-bind` 中渲染为 `—`）：
 
 - **连接与机态**：`state`（机态文案）、`stateRaw`（原始机态如 `idle`/`espresso`）、`connState`（`idle`/`ok`/`err` 等）、`connLabel`（主机地址或「未连接」）、`sleepLabel`（「休眠」/「唤醒」）
-- **曲线与目标**：`algMode`（控制模式）、`curveName`（曲线名）、`curveTag`（曲线摘要）、`targetTemp`（目标温度 `92.0`）、`targetWeight`（目标液重 `36.0`）
+- **曲线与目标**：`algMode`（控制模式）、`curveName`（曲线名）、`curveTag`（曲线摘要）、`targetTemp`（目标温度 `92.0`）、`targetWeight`（目标液重 `36.0`）、`fav1Name` / `fav2Name`（常用 1/2 曲线名，空位返回「空位」）、`fav1Empty` / `fav2Empty`（布尔，是否为空位）、`activeFav`（整数 `0` / `1` / `2`，当前选中是否命中常用 1/2）
 - **实时遥测**：`time`（计时 `0:00.0`）、`weight`（秤重）、`flow`（杯流/均值）、`pressure`（压力）、`temp`（混合温度）、`mflow`（机流）、`phase`（阶段名）、`trendAng`（趋势倾角如 `12°`）、`waterMm`（水位如 `42.5 mm`）
 - **磨豆机与智萃**：`grinderName`、`grinderGap`、`grinderUnit`、`grinderRpm`、`equipLabel`（「智萃已开启」/「开启智萃」）、`equipTool`（当前识别萃取工具名）
 - **布尔显隐（适合 `data-hec-show` / `data-hec-hide`）**：`isHx`、`extracting`、`locked`、`asleep`、`connected`、`hasGrinder`、`takeover`、`equipOn`、`hasEquipTool`
@@ -43,18 +43,19 @@
 
 | 分类 | 动作名 | 说明 |
 | --- | --- | --- |
-| 曲线 | `pick-curve` / `new-curve` / `edit-curve` / `import-curve-share` | 打开选曲线弹窗 / 新建曲线 / 编辑当前曲线 / 分享码下载曲线 |
+| 曲线 | `pick-curve` / `select-fav-1` / `select-fav-2` / `new-curve` / `edit-curve` / `import-curve-share` | 打开选曲线弹窗 / 一键切换常用 1 / 一键切换常用 2 / 新建曲线 / 编辑当前曲线 / 分享码下载曲线 |
 | 温度拨盘 | `temp-up` / `temp-down` / `temp-keypad` | 温度 + / - / 弹出数字键盘 |
 | 液重拨盘 | `weight-up` / `weight-down` / `weight-keypad` | 液重 + / - / 弹出数字键盘（HX 模式下锁定提示） |
 | 智萃 | `equip-open` / `equip-toggle` / `equip-tools` | 开启并打开智萃弹窗 / 切换智萃开或关 / 打开萃取工具档案列表 |
 | 控制与系统 | `tare` / `conn` / `alg-mode` / `sleep` / `grinder` / `review-score` / `settings` / `mode-replay` | 秤去皮 / 连接地址 / 切换控制模式 / 休眠唤醒 / 磨豆机开关 / 最近杯末评分 / 打开设置 / 切到回放模式 |
 
-## 5. 宿主插槽（`data-hec-slot`，共 3 个）
+## 5. 宿主插槽（`data-hec-slot`，共 4 个）
 
 将宿主复合节点（保留 Canvas 与事件监听）迁入 `homeHtml`：
 - `data-hec-slot="charts"`：迁入 `#boxFlow`、`#boxPress`、`#boxMerge`
 - `data-hec-slot="takeover"`：迁入 `#takeoverBanner`
 - `data-hec-slot="grinder"`：迁入 `#cardGrinder`
+- `data-hec-slot="bean"`：迁入 `#cardBean`
 
 ## 6. 根状态属性（写入 `#skinHome`，共 8 个）
 
@@ -67,6 +68,8 @@
 - `data-hec-weight-locked`（`1` / `0`，`locked || isHx`）
 - `data-hec-asleep`（`1` / `0`）
 - `data-hec-equip`（`1` / `0`，智萃开关状态）
+- `data-hec-active-fav`（`0` / `1` / `2`，当前选中曲线命中的常用位）
+- `data-hec-fav1-empty` / `data-hec-fav2-empty`（`1` / `0`，常用 1/2 是否为空位）
 
 同时写入以下无单位数值 CSS 自定义属性（供纯 CSS 指针表盘与进度条使用，非数值时自动移除）：
 - `--hec-num-ready`（恒为 `1`，用于兼容旧版宿主降级）

@@ -1,0 +1,644 @@
+/* feel so fine coffee — Level 2 自定义首页布局（基于默认暗色）
+ * 严格遵循 HEC 零脚本与 Android WebView 性能规范（图表区禁 backdrop-filter）
+ */
+.fsf-root {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  background: #121418;
+  color: #e8eaee;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow: hidden;
+}
+
+/* 左侧控制栏 */
+.fsf-aside {
+  width: 224px;
+  flex: none;
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #14171c;
+  border-right: 1px solid #262a31;
+  overflow-y: auto;
+}
+
+.fsf-card,
+.fsf-dial,
+.fsf-fav-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1b2027, #161a20);
+  border: 1px solid #2a2f38;
+  border-radius: 11px;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.fsf-card::before,
+.fsf-fav-card::before,
+.fsf-dial::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #6ea8fe, rgba(110, 168, 254, 0.08));
+}
+
+.fsf-curve-card {
+  padding: 8px 10px 9px;
+  flex: none;
+}
+
+.fsf-curve-card::before,
+.fsf-fav-card::before {
+  background: #353c48;
+}
+
+.fsf-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.fsf-head-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fsf-k,
+.fsf-side-k {
+  font-size: 11px;
+  color: #8b93a1;
+  letter-spacing: .04em;
+  flex: none;
+}
+
+.fsf-side-k {
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  margin-bottom: 4px;
+}
+
+.fsf-eq-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #182336;
+  color: #9cc0ff;
+  border: 1px solid #33507e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 96px;
+}
+
+.fsf-eq-pill[hidden] { display: none; }
+
+/* 「当前」高亮徽章 */
+.fsf-active-badge {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 15px;
+  background: #e8833a;
+  color: #1a1208;
+  white-space: nowrap;
+  flex: none;
+}
+
+.fsf-badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1a1208;
+}
+
+/* 三选一明显高亮态：主曲线卡(0) / 常用1(1) / 常用2(2) */
+#skinHome[data-hec-active-fav="0"] .fsf-curve-card,
+#skinHome[data-hec-active-fav="1"] .fsf-fav-1,
+#skinHome[data-hec-active-fav="2"] .fsf-fav-2 {
+  background: linear-gradient(135deg, rgba(232, 131, 58, 0.22) 0%, rgba(28, 22, 18, 0.96) 58%, #181716 100%);
+  border-color: #e8833a;
+  box-shadow: 0 0 0 1px rgba(232, 131, 58, 0.36), 0 0 16px rgba(232, 131, 58, 0.22);
+}
+
+#skinHome[data-hec-active-fav="0"] .fsf-curve-card::before,
+#skinHome[data-hec-active-fav="1"] .fsf-fav-1::before,
+#skinHome[data-hec-active-fav="2"] .fsf-fav-2::before {
+  width: 3px;
+  background: linear-gradient(180deg, #ffbe82, #e8833a);
+  box-shadow: 0 0 10px rgba(232, 131, 58, 0.85);
+}
+
+#skinHome[data-hec-active-fav="0"] .fsf-badge-main,
+#skinHome[data-hec-active-fav="1"] .fsf-badge-fav1,
+#skinHome[data-hec-active-fav="2"] .fsf-badge-fav2 {
+  display: inline-flex;
+}
+
+#skinHome[data-hec-active-fav="1"] .fsf-fav-1 .fsf-fav-k,
+#skinHome[data-hec-active-fav="2"] .fsf-fav-2 .fsf-fav-k {
+  color: #f5c078;
+}
+
+#skinHome[data-hec-active-fav="1"] .fsf-fav-1 .fsf-fav-name,
+#skinHome[data-hec-active-fav="2"] .fsf-fav-2 .fsf-fav-name {
+  color: #ffffff;
+}
+
+.fsf-curve-btn {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  background: #0e1116;
+  color: #e8eaee;
+  border: 1px solid #333a44;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font: 600 12px/1.35 ui-monospace, monospace;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fsf-curve-name {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.fsf-arr {
+  color: #6f87ad;
+  font-size: 11px;
+  flex: none;
+}
+
+.fsf-curve-acts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.fsf-actbtn {
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid #2a2f38;
+  background: #14171c;
+  color: #cfd5de;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.fsf-actbtn:first-child { color: #9cc0ff; }
+.fsf-actbtn:active { transform: scale(.95); }
+
+.fsf-sb-row {
+  margin-top: 6px;
+  height: 28px;
+  border-radius: 8px;
+  padding: 0 7px 0 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #12161d;
+  border: 1px solid #2d3442;
+}
+
+#skinHome[data-hec-equip="1"] .fsf-sb-row {
+  background: linear-gradient(95deg, rgba(110, 168, 254, .16) 0%, rgba(232, 131, 58, .15) 55%, rgba(126, 212, 146, .16) 100%);
+  border-color: rgba(110, 168, 254, .65);
+  box-shadow: 0 0 12px rgba(110, 168, 254, .2);
+}
+
+.fsf-sb-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #e8eaee;
+  cursor: pointer;
+}
+
+.fsf-sb-spark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6b7380;
+  flex: none;
+}
+
+#skinHome[data-hec-equip="1"] .fsf-sb-spark {
+  background: #7ed492;
+  box-shadow: 0 0 8px #7ed492;
+}
+
+.fsf-sb-txt {
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fsf-sb-track {
+  width: 32px;
+  height: 17px;
+  border-radius: 999px;
+  border: 1px solid #394252;
+  background: #232833;
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+}
+
+#skinHome[data-hec-equip="1"] .fsf-sb-track {
+  background: linear-gradient(90deg, #4b8bf5, #e8833a);
+  border-color: rgba(255, 255, 255, .35);
+}
+
+.fsf-sb-knob {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cfd5de;
+  position: absolute;
+  top: 1.5px;
+  left: 2px;
+  transition: transform .2s ease;
+}
+
+#skinHome[data-hec-equip="1"] .fsf-sb-knob {
+  transform: translateX(14px);
+  background: #fff;
+}
+
+.fsf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.fsf-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 1px 8px;
+  background: #3d2c17;
+  color: #f5c078;
+}
+
+/* 收窄上下双常用卡片（无温度/液重行） */
+.fsf-favs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: none;
+}
+
+.fsf-fav-card {
+  width: 100%;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  cursor: pointer;
+  color: #dce2ea;
+}
+
+.fsf-fav-card:active { transform: scale(.99); }
+
+.fsf-fav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fsf-fav-k {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b93a1;
+  line-height: 1.25;
+}
+
+.fsf-fav-name {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#skinHome[data-hec-fav1-empty="1"] .fsf-fav-1 .fsf-fav-name,
+#skinHome[data-hec-fav2-empty="1"] .fsf-fav-2 .fsf-fav-name {
+  color: #6b7380;
+  font-weight: 500;
+}
+
+/* 温度 & 液重拨盘 */
+.fsf-dial {
+  padding: 7px 10px 8px;
+  flex: none;
+}
+
+#skinHome[data-hec-weight-locked="1"] .fsf-dial-weight::before {
+  background: linear-gradient(180deg, #b04a44, rgba(176, 74, 68, 0.06));
+}
+
+.fsf-dial-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fsf-dial-num {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 1px 0 1px 3px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fsf-dv {
+  font-family: var(--tech);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.15;
+  color: #dceaff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px rgba(110, 168, 254, .32);
+}
+
+.fsf-dial-num small {
+  font-size: 11px;
+  color: #8b93a1;
+  margin-left: 2px;
+}
+
+#skinHome[data-hec-weight-locked="1"] .fsf-dial-weight .fsf-dv {
+  opacity: 0.65;
+}
+
+.fsf-dial-tri {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.fsf-dial-tri button {
+  width: 24px;
+  height: 18px;
+  border: 1px solid #33507e;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #232c3a, #1a212c);
+  color: #9cc0ff;
+  font-size: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.fsf-dial-tri button:active { transform: scale(.92); }
+
+.fsf-slot-grinder,
+.fsf-slot-bean {
+  flex: none;
+}
+
+.fsf-spacer { flex: 1; min-height: 2px; }
+
+.fsf-conn-block { flex: none; }
+
+.fsf-connbtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  border: 1px solid #333a44;
+  border-radius: 9px;
+  padding: 7px 9px;
+  font: 12px ui-monospace, monospace;
+  cursor: pointer;
+  background: #0e1116;
+  color: #cfd5de;
+}
+
+.fsf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b93a1;
+  flex: none;
+}
+
+.fsf-conn-lb {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#skinHome[data-hec-conn="ok"] .fsf-conn {
+  border-color: #2c5a3c;
+  color: #8fe0b0;
+  background: #101d16;
+}
+
+#skinHome[data-hec-conn="ok"] .fsf-conn .fsf-dot {
+  background: #7ed492;
+}
+
+#skinHome[data-hec-hx="1"] .fsf-alg {
+  border-color: #6b5a2e;
+  color: #f5c078;
+  background: #1a1710;
+}
+
+#skinHome[data-hec-hx="1"] .fsf-alg .fsf-dot {
+  background: #f0a84e;
+}
+
+/* 右侧主视区 */
+.fsf-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow: hidden;
+}
+
+.fsf-takeover { flex: none; }
+.fsf-takeover:empty { display: none; }
+
+.fsf-cards {
+  display: flex;
+  gap: 7px;
+  flex: none;
+}
+
+.fsf-stat {
+  flex: 1;
+  min-width: 0;
+  background: #191d23;
+  border: 1px solid #2a2f38;
+  border-radius: 10px;
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  color: #e8eaee;
+}
+
+.fsf-stat[hidden] { display: none; }
+
+.fsf-tare {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.fsf-tare::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #6ea8fe, rgba(110, 168, 254, .05));
+}
+
+.fsf-sk {
+  font-size: 11px;
+  color: #8b93a1;
+  white-space: nowrap;
+  flex: none;
+}
+
+.fsf-sv {
+  font-size: 14.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fsf-sv small {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: #8b93a1;
+  margin-left: 2px;
+}
+
+.fsf-c-flow { color: #63d89b; }
+.fsf-c-press { color: #e8833a; }
+.fsf-c-temp { color: #f2a0aa; }
+.fsf-c-gold { color: #f5c078; }
+
+.fsf-phase-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #2a2f37;
+  color: #cfd5de;
+  white-space: nowrap;
+}
+
+#skinHome[data-hec-extracting="1"] .fsf-phase-pill {
+  background: #173a2a;
+  color: #8fe0b0;
+}
+
+/* 统一居中 20% 白线稿底纹舞台（双图与合图共享同一张不断裂底纹） */
+.fsf-charts-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 12px;
+  background: #14171c;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.fsf-charts-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('./assets/feel-so-fine-lockup.png') center center / min(64%, 560px) auto no-repeat;
+  opacity: 0.20;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fsf-charts-slot {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.fsf-charts-slot .hec-chartbox {
+  background: rgba(23, 26, 31, 0.28);
+  border: 1px solid #262a31;
+  margin-bottom: 0;
+}
+
+.fsf-charts-slot .hec-chartbox h3 {
+  position: relative;
+  z-index: 1;
+}
+
+.fsf-charts-slot .hec-chartbox .rawwin {
+  background: rgba(20, 23, 28, 0.65);
+  border-radius: 6px;
+  padding: 1px 4px;
+}

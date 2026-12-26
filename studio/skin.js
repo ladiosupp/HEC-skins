@@ -465,7 +465,8 @@
   const SLOT_GROUPS = {
     charts: ['boxFlow', 'boxPress', 'boxMerge'],
     takeover: ['takeoverBanner'],
-    grinder: ['cardGrinder']
+    grinder: ['cardGrinder'],
+    bean: ['cardBean']
   };
   const slotAnchors = new Map();
 
@@ -947,7 +948,10 @@
       'data-hec-locked': state.locked ? '1' : '0',
       'data-hec-weight-locked': (state.locked || state.isHx) ? '1' : '0',
       'data-hec-asleep': state.asleep ? '1' : '0',
-      'data-hec-equip': state.equipOn ? '1' : '0'
+      'data-hec-equip': state.equipOn ? '1' : '0',
+      'data-hec-active-fav': state.activeFav ? String(state.activeFav) : '0',
+      'data-hec-fav1-empty': state.fav1Empty ? '1' : '0',
+      'data-hec-fav2-empty': state.fav2Empty ? '1' : '0'
     };
     Object.keys(attrs).forEach(function (k) {
       const ck = 'attr:' + k;
@@ -1029,6 +1033,12 @@
     if (persist !== false) {
       try { localStorage.setItem(STORAGE_KEY, skin.id); } catch (_) {}
     }
+
+    try {
+      if (window.HxBridge && typeof window.HxBridge.setActiveSkin === 'function') {
+        window.HxBridge.setActiveSkin(skin.id);
+      }
+    } catch (_) {}
 
     syncHomeLayout();
     if (standbyVisible) syncStandbyContent();

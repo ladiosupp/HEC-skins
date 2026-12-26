@@ -36,13 +36,13 @@ const URL_ATTRS = new Set(['href', 'src', 'xlink:href', 'action', 'formaction', 
 const DANGEROUS_URL_RE = /^(?:javascript|vbscript|data\s*:\s*text\/html)/i;
 
 const KNOWN_ACTIONS = new Set([
-  'pick-curve', 'new-curve', 'edit-curve', 'import-curve-share',
+  'pick-curve', 'select-fav-1', 'select-fav-2', 'new-curve', 'edit-curve', 'import-curve-share',
   'temp-up', 'temp-down', 'temp-keypad',
   'weight-up', 'weight-down', 'weight-keypad',
   'equip-open', 'equip-toggle', 'equip-tools',
   'tare', 'conn', 'alg-mode', 'sleep', 'grinder', 'review-score', 'settings', 'mode-replay'
 ]);
-const KNOWN_SLOTS = new Set(['charts', 'takeover', 'grinder']);
+const KNOWN_SLOTS = new Set(['charts', 'takeover', 'grinder', 'bean']);
 const KNOWN_STANDBY_BINDS = new Set([
   'clock', 'clockHm', 'clockSec', 'date', 'weekday',
   'state', 'stateRaw', 'asleep', 'connected', 'temp', 'waterMm'
@@ -56,7 +56,8 @@ const KNOWN_STATES = new Set([
   'grinderName', 'grinderGap', 'grinderUnit', 'grinderRpm',
   'equipLabel', 'equipTool',
   'isHx', 'extracting', 'locked', 'asleep', 'connected', 'hasGrinder', 'takeover',
-  'equipOn', 'hasEquipTool'
+  'equipOn', 'hasEquipTool',
+  'fav1Name', 'fav2Name', 'fav1Empty', 'fav2Empty', 'activeFav'
 ]);
 
 function isValidSkinId(id) {
