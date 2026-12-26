@@ -216,7 +216,8 @@
 
   // ---- Studio runtime state ----
   const st = {
-    scene: 'extracting', // idle | extracting | takeover | sleep
+    scene: 'extracting', // idle | extracting | takeover | sleep | standby
+    prevScene: 'extracting',
     modal: 'none',       // none | kp | curve | summary | sleep | settings | conn | grinder | editor
     controlMode: true,
     isHx: true,
@@ -1534,6 +1535,20 @@
       openReportModal('overview');
       return;
     }
+    if (s === 'standby') {
+      closeAllModals();
+      if (st.scene !== 'standby') st.prevScene = st.scene || 'extracting';
+      st.scene = 'standby';
+      syncDom();
+      if (window.HecSkin && typeof window.HecSkin.enterStandby === 'function') {
+        window.HecSkin.enterStandby();
+      }
+      notifyStudioChange();
+      return;
+    }
+    if (window.HecSkin && typeof window.HecSkin.isStandbyVisible === 'function' && window.HecSkin.isStandbyVisible()) {
+      window.HecSkin.exitStandby();
+    }
     closeAllModals();
     if (s === 'idle' || s === 'extracting' || s === 'takeover' || s === 'sleep') {
       st.scene = s;
@@ -1625,6 +1640,13 @@
     window.addEventListener('hechomelayoutchange', function () {
       syncDom();
       requestAnimationFrame(drawAllCharts);
+    });
+    window.addEventListener('hecstandbychange', function (ev) {
+      if (ev && ev.detail && !ev.detail.visible && st.scene === 'standby') {
+        st.scene = st.prevScene || 'extracting';
+        syncDom();
+        notifyStudioChange();
+      }
     });
     window.addEventListener('resize', drawAllCharts);
 

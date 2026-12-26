@@ -43,6 +43,11 @@ const KNOWN_ACTIONS = new Set([
   'tare', 'conn', 'alg-mode', 'sleep', 'grinder', 'review-score', 'settings', 'mode-replay'
 ]);
 const KNOWN_SLOTS = new Set(['charts', 'takeover', 'grinder']);
+const KNOWN_STANDBY_BINDS = new Set([
+  'clock', 'clockHm', 'clockSec', 'date', 'weekday',
+  'state', 'stateRaw', 'asleep', 'connected', 'temp', 'waterMm'
+]);
+const MIN_APP_VER_RE = /^\d+\.\d+(?:\.\d+)?$/;
 const KNOWN_STATES = new Set([
   'state', 'stateRaw', 'connState', 'connLabel', 'algMode',
   'curveName', 'curveTag', 'targetTemp', 'targetWeight',
@@ -302,7 +307,8 @@ function collectDirEntries(rootDir, errors) {
 
 // ---- homeHtml static security & contract check ----
 
-function validateHomeHtml(html, relPath, errors, warnings) {
+function validateHomeHtml(html, relPath, errors, warnings, fieldName = 'homeHtml') {
+  const isStandby = fieldName === 'standbyHtml';
   const stripped = html.replace(/<!--[\s\S]*?-->/g, '');
   const tagRe = /<\s*\/?\s*([a-zA-Z][a-zA-Z0-9:-]*)([^>]*?)>/g;
   let m;
@@ -315,7 +321,7 @@ function validateHomeHtml(html, relPath, errors, warnings) {
       errors.push({
         code: 'HTML_BLOCKED_TAG',
         path: relPath,
-        message: `homeHtml 禁止使用 <${tagName}> 标签（会被 skin.js 消毒移除）`
+        message: `${fieldName} 禁止使用 <${tagName}> 标签（会被 skin.js 消毒移除）`
       });
     }
 
@@ -332,7 +338,7 @@ function validateHomeHtml(html, relPath, errors, warnings) {
         errors.push({
           code: 'HTML_INLINE_EVENT',
           path: relPath,
-          message: `homeHtml 禁止内联事件属性 ${attrName}`
+          message: `${fieldName} 禁止内联事件属性 ${attrName}`
         });
       }
 
@@ -342,32 +348,56 @@ function validateHomeHtml(html, relPath, errors, warnings) {
           errors.push({
             code: 'HTML_DANGEROUS_URL',
             path: relPath,
-            message: `homeHtml 禁止危险 URL 协议 (${attrName}="${attrVal.slice(0, 40)}")`
+            message: `${fieldName} 禁止危险 URL 协议 (${attrName}="${attrVal.slice(0, 40)}")`
           });
         }
       }
 
-      if (attrName === 'data-hec-action' && attrVal && !KNOWN_ACTIONS.has(attrVal)) {
-        warnings.push({
-          code: 'UNKNOWN_ACTION',
-          path: relPath,
-          message: `未知的 data-hec-action="${attrVal}"`
-        });
-      }
-      if (attrName === 'data-hec-slot' && attrVal && !KNOWN_SLOTS.has(attrVal)) {
-        warnings.push({
-          code: 'UNKNOWN_SLOT',
-          path: relPath,
-          message: `未知的 data-hec-slot="${attrVal}"`
-        });
-      }
-      if ((attrName === 'data-hec-bind' || attrName === 'data-hec-show' || attrName === 'data-hec-hide')
-        && attrVal && !KNOWN_STATES.has(attrVal)) {
-        warnings.push({
-          code: 'UNKNOWN_STATE_KEY',
-          path: relPath,
-          message: `未知的 ${attrName}="${attrVal}"`
-        });
+      if (isStandby) {
+        if (attrName === 'data-hec-action') {
+          warnings.push({
+            code: 'STANDBY_ACTION_IGNORED',
+            path: relPath,
+            message: `standbyHtml 会忽略 data-hec-action="${attrVal}"（待机页单点固定回首页）`
+          });
+        }
+        if (attrName === 'data-hec-slot') {
+          warnings.push({
+            code: 'STANDBY_SLOT_IGNORED',
+            path: relPath,
+            message: `standbyHtml 禁止使用 data-hec-slot="${attrVal}"（运行时会被移除）`
+          });
+        }
+        if (attrName === 'data-hec-bind' && attrVal && !KNOWN_STANDBY_BINDS.has(attrVal)) {
+          warnings.push({
+            code: 'UNKNOWN_STANDBY_BIND',
+            path: relPath,
+            message: `未知的待机绑定 data-hec-bind="${attrVal}"`
+          });
+        }
+      } else {
+        if (attrName === 'data-hec-action' && attrVal && !KNOWN_ACTIONS.has(attrVal)) {
+          warnings.push({
+            code: 'UNKNOWN_ACTION',
+            path: relPath,
+            message: `未知的 data-hec-action="${attrVal}"`
+          });
+        }
+        if (attrName === 'data-hec-slot' && attrVal && !KNOWN_SLOTS.has(attrVal)) {
+          warnings.push({
+            code: 'UNKNOWN_SLOT',
+            path: relPath,
+            message: `未知的 data-hec-slot="${attrVal}"`
+          });
+        }
+        if ((attrName === 'data-hec-bind' || attrName === 'data-hec-show' || attrName === 'data-hec-hide')
+          && attrVal && !KNOWN_STATES.has(attrVal)) {
+          warnings.push({
+            code: 'UNKNOWN_STATE_KEY',
+            path: relPath,
+            message: `未知的 ${attrName}="${attrVal}"`
+          });
+        }
       }
     }
   }
@@ -523,7 +553,13 @@ export function validateSkin(inputPath) {
       errors.push({ code: 'INVALID_DESIGN_SIZE', message: 'designH 必须是正数' });
     }
 
-    for (const field of ['themeCss', 'homeHtml', 'homeCss']) {
+    if (meta.minAppVer !== undefined && meta.minAppVer !== null && !(typeof meta.minAppVer === 'string' && meta.minAppVer.trim() === '')) {
+      if (typeof meta.minAppVer !== 'string' || !MIN_APP_VER_RE.test(meta.minAppVer.trim())) {
+        errors.push({ code: 'INVALID_MIN_APP_VER', path: 'minAppVer', message: `minAppVer 格式不合法（示例 "1.71" 或 "1.71.0"）: ${meta.minAppVer}` });
+      }
+    }
+
+    for (const field of ['themeCss', 'homeHtml', 'homeCss', 'standbyHtml', 'standbyCss']) {
       const val = meta[field];
       if (val === undefined || val === null || (typeof val === 'string' && val.trim() === '')) continue;
       if (typeof val !== 'string') {
@@ -540,8 +576,8 @@ export function validateSkin(inputPath) {
         errors.push({ code: 'MISSING_ASSET', path: rel, message: `缺少声明的资源文件 (${field}): ${rel}` });
         continue;
       }
-      if (field === 'homeHtml') {
-        validateHomeHtml(asset.data.toString('utf8'), rel, errors, warnings);
+      if (field === 'homeHtml' || field === 'standbyHtml') {
+        validateHomeHtml(asset.data.toString('utf8'), rel, errors, warnings, field);
       }
     }
 

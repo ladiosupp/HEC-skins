@@ -12,6 +12,8 @@
   "themeCss": "theme.css",
   "homeHtml": "home.html",
   "homeCss": "home.css",
+  "standbyHtml": "standby.html",
+  "standbyCss": "standby.css",
   "canvas": {
     "raw": "#5ce1a8",
     "target": "#f2c14e",

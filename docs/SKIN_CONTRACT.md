@@ -15,7 +15,7 @@
 
 ## 2. `skin.json` 清单与 `canvas` 键
 
-顶层字段：`id`*、`name`*、`nameEn`、`version`、`author`、`description`、`colorScheme` (`dark`|`light`)、`themeColor`、`designW` (默认 `1280`)、`designH` (默认 `800`)、`themeCss`、`homeHtml`、`homeCss`、`preview`、`canvas`。
+顶层字段：`id`*、`name`*、`nameEn`、`version`、`author`、`description`、`colorScheme` (`dark`|`light`)、`themeColor`、`designW` (默认 `1280`)、`designH` (默认 `800`)、`themeCss`、`homeHtml`、`homeCss`、`standbyHtml`、`standbyCss`、`minAppVer`、`preview`、`canvas`。
 
 > **封面规范（在线皮肤弹窗展示）**：建议在皮肤根目录提供 `preview.webp`（兼容 `preview.png`），**16:10 横屏**，建议分辨率 `960×600` 或 `1280×800`，建议体积 **≤ 120 KB**（硬上限 512 KB，仅允许 `.webp`/`.png` 且校验图片文件头）。`skin.json` 可选显式声明 `"preview": "preview.webp"`；未声明时构建器会自动探测根目录 `preview.webp` / `preview.png`，上传为 `<id>-preview.webp`（或 `.png`）资产，并在 `skins.json` 对应条目自动写入 `preview`（`https://dl.hec.fan/file/hec/skins/<id>-preview.webp`）与 `previewFallback`（GitHub Release 备用源）字段。缺失封面时校验器仅输出温和 warning，不阻断旧皮肤。
 
@@ -72,7 +72,15 @@
 - `--hec-num-ready`（恒为 `1`，用于兼容旧版宿主降级）
 - `--hec-num-pressure` / `--hec-num-mflow` / `--hec-num-flow` / `--hec-num-temp` / `--hec-num-weight` / `--hec-num-target-weight` / `--hec-num-target-temp`
 
-## 7. 校验与打包命令
+## 7. 自定义待机页契约（`standbyHtml` / `standbyCss` / `minAppVer`）
+
+可选覆盖全屏纯黑待机覆盖层（`#skinStandby`），未声明或加载/消毒为空时自动回落内置黑底 `HEC` + 时钟日期待机页：
+- **样式挂载**：`standbyCss` 挂载于独立 `<link id="hecSkinStandbyCss">`，仅在待机页可见期间生效。
+- **消毒规则**：与 `homeHtml` 同款（禁脚本/`<svg>`/`<math>`/`id`/`on*`/危险 URL）；**禁止 `data-hec-slot`、忽略 `data-hec-action`**（待机页单点固定返回首页并防穿透）。
+- **待机绑定白名单（11 键，用于 `data-hec-bind`）**：`clock`、`clockHm`、`clockSec`、`date`、`weekday`、`state`、`stateRaw`、`asleep`、`connected`、`temp`、`waterMm`。
+- **兼容版本声明**：`minAppVer`（格式如 `"1.71"` 或 `"1.71.0"`），随 `skins.json` 透传供客户端拦截不兼容安装；同时 `skins.json` 自动透传 `hasCustomStandby`。
+
+## 8. 校验与打包命令
 
 ```bash
 node HyperExController/tools/skin-kit/validate-skin.mjs <skin-dir-or-zip> [--pack <out.zip>]

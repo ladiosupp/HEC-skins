@@ -71,7 +71,10 @@
 :root[data-skin="barista"] .edt-modal { background: var(--surface); border-color: var(--border-strong); color: var(--fg); }
 :root[data-skin="barista"] .lrn-top,
 :root[data-skin="barista"] .lrn-head,
-:root[data-skin="barista"] .crv-head { background: var(--bg-header); border-bottom-color: var(--border); }
+:root[data-skin="barista"] .crv-head,
+:root[data-skin="barista"] .skin-cat-head { background: var(--bg-header); border-bottom-color: var(--border); }
+:root[data-skin="barista"] .skin-cat-count { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+:root[data-skin="barista"] .skin-cat-card { background: var(--surface-2); border-color: var(--border); }
 :root[data-skin="barista"] .ftab,
 :root[data-skin="barista"] .edt-ftab { color: var(--fg-muted); border-color: var(--border-soft); }
 :root[data-skin="barista"] .ftab.sel,

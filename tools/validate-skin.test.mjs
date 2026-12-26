@@ -210,6 +210,67 @@ try {
   }
   console.log('[PASS] 8. preview cover validation (valid, missing warning, fake header, bad ext, size caps)');
 
+  // 9) Standby overlay & minAppVer checks.
+  {
+    const dir = makeSkin('sb-valid', {
+      id: 'sb-valid', name: 'Standby Valid', version: '1.0.0', minAppVer: '1.71',
+      themeCss: 'theme.css', standbyHtml: 'standby.html', standbyCss: 'standby.css'
+    }, {
+      'theme.css': 'body{}',
+      'standby.css': '.sb{color:#fff}',
+      'standby.html': '<div class="sb"><b data-hec-bind="clockHm">00:00</b><span data-hec-bind="date"></span><span data-hec-bind="waterMm"></span></div>'
+    });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, true, JSON.stringify(rep.errors));
+    assert.ok(!(rep.warnings || []).some((w) => w.code === 'UNKNOWN_STANDBY_BIND' || w.code === 'STANDBY_SLOT_IGNORED' || w.code === 'STANDBY_ACTION_IGNORED'));
+  }
+  {
+    const dir = makeSkin('sb-warns', {
+      id: 'sb-warns', name: 'Standby Warns', version: '1.0.0', minAppVer: '1.71.0',
+      themeCss: 'theme.css', standbyHtml: 'standby.html'
+    }, {
+      'theme.css': 'body{}',
+      'standby.html': '<div data-hec-slot="charts"><button data-hec-action="tare"></button><span data-hec-bind="pressure"></span></div>'
+    });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, true, JSON.stringify(rep.errors));
+    const wCodes = (rep.warnings || []).map((w) => w.code);
+    assert.ok(wCodes.includes('STANDBY_SLOT_IGNORED'), 'warnings=' + wCodes.join(','));
+    assert.ok(wCodes.includes('STANDBY_ACTION_IGNORED'), 'warnings=' + wCodes.join(','));
+    assert.ok(wCodes.includes('UNKNOWN_STANDBY_BIND'), 'warnings=' + wCodes.join(','));
+  }
+  {
+    const dir = makeSkin('sb-blocked', {
+      id: 'sb-blocked', name: 'Standby Blocked', version: '1.0.0',
+      themeCss: 'theme.css', standbyHtml: 'standby.html'
+    }, {
+      'theme.css': 'body{}',
+      'standby.html': '<div><svg></svg><script>alert(1)</script></div>'
+    });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false);
+    assert.ok(codesOf(rep).includes('HTML_BLOCKED_TAG'), 'errors=' + codesOf(rep).join(','));
+  }
+  {
+    const dir = makeSkin('sb-bad-ver', {
+      id: 'sb-bad-ver', name: 'Bad MinAppVer', version: '1.0.0', minAppVer: 'v1.x',
+      themeCss: 'theme.css'
+    }, { 'theme.css': 'body{}' });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false);
+    assert.ok(codesOf(rep).includes('INVALID_MIN_APP_VER'), 'errors=' + codesOf(rep).join(','));
+  }
+  {
+    const dir = makeSkin('sb-missing', {
+      id: 'sb-missing', name: 'Missing Standby', version: '1.0.0',
+      themeCss: 'theme.css', standbyHtml: 'standby.html'
+    }, { 'theme.css': 'body{}' });
+    const rep = reportOf(dir);
+    assert.equal(rep.ok, false);
+    assert.ok(codesOf(rep).includes('MISSING_ASSET'), 'errors=' + codesOf(rep).join(','));
+  }
+  console.log('[PASS] 9. standbyHtml/standbyCss/minAppVer validation (valid, warnings, blocked tags, invalid ver, missing asset)');
+
   console.log('ALL VALIDATE-SKIN H17 CHECKS PASSED');
 } finally {
   try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch (_) {}

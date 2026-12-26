@@ -165,7 +165,11 @@
 :root[data-skin="light"] .arm-dim .cbox { background: #ffffff; border-color: var(--border); color: var(--text); box-shadow: 0 20px 50px rgba(15,23,42,.22); }
 :root[data-skin="light"] .lrn-top,
 :root[data-skin="light"] .lrn-head,
-:root[data-skin="light"] .crv-head { background: #f8fafc; border-bottom-color: var(--border); }
+:root[data-skin="light"] .crv-head,
+:root[data-skin="light"] .skin-cat-head { background: #f8fafc; border-bottom-color: var(--border); }
+:root[data-skin="light"] .skin-cat-count { background: #e8f1ff; border-color: #bfdbfe; color: #1d4ed8; }
+:root[data-skin="light"] .skin-cat-card { background: #f8fafc; border-color: var(--border); }
+:root[data-skin="light"] .skin-cat-card.is-active { border-color: #4ade80; }
 :root[data-skin="light"] .ftab, :root[data-skin="light"] .edt-ftab { color: var(--text-mute); border-color: var(--border-soft); }
 :root[data-skin="light"] .ftab.sel,
 :root[data-skin="light"] .edt-ftab[aria-selected="true"] { background: #ffffff; border-color: var(--border); color: var(--text); }
@@ -338,6 +342,11 @@
 :root[data-skin="light"] .sb-switch-row.on .sb-spark { background: #16a34a; box-shadow: 0 0 6px rgba(22,163,74,.65); }
 :root[data-skin="light"] .sb-sw-pill,
 :root[data-skin="light"] .sum-equip-pill { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+:root[data-skin="light"] .sum-bean-pill { background: #fff7ed; color: #b45309; border-color: #fdba74; }
+:root[data-skin="light"] .sum-merged-pill { border-color: #93c5fd; }
+:root[data-skin="light"] .sum-merged-pill .seg-eq { background: #eff6ff; color: #1d4ed8; }
+:root[data-skin="light"] .sum-merged-pill .seg-bk { background: #ecfdf5; color: #047857; border-left-color: #cbd5e1; }
+:root[data-skin="light"] .sum-merged-pill .seg-bk.step { background: #fffbeb; color: #b45309; }
 :root[data-skin="light"] .sb-track { background: #cbd5e1; border-color: #94a3b8; }
 :root[data-skin="light"] .sb-switch-row.on .sb-track { background: linear-gradient(90deg,#3b82f6,#e8833a); border-color: rgba(59,130,246,.45); box-shadow: 0 0 8px rgba(59,130,246,.30); }
 :root[data-skin="light"] .sb-knob { background: #ffffff; box-shadow: 0 1px 3px rgba(15,23,42,.25); }

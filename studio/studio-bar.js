@@ -30,6 +30,11 @@
     'tare', 'conn', 'alg-mode', 'sleep', 'grinder', 'review-score', 'settings', 'mode-replay'
   ]);
   const KNOWN_SLOTS = new Set(['charts', 'takeover', 'grinder']);
+  const KNOWN_STANDBY_BINDS = new Set([
+    'clock', 'clockHm', 'clockSec', 'date', 'weekday',
+    'state', 'stateRaw', 'asleep', 'connected', 'temp', 'waterMm'
+  ]);
+  const MIN_APP_VER_RE = /^\d+\.\d+(?:\.\d+)?$/;
   const KNOWN_STATES = new Set([
     'state', 'stateRaw', 'connState', 'connLabel', 'algMode',
     'curveName', 'curveTag', 'targetTemp', 'targetWeight',
@@ -233,7 +238,9 @@
   }
 
   // ---- Browser-side skin validator (mirrors validate-skin.mjs) ----
-  function validateHomeHtml(html, relPath, errors, warnings) {
+  function validateHomeHtml(html, relPath, errors, warnings, fieldName) {
+    const label = fieldName || 'homeHtml';
+    const isStandby = label === 'standbyHtml';
     const stripped = html.replace(/<!--[\s\S]*?-->/g, '');
     const tagRe = /<\s*\/?\s*([a-zA-Z][a-zA-Z0-9:-]*)([^>]*?)>/g;
     let m;
@@ -242,7 +249,7 @@
       const tagName = m[1].toLowerCase();
       const attrStr = m[2] || '';
       if (BLOCKED_TAGS.has(tagName) && !fullTag.startsWith('</')) {
-        errors.push({ code: 'HTML_BLOCKED_TAG', path: relPath, message: 'homeHtml 禁止 <' + tagName + '>' });
+        errors.push({ code: 'HTML_BLOCKED_TAG', path: relPath, message: label + ' 禁止 <' + tagName + '>' });
       }
       if (fullTag.startsWith('</')) continue;
       const attrRe = /([a-zA-Z_:][a-zA-Z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
@@ -251,20 +258,32 @@
         const attrName = am[1].toLowerCase();
         const attrVal = (am[2] != null ? am[2] : (am[3] != null ? am[3] : (am[4] || ''))).trim();
         if (attrName.startsWith('on') && attrName.length > 2) {
-          errors.push({ code: 'HTML_INLINE_EVENT', path: relPath, message: 'homeHtml 禁止内联事件 ' + attrName });
+          errors.push({ code: 'HTML_INLINE_EVENT', path: relPath, message: label + ' 禁止内联事件 ' + attrName });
         }
         if (URL_ATTRS.has(attrName) && DANGEROUS_URL_RE.test(attrVal.replace(/[\u0000-\u0020]+/g, ''))) {
-          errors.push({ code: 'HTML_DANGEROUS_URL', path: relPath, message: 'homeHtml 危险 URL: ' + attrName });
+          errors.push({ code: 'HTML_DANGEROUS_URL', path: relPath, message: label + ' 危险 URL: ' + attrName });
         }
-        if (attrName === 'data-hec-action' && attrVal && !KNOWN_ACTIONS.has(attrVal)) {
-          warnings.push({ code: 'UNKNOWN_ACTION', path: relPath, message: '未知 data-hec-action="' + attrVal + '"' });
-        }
-        if (attrName === 'data-hec-slot' && attrVal && !KNOWN_SLOTS.has(attrVal)) {
-          warnings.push({ code: 'UNKNOWN_SLOT', path: relPath, message: '未知 data-hec-slot="' + attrVal + '"' });
-        }
-        if ((attrName === 'data-hec-bind' || attrName === 'data-hec-show' || attrName === 'data-hec-hide') &&
-          attrVal && !KNOWN_STATES.has(attrVal)) {
-          warnings.push({ code: 'UNKNOWN_STATE_KEY', path: relPath, message: '未知 ' + attrName + '="' + attrVal + '"' });
+        if (isStandby) {
+          if (attrName === 'data-hec-action') {
+            warnings.push({ code: 'STANDBY_ACTION_IGNORED', path: relPath, message: 'standbyHtml 会忽略 data-hec-action="' + attrVal + '"' });
+          }
+          if (attrName === 'data-hec-slot') {
+            warnings.push({ code: 'STANDBY_SLOT_IGNORED', path: relPath, message: 'standbyHtml 禁止 data-hec-slot="' + attrVal + '"' });
+          }
+          if (attrName === 'data-hec-bind' && attrVal && !KNOWN_STANDBY_BINDS.has(attrVal)) {
+            warnings.push({ code: 'UNKNOWN_STANDBY_BIND', path: relPath, message: '未知待机绑定 data-hec-bind="' + attrVal + '"' });
+          }
+        } else {
+          if (attrName === 'data-hec-action' && attrVal && !KNOWN_ACTIONS.has(attrVal)) {
+            warnings.push({ code: 'UNKNOWN_ACTION', path: relPath, message: '未知 data-hec-action="' + attrVal + '"' });
+          }
+          if (attrName === 'data-hec-slot' && attrVal && !KNOWN_SLOTS.has(attrVal)) {
+            warnings.push({ code: 'UNKNOWN_SLOT', path: relPath, message: '未知 data-hec-slot="' + attrVal + '"' });
+          }
+          if ((attrName === 'data-hec-bind' || attrName === 'data-hec-show' || attrName === 'data-hec-hide') &&
+            attrVal && !KNOWN_STATES.has(attrVal)) {
+            warnings.push({ code: 'UNKNOWN_STATE_KEY', path: relPath, message: '未知 ' + attrName + '="' + attrVal + '"' });
+          }
         }
       }
     }
@@ -369,7 +388,13 @@
         errors.push({ code: 'INVALID_DESIGN_SIZE', message: 'designH 必须是正数' });
       }
 
-      ['themeCss', 'homeHtml', 'homeCss'].forEach(function (field) {
+      if (meta.minAppVer !== undefined && meta.minAppVer !== null && !(typeof meta.minAppVer === 'string' && meta.minAppVer.trim() === '')) {
+        if (typeof meta.minAppVer !== 'string' || !MIN_APP_VER_RE.test(meta.minAppVer.trim())) {
+          errors.push({ code: 'INVALID_MIN_APP_VER', path: 'minAppVer', message: 'minAppVer 格式不合法（如 1.71）' });
+        }
+      }
+
+      ['themeCss', 'homeHtml', 'homeCss', 'standbyHtml', 'standbyCss'].forEach(function (field) {
         const val = meta[field];
         if (val === undefined || val === null || (typeof val === 'string' && val.trim() === '')) return;
         if (typeof val !== 'string') {
@@ -386,8 +411,8 @@
           errors.push({ code: 'MISSING_ASSET', path: rel, message: '缺少资源文件 (' + field + '): ' + rel });
           return;
         }
-        if (field === 'homeHtml') {
-          validateHomeHtml(td.decode(asset.data), rel, errors, warnings);
+        if (field === 'homeHtml' || field === 'standbyHtml') {
+          validateHomeHtml(td.decode(asset.data), rel, errors, warnings, field);
         }
       });
     }
@@ -500,6 +525,18 @@
       homeHtmlUrl = makeBlobUrl(new TextEncoder().encode(html), 'home.html');
     }
 
+    let standbyCssUrl = '';
+    if (res.meta.standbyCss && fileMap.has(res.meta.standbyCss)) {
+      const css = rewriteCss(td.decode(fileMap.get(res.meta.standbyCss).data), res.meta.standbyCss);
+      standbyCssUrl = makeBlobUrl(new TextEncoder().encode(css), 'standby.css');
+    }
+
+    let standbyHtmlUrl = '';
+    if (res.meta.standbyHtml && fileMap.has(res.meta.standbyHtml)) {
+      const html = rewriteHtml(td.decode(fileMap.get(res.meta.standbyHtml).data), res.meta.standbyHtml);
+      standbyHtmlUrl = makeBlobUrl(new TextEncoder().encode(html), 'standby.html');
+    }
+
     if (window.HecSkin) {
       window.HecSkin.register({
         id: previewId,
@@ -512,6 +549,9 @@
         themeCss: themeCssUrl,
         homeHtml: homeHtmlUrl,
         homeCss: homeCssUrl,
+        standbyHtml: standbyHtmlUrl,
+        standbyCss: standbyCssUrl,
+        minAppVer: res.meta.minAppVer || '',
         canvas: res.meta.canvas || null,
         custom: true
       });
@@ -594,6 +634,8 @@
       if (cur.themeCss && !/^(blob:|data:|https?:)/i.test(cur.themeCss)) paths.push(cur.themeCss);
       if (cur.homeHtml && !/^(blob:|data:|https?:)/i.test(cur.homeHtml)) paths.push(cur.homeHtml);
       if (cur.homeCss && !/^(blob:|data:|https?:)/i.test(cur.homeCss)) paths.push(cur.homeCss);
+      if (cur.standbyHtml && !/^(blob:|data:|https?:)/i.test(cur.standbyHtml)) paths.push(cur.standbyHtml);
+      if (cur.standbyCss && !/^(blob:|data:|https?:)/i.test(cur.standbyCss)) paths.push(cur.standbyCss);
 
       filesToPack = [];
       for (let i = 0; i < paths.length; i++) {
@@ -766,6 +808,7 @@
         '<button type="button" data-sb-scene="extracting">Extract</button>' +
         '<button type="button" data-sb-scene="takeover">Takeover</button>' +
         '<button type="button" data-sb-scene="sleep">Sleep</button>' +
+        '<button type="button" data-sb-scene="standby">Standby</button>' +
       '</div>' +
       '<select id="sbModal" title="Modal">' +
         '<option value="none">Modal: None</option>' +

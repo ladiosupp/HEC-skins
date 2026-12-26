@@ -217,6 +217,8 @@ function main() {
       colorScheme: meta.colorScheme === 'light' ? 'light' : 'dark',
       ...(meta.themeColor ? { themeColor: String(meta.themeColor).trim() } : {}),
       hasCustomHome: Boolean(meta.homeHtml && String(meta.homeHtml).trim()),
+      hasCustomStandby: Boolean(meta.standbyHtml && String(meta.standbyHtml).trim()),
+      ...(meta.minAppVer && String(meta.minAppVer).trim() ? { minAppVer: String(meta.minAppVer).trim() } : {}),
       file,
       size: report.pack.bytes,
       sha256: report.pack.sha256,

@@ -62,6 +62,9 @@ my-skin/
 | `themeCss` | `string` | 否 | `""` | 全局主题 CSS 相对路径（如 `"theme.css"`） |
 | `homeHtml` | `string` | 否 | `""` | 自定义首页 HTML 相对路径（如 `"home.html"`） |
 | `homeCss` | `string` | 否 | `""` | 自定义首页 CSS 相对路径（如 `"home.css"`） |
+| `standbyHtml` | `string` | 否 | `""` | 可选：自定义待机页 HTML 相对路径（如 `"standby.html"`），消毒同 `homeHtml`，禁 `data-hec-slot`、忽略 `data-hec-action` |
+| `standbyCss` | `string` | 否 | `""` | 可选：自定义待机页 CSS 相对路径（如 `"standby.css"`），仅待机页可见时挂载 `#hecSkinStandbyCss` |
+| `minAppVer` | `string` | 否 | — | 可选：皮肤所需最低 HEC 版本（如 `"1.71"` 或 `"1.71.0"`），随 `skins.json` 透传 |
 | `preview` | `string` | 否 | 自动探测 `preview.webp` / `preview.png` | 16:10 封面图相对路径（仅限 `.webp`/`.png`，建议 `960×600` 或 `1280×800`、≤120KB，硬上限 512KB），用于 HEC 在线皮肤弹窗展示 |
 | `assets` | `string[]` | 否 | `[]` | **局域网热重载专用**：若皮肤引用了额外字体/图片（如 `["assets/bg.webp"]`），需在此列出相对路径以便热重载一并拉取 |
 | `canvas` | `object` | 否 | `DEFAULT_CANVAS` | 覆盖 Canvas 图表颜色（未填项自动继承默认值） |
@@ -259,6 +262,16 @@ my-skin/
   - 禁用 URL：`href` / `src` / `xlink:href` / `action` / `formaction` / `poster` 中的 `javascript:`、`vbscript:`、`data:text/html` 等危险协议。
 
 > 完整自定义首页参考：[`studio/skins/barista/home.html`](../studio/skins/barista/home.html) 与起步模板 [`templates/custom-home/`](../templates/custom-home/)。
+
+### 4.6 自定义待机覆盖层（`standbyHtml` + `standbyCss`，可选）
+
+HEC 内置 5 套纯黑 `#000000` 一体化无内缝 `HEC` + `Orbitron` 时钟日期待机页（`default` 拉丝钛铜带 20s 扫光、`light` 纯净水墨飞白、`oled` 液态冰晶玻璃、`barista` 锻造古铜黄铜、`rose` Blue Iris `#5A5B9F` 紫系霓虹磨砂肥皂泡 + 半透明白玻璃时钟）。
+
+皮肤也可在 `skin.json` 中可选声明 `standbyHtml` / `standbyCss` 定制待机画面：
+- **安全与降级**：与 `homeHtml` 共用消毒规则；禁用 `data-hec-slot`、忽略 `data-hec-action`（单点任意位置固定退出回首页并消费触摸防穿透）；未声明或加载/消毒为空时自动回落对应内置待机页（第三方无自定义待机页回落 `default` 拉丝钛铜）。
+- **独立挂载与防烧屏**：仅待机页可见时挂载 `<link id="hecSkinStandbyCss">` 并运行 1 秒时钟定时器；宿主每 60 秒自动施加 `±2px` 微偏移。
+- **可用绑定键（`data-hec-bind`，11 键）**：`clock`（`HH:MM:SS`）、`clockHm`（`HH:MM`）、`clockSec`（`SS`）、`date`、`weekday`、`state`、`stateRaw`、`asleep`、`connected`、`temp`、`waterMm`；同样支持 `data-i18n` / `data-i18n-title`。
+- **Studio 预览**：在 `studio.hec.fan` 顶栏点击 **`Standby`** 即可一键预览（单点回上一场景），并支持 `standby.html` / `standby.css` 热重载。
 
 ---
 

@@ -62,6 +62,9 @@ Associate [`skin.schema.json`](../skin.schema.json) in your editor for autocompl
 | `themeCss` | `string` | No | `""` | Relative path to global stylesheet (e.g. `"theme.css"`) |
 | `homeHtml` | `string` | No | `""` | Relative path to custom home HTML fragment (e.g. `"home.html"`) |
 | `homeCss` | `string` | No | `""` | Relative path to custom home stylesheet (e.g. `"home.css"`) |
+| `standbyHtml` | `string` | No | `""` | Optional relative path to custom standby overlay HTML fragment (e.g. `"standby.html"`); same sanitization as `homeHtml`, forbids `data-hec-slot` and ignores `data-hec-action` |
+| `standbyCss` | `string` | No | `""` | Optional relative path to custom standby stylesheet (e.g. `"standby.css"`), mounted on `#hecSkinStandbyCss` only while standby is visible |
+| `minAppVer` | `string` | No | — | Optional minimum HEC version required (e.g. `"1.71"` or `"1.71.0"`), forwarded to `skins.json` |
 | `preview` | `string` | No | auto-detect `preview.webp` / `preview.png` | Relative path to 16:10 cover image (`.webp`/`.png` only; recommended `960×600` or `1280×800`, ≤120KB, max 512KB), shown in HEC's online skin catalog |
 | `assets` | `string[]` | No | `[]` | **For LAN Hot Reload**: list extra static asset relative paths (e.g. `["assets/bg.webp"]`) so LAN reload fetches them alongside CSS/HTML |
 | `canvas` | `object` | No | `DEFAULT_CANVAS` | Partial overrides merged onto `DEFAULT_CANVAS` (`window.HecTheme`) |
@@ -259,6 +262,16 @@ Synced automatically for pure-CSS state styling in `home.css`:
   - URLs: `javascript:`, `vbscript:`, or `data:text/html` in `href`, `src`, `xlink:href`, `action`, `formaction`, `poster`.
 
 > Complete custom home examples: [`studio/skins/barista/home.html`](../studio/skins/barista/home.html) and [`templates/custom-home/`](../templates/custom-home/).
+
+### 4.6 Custom Standby Overlay (`standbyHtml` + `standbyCss`, Optional)
+
+HEC ships 5 built-in pure-black `#000000` seamless `HEC` + `Orbitron` clock/date standby themes (`default` brushed titanium-copper with 20s sheen sweep, `light` pure ink flying-white, `oled` liquid ice crystal glass, `barista` forged bronze/brass, `rose` Blue Iris `#5A5B9F` violet frosted soap bubbles + white-glass clock).
+
+Skins may optionally declare `standbyHtml` / `standbyCss` to customize the standby screen:
+- **Security & fallback**: Shares `homeHtml` sanitization; `data-hec-slot` is stripped and `data-hec-action` is ignored (single tap anywhere exits back to home without click bleed-through). Missing, failed, or empty sanitized HTML falls back cleanly to the built-in standby (`default` titanium-copper for third-party skins).
+- **Scoped stylesheet & burn-in shift**: `#hecSkinStandbyCss` is mounted and the 1s clock timer runs only while standby is visible; the host applies a `±2px` pixel shift every 60s.
+- **Allowed `data-hec-bind` keys (11)**: `clock` (`HH:MM:SS`), `clockHm` (`HH:MM`), `clockSec` (`SS`), `date`, `weekday`, `state`, `stateRaw`, `asleep`, `connected`, `temp`, `waterMm` (plus `data-i18n` / `data-i18n-title`).
+- **Studio preview**: Click **`Standby`** in `studio.hec.fan`'s top bar to preview and single-tap back to the previous scene, with full hot reload for `standby.html` / `standby.css`.
 
 ---
 

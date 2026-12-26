@@ -74,6 +74,21 @@
       "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.css$)",
       "description": "Relative path to stylesheet loaded only when homeHtml is active (.css)."
     },
+    "standbyHtml": {
+      "type": "string",
+      "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.html$)",
+      "description": "Optional relative path to custom standby overlay HTML fragment (.html). Must not contain scripts, inline event handlers, dangerous URLs, or data-hec-slot."
+    },
+    "standbyCss": {
+      "type": "string",
+      "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.css$)",
+      "description": "Optional relative path to stylesheet loaded only while custom standby overlay is active (.css)."
+    },
+    "minAppVer": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(?:\\.\\d+)?$",
+      "description": "Optional minimum HEC version required by this skin (e.g. \"1.71\" or \"1.71.0\")."
+    },
     "preview": {
       "type": "string",
       "pattern": "^(?:$|(?![/\\\\])(?!.*\\.\\.)(?!.*\\\\).*\\.(?:webp|png))$",
