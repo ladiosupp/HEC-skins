@@ -13,10 +13,11 @@
   --fsf-gold: #f5c078;
 }
 
-/* 智萃窗口底纹（识别窗 / 工具列表窗 / 5 次称重录入窗） */
+/* 智萃窗口与杯末评分窗口底纹（识别窗 / 工具列表窗 / 5 次称重录入窗 / 杯末评分简版·标准·完整·报告窗） */
 :root[data-skin="feel-so-fine"] .eq-boot-modal,
 :root[data-skin="feel-so-fine"] .eq-list-modal,
-:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal {
+:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal,
+:root[data-skin="feel-so-fine"] #sumDim > .modal {
   position: relative;
   overflow: hidden;
   background: #171a20;
@@ -24,7 +25,8 @@
 
 :root[data-skin="feel-so-fine"] .eq-boot-modal::before,
 :root[data-skin="feel-so-fine"] .eq-list-modal::before,
-:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal::before {
+:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal::before,
+:root[data-skin="feel-so-fine"] #sumDim > .modal::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -36,9 +38,27 @@
 
 :root[data-skin="feel-so-fine"] .eq-boot-modal > *,
 :root[data-skin="feel-so-fine"] .eq-list-modal > *,
-:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal > * {
+:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal > *,
+:root[data-skin="feel-so-fine"] #sumDim > .modal > * {
   position: relative;
   z-index: 1;
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal > .sum-kp-wrap {
+  position: absolute;
+  z-index: 60;
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .lrn-top,
+:root[data-skin="feel-so-fine"] #sumDim > .modal .rep-top {
+  background: rgba(20, 23, 28, 0.90);
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .lrn-sec,
+:root[data-skin="feel-so-fine"] #sumDim > .modal .lrn-card,
+:root[data-skin="feel-so-fine"] #sumDim > .modal .rep-card,
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-meta-drawer {
+  background: rgba(20, 23, 28, 0.68);
 }
 
 :root[data-skin="feel-so-fine"] .eq-boot-modal .eq-top,
