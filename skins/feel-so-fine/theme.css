@@ -1,26 +1,113 @@
-/* feel so fine coffee — 全局暗色覆盖与智萃弹窗线稿底纹（零 backdrop-filter） */
+/* feel so fine coffee — 全局暖炭黑覆盖、顶栏粉笔胶囊、智萃与杯末弹窗（零 backdrop-filter） */
 :root[data-skin="feel-so-fine"] {
   color-scheme: dark;
-  --fsf-bg: #121418;
-  --fsf-surface: #14171c;
-  --fsf-card: #191d23;
-  --fsf-border: #262a31;
-  --fsf-border-hi: #2a2f38;
+  --fsf-bg: #131416;
+  --fsf-surface: #151618;
+  --fsf-fg: #efebe3;
+  --fsf-muted: rgba(239, 235, 227, 0.54);
+  --fsf-line: rgba(239, 235, 227, 0.18);
+  --fsf-line-soft: rgba(239, 235, 227, 0.14);
   --fsf-accent: #e8833a;
-  --fsf-accent-soft: rgba(232, 131, 58, 0.18);
-  --fsf-blue: #6ea8fe;
+  --fsf-accent-soft: rgba(232, 131, 58, 0.08);
+  --fsf-warn: #e0a24b;
+  --fsf-err: #c85a53;
   --fsf-green: #7ed492;
   --fsf-gold: #f5c078;
 }
 
-/* 智萃窗口与杯末评分窗口底纹（识别窗 / 工具列表窗 / 5 次称重录入窗 / 杯末评分简版·标准·完整·报告窗） */
+:root[data-skin="feel-so-fine"] body {
+  background: #131416;
+  color: #efebe3;
+}
+
+/* ==================== 顶栏与胶囊（哑光暖炭 + 粉笔细/虚线框） ==================== */
+:root[data-skin="feel-so-fine"] header {
+  position: relative;
+  background: #131416;
+  border-bottom: 0;
+}
+
+:root[data-skin="feel-so-fine"] header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: rgba(239, 235, 227, 0.16);
+  -webkit-mask-image: url('./assets/chalk-stroke-b.svg');
+  mask-image: url('./assets/chalk-stroke-b.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+:root[data-skin="feel-so-fine"] header h1 .ttl { color: rgba(239, 235, 227, 0.88); }
+:root[data-skin="feel-so-fine"] .ttl-a { color: #e8833a; }
+:root[data-skin="feel-so-fine"] .appver { color: rgba(239, 235, 227, 0.48); }
+
+:root[data-skin="feel-so-fine"] .modedrop-btn,
+:root[data-skin="feel-so-fine"] .de1pill,
+:root[data-skin="feel-so-fine"] .hb,
+:root[data-skin="feel-so-fine"] .telepill,
+:root[data-skin="feel-so-fine"] .waterpill,
+:root[data-skin="feel-so-fine"] .sleepbtn,
+:root[data-skin="feel-so-fine"] .fetchbtn,
+:root[data-skin="feel-so-fine"] header select {
+  background: transparent;
+  color: rgba(239, 235, 227, 0.86);
+  border: 1px solid rgba(239, 235, 227, 0.20);
+  box-shadow: none;
+}
+
+:root[data-skin="feel-so-fine"] .modedrop-btn { border-color: rgba(239, 235, 227, 0.26); color: #efebe3; }
+:root[data-skin="feel-so-fine"] .modedrop-btn .arr { color: rgba(239, 235, 227, 0.62); }
+:root[data-skin="feel-so-fine"] .telepill { border-style: dashed; border-color: rgba(239, 235, 227, 0.18); color: rgba(239, 235, 227, 0.72); }
+:root[data-skin="feel-so-fine"] .sleepbtn { border-style: dashed; border-color: rgba(239, 235, 227, 0.24); color: rgba(239, 235, 227, 0.84); }
+:root[data-skin="feel-so-fine"] .sleepbtn:hover { box-shadow: none; filter: none; border-color: rgba(239, 235, 227, 0.42); }
+:root[data-skin="feel-so-fine"] header select { color: rgba(239, 235, 227, 0.74); border-color: rgba(239, 235, 227, 0.18); }
+
+:root[data-skin="feel-so-fine"] .waterpill .wfill { background: rgba(239, 235, 227, 0.11); }
+:root[data-skin="feel-so-fine"] .waterpill.warn { border-color: rgba(224, 162, 75, 0.70); color: #e8c286; }
+:root[data-skin="feel-so-fine"] .waterpill.warn .wfill { background: rgba(224, 162, 75, 0.24); }
+:root[data-skin="feel-so-fine"] .waterpill.low { border-color: rgba(200, 90, 83, 0.72); color: #f0a39e; }
+:root[data-skin="feel-so-fine"] .waterpill.low .wfill { background: rgba(200, 90, 83, 0.30); }
+
+:root[data-skin="feel-so-fine"] .de1pill.idle .dot { background: #7ed492; }
+:root[data-skin="feel-so-fine"] .de1pill.sleeping .dot { background: rgba(239, 235, 227, 0.65); }
+:root[data-skin="feel-so-fine"] .de1pill.espresso { border-color: rgba(232, 131, 58, 0.62); color: #f5c078; background: rgba(232, 131, 58, 0.08); }
+:root[data-skin="feel-so-fine"] .de1pill.espresso .dot { background: #e8833a; }
+:root[data-skin="feel-so-fine"] .de1pill.heating { border-color: rgba(224, 162, 75, 0.62); color: #e8c286; background: rgba(224, 162, 75, 0.08); }
+:root[data-skin="feel-so-fine"] .de1pill.heating .dot { background: #e0a24b; }
+:root[data-skin="feel-so-fine"] .de1pill.off { border-color: rgba(200, 90, 83, 0.72); color: #f0a39e; background: rgba(200, 90, 83, 0.10); }
+:root[data-skin="feel-so-fine"] .de1pill.off .dot { background: #c85a53; }
+
+:root[data-skin="feel-so-fine"] .hb.ok .dot { color: #7ed492; }
+:root[data-skin="feel-so-fine"] .hb.bad { border-color: rgba(200, 90, 83, 0.72); color: #f0a39e; background: rgba(200, 90, 83, 0.10); }
+:root[data-skin="feel-so-fine"] .telepill.stale { border-style: solid; border-color: rgba(200, 90, 83, 0.65); color: #f0a39e; background: rgba(200, 90, 83, 0.10); }
+:root[data-skin="feel-so-fine"] .telepill.batched { border-style: solid; border-color: rgba(224, 162, 75, 0.62); color: #e8c286; background: rgba(224, 162, 75, 0.08); }
+:root[data-skin="feel-so-fine"] .sleepbtn.wake { border-style: solid; border-color: rgba(232, 131, 58, 0.56); color: #f5c078; background: rgba(232, 131, 58, 0.08); }
+
+:root[data-skin="feel-so-fine"] .modedrop-panel,
+:root[data-skin="feel-so-fine"] .cupdrop-panel {
+  background: #151618;
+  border-color: rgba(239, 235, 227, 0.18);
+  color: #efebe3;
+}
+
+/* ==================== 智萃弹窗与杯末评分弹窗公共底纹 ==================== */
 :root[data-skin="feel-so-fine"] .eq-boot-modal,
 :root[data-skin="feel-so-fine"] .eq-list-modal,
 :root[data-skin="feel-so-fine"] .modal.eq-enroll-modal,
 :root[data-skin="feel-so-fine"] #sumDim > .modal {
   position: relative;
   overflow: hidden;
-  background: #171a20;
+  background: #151618;
+  border-color: rgba(239, 235, 227, 0.18);
+  color: #efebe3;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
 }
 
 :root[data-skin="feel-so-fine"] .eq-boot-modal::before,
@@ -49,47 +136,246 @@
   z-index: 60;
 }
 
+/* ==================== 智萃弹窗（粉笔无框 + 选中双笔叠画前 1/8 橙） ==================== */
+:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-top,
+:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-footer,
+:root[data-skin="feel-so-fine"] .eq-list-modal .eq-list-head,
+:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal .eq-enroll-foot {
+  background: rgba(21, 22, 24, 0.82);
+  border-color: rgba(239, 235, 227, 0.14);
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-hero {
+  background: transparent;
+  border-bottom-color: rgba(239, 235, 227, 0.14);
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .sb-hero-glow {
+  background: none;
+  -webkit-text-fill-color: #efebe3;
+  color: #efebe3;
+  filter: none;
+  animation: none;
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-pane {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .tool-row-card,
+:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-card {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-bottom: 12px;
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .tool-row-card::after,
+:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: rgba(239, 235, 227, 0.28);
+  -webkit-mask-image: url('./assets/chalk-stroke-a.svg');
+  mask-image: url('./assets/chalk-stroke-a.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .tool-row-card:nth-child(even)::after,
+:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-card:nth-child(even)::after {
+  -webkit-mask-image: url('./assets/chalk-stroke-b.svg');
+  mask-image: url('./assets/chalk-stroke-b.svg');
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .tool-row-card.active,
+:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-card.active {
+  background: rgba(232, 131, 58, 0.06);
+  border-radius: 4px 4px 0 0;
+  box-shadow: none;
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .tool-row-card.active::after,
+:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-card.active::after {
+  height: 8.5px;
+  background: linear-gradient(
+    90deg,
+    #e8833a 0%,
+    #e8833a 12.5%,
+    rgba(239, 235, 227, 0.72) 16%,
+    rgba(239, 235, 227, 0.72) 100%
+  );
+  -webkit-mask-image: url('./assets/chalk-stroke-sel.svg');
+  mask-image: url('./assets/chalk-stroke-sel.svg');
+}
+
+:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-cv {
+  background: rgba(12, 13, 15, 0.56);
+  border: 1px dashed rgba(239, 235, 227, 0.16);
+  border-radius: 4px;
+}
+
+:root[data-skin="feel-so-fine"] .eq-btn {
+  background: transparent;
+  color: rgba(239, 235, 227, 0.86);
+  border: 1px dashed rgba(239, 235, 227, 0.28);
+  border-radius: 4px;
+}
+
+:root[data-skin="feel-so-fine"] .eq-btn.amber {
+  background: #e8833a;
+  color: #16120e;
+  border: 1px solid #e8833a;
+}
+
+:root[data-skin="feel-so-fine"] .eq-list-modal .eq-list-scroll {
+  background: transparent;
+}
+
+/* ==================== 杯末评分弹窗（原版布局零重绘：暖炭底 + 10% 底纹 + 底部三按钮粉笔划线） ==================== */
 :root[data-skin="feel-so-fine"] #sumDim > .modal .lrn-top,
 :root[data-skin="feel-so-fine"] #sumDim > .modal .rep-top {
-  background: rgba(20, 23, 28, 0.90);
+  background: rgba(21, 22, 24, 0.88);
+  border-bottom-color: rgba(239, 235, 227, 0.14);
 }
 
 :root[data-skin="feel-so-fine"] #sumDim > .modal .lrn-sec,
 :root[data-skin="feel-so-fine"] #sumDim > .modal .lrn-card,
 :root[data-skin="feel-so-fine"] #sumDim > .modal .rep-card,
 :root[data-skin="feel-so-fine"] #sumDim > .modal .sum-meta-drawer {
-  background: rgba(20, 23, 28, 0.68);
+  background: rgba(21, 22, 24, 0.58);
+  border-color: rgba(239, 235, 227, 0.14);
 }
 
-:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-top,
-:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-footer,
-:root[data-skin="feel-so-fine"] .eq-list-modal .eq-list-head,
-:root[data-skin="feel-so-fine"] .modal.eq-enroll-modal .eq-enroll-foot {
-  background: rgba(20, 23, 28, 0.90);
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-hero .n {
+  text-shadow: none;
 }
 
-:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-hero {
-  background: linear-gradient(180deg, rgba(26, 34, 48, 0.42), transparent);
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-dial .dv {
+  color: #efebe3;
+  text-shadow: none;
 }
 
-:root[data-skin="feel-so-fine"] .eq-boot-modal .eq-pane {
-  background: rgba(20, 23, 28, 0.62);
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-grind-banner {
+  background: rgba(224, 162, 75, 0.08);
+  border-left-color: #e0a24b;
+  border-top-color: rgba(224, 162, 75, 0.20);
+  border-right-color: rgba(224, 162, 75, 0.14);
+  border-bottom-color: rgba(224, 162, 75, 0.14);
 }
 
-:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-card {
-  background: rgba(20, 23, 28, 0.80);
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-grind-banner.pre {
+  background: rgba(239, 235, 227, 0.05);
+  border-left-color: rgba(239, 235, 227, 0.42);
+  border-top-color: rgba(239, 235, 227, 0.14);
+  border-right-color: rgba(239, 235, 227, 0.10);
+  border-bottom-color: rgba(239, 235, 227, 0.10);
 }
 
-:root[data-skin="feel-so-fine"] .eq-boot-modal .crv-thumb-card.active {
-  background: rgba(34, 26, 18, 0.88);
-  border-color: #e8833a;
-  box-shadow: inset 3px 0 0 #e8833a;
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-grind-banner.ok {
+  background: rgba(126, 212, 146, 0.08);
+  border-left-color: #7ed492;
+  border-top-color: rgba(126, 212, 146, 0.20);
+  border-right-color: rgba(126, 212, 146, 0.14);
+  border-bottom-color: rgba(126, 212, 146, 0.14);
 }
 
-:root[data-skin="feel-so-fine"] .eq-boot-modal .tool-row-card {
-  background: rgba(23, 27, 34, 0.82);
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-meta-chip,
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-recalc,
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-ref-btn {
+  background: rgba(239, 235, 227, 0.04);
+  border-color: rgba(239, 235, 227, 0.20);
+  color: rgba(239, 235, 227, 0.80);
 }
 
-:root[data-skin="feel-so-fine"] .eq-list-modal .eq-list-scroll {
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-merged-pill {
+  border-color: rgba(239, 235, 227, 0.18);
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-merged-pill .seg-eq {
+  background: rgba(239, 235, 227, 0.06);
+  color: rgba(239, 235, 227, 0.84);
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-actrow {
+  gap: 20px;
+}
+
+/* 底部三按钮：透明底 + 粉笔划线（报告=单笔 A，饮咖=单笔 B，再来一杯=双笔叠画前 1/8 橙） */
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-rep-btn:not(.sm),
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-bean-btn:not(.sm),
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-again {
+  position: relative;
+  border: 0;
+  border-radius: 0;
   background: transparent;
+  color: #efebe3;
+  box-shadow: none;
+  padding-bottom: 13px;
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-rep-btn:not(.sm)::after,
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-bean-btn:not(.sm)::after,
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-again::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  background: rgba(239, 235, 227, 0.44);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-rep-btn:not(.sm)::after {
+  -webkit-mask-image: url('./assets/chalk-stroke-a.svg');
+  mask-image: url('./assets/chalk-stroke-a.svg');
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-bean-btn:not(.sm)::after {
+  -webkit-mask-image: url('./assets/chalk-stroke-b.svg');
+  mask-image: url('./assets/chalk-stroke-b.svg');
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-rep-btn:not(.sm) .rep-dot {
+  top: 4px;
+  right: 8px;
+  width: 6.5px;
+  height: 6.5px;
+  border: 0;
+  background: #e8833a;
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-again {
+  color: #f6d5b0;
+  background: rgba(232, 131, 58, 0.06);
+  border-radius: 4px 4px 0 0;
+  padding-bottom: 14px;
+}
+
+:root[data-skin="feel-so-fine"] #sumDim > .modal .sum-again::after {
+  height: 9px;
+  background: linear-gradient(
+    90deg,
+    #e8833a 0%,
+    #e8833a 12.5%,
+    rgba(239, 235, 227, 0.78) 16%,
+    rgba(239, 235, 227, 0.74) 100%
+  );
+  -webkit-mask-image: url('./assets/chalk-stroke-sel.svg');
+  mask-image: url('./assets/chalk-stroke-sel.svg');
 }

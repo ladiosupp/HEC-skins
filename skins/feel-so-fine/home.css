@@ -1,13 +1,14 @@
-/* feel so fine coffee — Level 2 自定义首页布局（基于默认暗色）
+/* feel so fine coffee — Level 2 自定义首页布局（暖炭黑哑光 + 手绘粉笔底边）
  * 严格遵循 HEC 零脚本与 Android WebView 性能规范（图表区禁 backdrop-filter）
+ * 仅选中态与异常态在前 1/8 处染色，其余 7/8 保持暖白；不做 scaleX(-1) 翻转以锚定左端色标。
  */
 .fsf-root {
   flex: 1;
   min-width: 0;
   min-height: 0;
   display: flex;
-  background: #121418;
-  color: #e8eaee;
+  background: #131416;
+  color: #efebe3;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
   overflow: hidden;
 }
@@ -20,42 +21,88 @@
   display: flex;
   flex-direction: column;
   gap: 7px;
-  background: #14171c;
-  border-right: 1px solid #262a31;
+  background: #131416;
+  border-right: 1px dashed rgba(239, 235, 227, 0.14);
   overflow-y: auto;
 }
 
+/* 统一哑光无框卡片 + 粉笔底边蒙版（常态纯暖白；仅选中/异常改前 1/8 色） */
 .fsf-card,
+.fsf-fav-card,
 .fsf-dial,
-.fsf-fav-card {
+.fsf-slot-grinder .dial.grinder,
+.fsf-slot-bean .bean-sidecard,
+.fsf-connbtn,
+.fsf-stat {
+  --fsf-chalk-accent: rgba(239, 235, 227, 0.30);
+  --fsf-chalk-tail: rgba(239, 235, 227, 0.28);
+  --fsf-chalk-h: 6px;
+  --fsf-chalk-mask: url('./assets/chalk-stroke-a.svg');
   position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #1b2027, #161a20);
-  border: 1px solid #2a2f38;
-  border-radius: 11px;
-  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #efebe3;
+  transition: background-color .16s ease, color .16s ease;
 }
 
 .fsf-card::before,
 .fsf-fav-card::before,
-.fsf-dial::before {
+.fsf-dial::before,
+.fsf-slot-grinder .dial.grinder::before,
+.fsf-slot-bean .bean-sidecard::before,
+.fsf-tare::before {
+  content: none;
+  display: none;
+}
+
+.fsf-card::after,
+.fsf-fav-card::after,
+.fsf-dial::after,
+.fsf-slot-grinder .dial.grinder::after,
+.fsf-slot-bean .bean-sidecard::after,
+.fsf-connbtn::after,
+.fsf-stat::after {
   content: "";
   position: absolute;
   left: 0;
-  top: 0;
+  right: 0;
   bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, #6ea8fe, rgba(110, 168, 254, 0.08));
+  height: var(--fsf-chalk-h);
+  background: linear-gradient(
+    90deg,
+    var(--fsf-chalk-accent) 0%,
+    var(--fsf-chalk-accent) 12.5%,
+    var(--fsf-chalk-tail) 16%,
+    var(--fsf-chalk-tail) 100%
+  );
+  -webkit-mask-image: var(--fsf-chalk-mask);
+  mask-image: var(--fsf-chalk-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
 }
+
+/* 左侧与顶部交错使用两条连续单笔（A / B），避免相邻重复 */
+.fsf-curve-card { --fsf-chalk-mask: url('./assets/chalk-stroke-a.svg'); }
+.fsf-fav-1      { --fsf-chalk-mask: url('./assets/chalk-stroke-b.svg'); }
+.fsf-fav-2      { --fsf-chalk-mask: url('./assets/chalk-stroke-a.svg'); }
+.fsf-dial-temp  { --fsf-chalk-mask: url('./assets/chalk-stroke-b.svg'); }
+.fsf-dial-weight { --fsf-chalk-mask: url('./assets/chalk-stroke-a.svg'); }
+.fsf-slot-grinder .dial.grinder { --fsf-chalk-mask: url('./assets/chalk-stroke-b.svg'); }
+.fsf-slot-bean .bean-sidecard   { --fsf-chalk-mask: url('./assets/chalk-stroke-a.svg'); }
+.fsf-conn       { --fsf-chalk-mask: url('./assets/chalk-stroke-b.svg'); }
+.fsf-alg        { --fsf-chalk-mask: url('./assets/chalk-stroke-a.svg'); }
+.fsf-cards > .fsf-stat:nth-child(odd)  { --fsf-chalk-mask: url('./assets/chalk-stroke-b.svg'); }
+.fsf-cards > .fsf-stat:nth-child(even) { --fsf-chalk-mask: url('./assets/chalk-stroke-a.svg'); }
 
 .fsf-curve-card {
-  padding: 8px 10px 9px;
+  padding: 8px 9px 11px;
   flex: none;
-}
-
-.fsf-curve-card::before,
-.fsf-fav-card::before {
-  background: #353c48;
 }
 
 .fsf-card-head {
@@ -76,7 +123,7 @@
 .fsf-k,
 .fsf-side-k {
   font-size: 11px;
-  color: #8b93a1;
+  color: rgba(239, 235, 227, 0.54);
   letter-spacing: .04em;
   flex: none;
 }
@@ -92,9 +139,9 @@
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #182336;
-  color: #9cc0ff;
-  border: 1px solid #33507e;
+  background: transparent;
+  color: rgba(239, 235, 227, 0.80);
+  border: 1px dashed rgba(239, 235, 227, 0.32);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -114,7 +161,7 @@
   font-weight: 800;
   line-height: 15px;
   background: #e8833a;
-  color: #1a1208;
+  color: #16120e;
   white-space: nowrap;
   flex: none;
 }
@@ -123,24 +170,19 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #1a1208;
+  background: #16120e;
 }
 
-/* 三选一明显高亮态：主曲线卡(0) / 常用1(1) / 常用2(2) */
+/* 三选一选中态：专属「② 双笔叠画」+ 前 1/8 橙 + 后 7/8 高亮暖白 + 极淡暖洗 */
 #skinHome[data-hec-active-fav="0"] .fsf-curve-card,
 #skinHome[data-hec-active-fav="1"] .fsf-fav-1,
 #skinHome[data-hec-active-fav="2"] .fsf-fav-2 {
-  background: linear-gradient(135deg, rgba(232, 131, 58, 0.22) 0%, rgba(28, 22, 18, 0.96) 58%, #181716 100%);
-  border-color: #e8833a;
-  box-shadow: 0 0 0 1px rgba(232, 131, 58, 0.36), 0 0 16px rgba(232, 131, 58, 0.22);
-}
-
-#skinHome[data-hec-active-fav="0"] .fsf-curve-card::before,
-#skinHome[data-hec-active-fav="1"] .fsf-fav-1::before,
-#skinHome[data-hec-active-fav="2"] .fsf-fav-2::before {
-  width: 3px;
-  background: linear-gradient(180deg, #ffbe82, #e8833a);
-  box-shadow: 0 0 10px rgba(232, 131, 58, 0.85);
+  --fsf-chalk-mask: url('./assets/chalk-stroke-sel.svg');
+  --fsf-chalk-accent: #e8833a;
+  --fsf-chalk-tail: rgba(239, 235, 227, 0.72);
+  --fsf-chalk-h: 8.5px;
+  background: rgba(232, 131, 58, 0.06);
+  border-radius: 4px 4px 0 0;
 }
 
 #skinHome[data-hec-active-fav="0"] .fsf-badge-main,
@@ -149,14 +191,15 @@
   display: inline-flex;
 }
 
+#skinHome[data-hec-active-fav="0"] .fsf-curve-card .fsf-k,
 #skinHome[data-hec-active-fav="1"] .fsf-fav-1 .fsf-fav-k,
 #skinHome[data-hec-active-fav="2"] .fsf-fav-2 .fsf-fav-k {
-  color: #f5c078;
+  color: #f0a868;
 }
 
 #skinHome[data-hec-active-fav="1"] .fsf-fav-1 .fsf-fav-name,
 #skinHome[data-hec-active-fav="2"] .fsf-fav-2 .fsf-fav-name {
-  color: #ffffff;
+  color: #efebe3;
 }
 
 .fsf-curve-btn {
@@ -165,10 +208,10 @@
   justify-content: space-between;
   gap: 6px;
   width: 100%;
-  background: #0e1116;
-  color: #e8eaee;
-  border: 1px solid #333a44;
-  border-radius: 8px;
+  background: rgba(239, 235, 227, 0.032);
+  color: #efebe3;
+  border: 1px solid rgba(239, 235, 227, 0.20);
+  border-radius: 4px;
   padding: 6px 8px;
   font: 600 12px/1.35 ui-monospace, monospace;
   text-align: left;
@@ -186,7 +229,7 @@
 }
 
 .fsf-arr {
-  color: #6f87ad;
+  color: rgba(239, 235, 227, 0.62);
   font-size: 11px;
   flex: none;
 }
@@ -200,10 +243,10 @@
 
 .fsf-actbtn {
   height: 24px;
-  border-radius: 6px;
-  border: 1px solid #2a2f38;
-  background: #14171c;
-  color: #cfd5de;
+  border-radius: 4px;
+  border: 1px dashed rgba(239, 235, 227, 0.22);
+  background: transparent;
+  color: rgba(239, 235, 227, 0.85);
   font-size: 12px;
   cursor: pointer;
   display: inline-flex;
@@ -212,26 +255,24 @@
   padding: 0;
 }
 
-.fsf-actbtn:first-child { color: #9cc0ff; }
 .fsf-actbtn:active { transform: scale(.95); }
 
 .fsf-sb-row {
   margin-top: 6px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 0 7px 0 9px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  background: #12161d;
-  border: 1px solid #2d3442;
+  background: rgba(239, 235, 227, 0.03);
+  border: 1px dashed rgba(239, 235, 227, 0.22);
 }
 
 #skinHome[data-hec-equip="1"] .fsf-sb-row {
-  background: linear-gradient(95deg, rgba(110, 168, 254, .16) 0%, rgba(232, 131, 58, .15) 55%, rgba(126, 212, 146, .16) 100%);
-  border-color: rgba(110, 168, 254, .65);
-  box-shadow: 0 0 12px rgba(110, 168, 254, .2);
+  background: rgba(126, 212, 146, 0.07);
+  border-color: rgba(126, 212, 146, 0.42);
 }
 
 .fsf-sb-main {
@@ -243,7 +284,7 @@
   border: 0;
   background: transparent;
   padding: 0;
-  color: #e8eaee;
+  color: #e8f3ea;
   cursor: pointer;
 }
 
@@ -251,13 +292,13 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6b7380;
+  background: rgba(239, 235, 227, 0.40);
   flex: none;
 }
 
 #skinHome[data-hec-equip="1"] .fsf-sb-spark {
   background: #7ed492;
-  box-shadow: 0 0 8px #7ed492;
+  box-shadow: none;
 }
 
 .fsf-sb-txt {
@@ -272,8 +313,8 @@
   width: 32px;
   height: 17px;
   border-radius: 999px;
-  border: 1px solid #394252;
-  background: #232833;
+  border: 1px solid rgba(239, 235, 227, 0.24);
+  background: rgba(239, 235, 227, 0.12);
   position: relative;
   padding: 0;
   cursor: pointer;
@@ -281,15 +322,15 @@
 }
 
 #skinHome[data-hec-equip="1"] .fsf-sb-track {
-  background: linear-gradient(90deg, #4b8bf5, #e8833a);
-  border-color: rgba(255, 255, 255, .35);
+  background: #5ea570;
+  border-color: rgba(239, 235, 227, 0.24);
 }
 
 .fsf-sb-knob {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #cfd5de;
+  background: #efebe3;
   position: absolute;
   top: 1.5px;
   left: 2px;
@@ -298,7 +339,7 @@
 
 #skinHome[data-hec-equip="1"] .fsf-sb-knob {
   transform: translateX(14px);
-  background: #fff;
+  background: #efebe3;
 }
 
 .fsf-tags {
@@ -314,11 +355,12 @@
   font-weight: 700;
   border-radius: 999px;
   padding: 1px 8px;
-  background: #3d2c17;
+  background: rgba(245, 192, 120, 0.10);
   color: #f5c078;
+  border: 1px dashed rgba(245, 192, 120, 0.28);
 }
 
-/* 收窄上下双常用卡片（无温度/液重行） */
+/* 收窄上下双常用卡片 */
 .fsf-favs {
   display: flex;
   flex-direction: column;
@@ -328,13 +370,13 @@
 
 .fsf-fav-card {
   width: 100%;
-  padding: 6px 10px;
+  padding: 6px 9px 10px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   text-align: left;
   cursor: pointer;
-  color: #dce2ea;
+  color: rgba(239, 235, 227, 0.88);
 }
 
 .fsf-fav-card:active { transform: scale(.99); }
@@ -349,7 +391,7 @@
 .fsf-fav-k {
   font-size: 11px;
   font-weight: 600;
-  color: #8b93a1;
+  color: rgba(239, 235, 227, 0.56);
   line-height: 1.25;
 }
 
@@ -363,20 +405,32 @@
   text-overflow: ellipsis;
 }
 
+#skinHome[data-hec-fav1-empty="1"] .fsf-fav-1,
+#skinHome[data-hec-fav2-empty="1"] .fsf-fav-2 {
+  --fsf-chalk-accent: rgba(239, 235, 227, 0.16);
+  --fsf-chalk-tail: rgba(239, 235, 227, 0.16);
+}
+
 #skinHome[data-hec-fav1-empty="1"] .fsf-fav-1 .fsf-fav-name,
 #skinHome[data-hec-fav2-empty="1"] .fsf-fav-2 .fsf-fav-name {
-  color: #6b7380;
+  color: rgba(239, 235, 227, 0.38);
   font-weight: 500;
 }
 
-/* 温度 & 液重拨盘 */
+/* 温度 & 液重拨盘：常态纯暖白；仅锁定/异常前 1/8 砖红 */
 .fsf-dial {
-  padding: 7px 10px 8px;
+  padding: 6px 9px 10px;
   flex: none;
 }
 
-#skinHome[data-hec-weight-locked="1"] .fsf-dial-weight::before {
-  background: linear-gradient(180deg, #b04a44, rgba(176, 74, 68, 0.06));
+#skinHome[data-hec-locked="1"] .fsf-dial-temp {
+  --fsf-chalk-accent: #c85a53;
+  --fsf-chalk-h: 6.5px;
+}
+
+#skinHome[data-hec-weight-locked="1"] .fsf-dial-weight {
+  --fsf-chalk-accent: #c85a53;
+  --fsf-chalk-h: 6.5px;
 }
 
 .fsf-dial-body {
@@ -391,7 +445,7 @@
   min-width: 0;
   border: 0;
   background: transparent;
-  padding: 1px 0 1px 3px;
+  padding: 1px 0 1px 2px;
   text-align: left;
   cursor: pointer;
   white-space: nowrap;
@@ -402,19 +456,19 @@
   font-weight: 700;
   font-size: 24px;
   line-height: 1.15;
-  color: #dceaff;
+  color: #efebe3;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 10px rgba(110, 168, 254, .32);
+  text-shadow: none;
 }
 
 .fsf-dial-num small {
   font-size: 11px;
-  color: #8b93a1;
+  color: rgba(239, 235, 227, 0.54);
   margin-left: 2px;
 }
 
 #skinHome[data-hec-weight-locked="1"] .fsf-dial-weight .fsf-dv {
-  opacity: 0.65;
+  opacity: 0.62;
 }
 
 .fsf-dial-tri {
@@ -426,10 +480,10 @@
 .fsf-dial-tri button {
   width: 24px;
   height: 18px;
-  border: 1px solid #33507e;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #232c3a, #1a212c);
-  color: #9cc0ff;
+  border: 1px solid rgba(239, 235, 227, 0.24);
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(239, 235, 227, 0.84);
   font-size: 9px;
   cursor: pointer;
   display: inline-flex;
@@ -440,34 +494,101 @@
 
 .fsf-dial-tri button:active { transform: scale(.92); }
 
+/* 宿主插槽：磨豆机 & 记得饮咖（常态纯暖白；仅异常前 1/8 染色） */
 .fsf-slot-grinder,
 .fsf-slot-bean {
   flex: none;
+}
+
+.fsf-slot-grinder .dial.grinder {
+  padding: 6px 9px 10px;
+}
+
+.fsf-slot-grinder .dial.grinder:hover,
+.fsf-slot-grinder .dial.grinder.sc-ready,
+.fsf-slot-grinder .dial.grinder.is-grinding {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.fsf-slot-grinder .dial.grinder .dial-k {
+  color: rgba(239, 235, 227, 0.58);
+}
+
+.fsf-slot-grinder .dial.grinder .dv {
+  color: #efebe3;
+  text-shadow: none;
+}
+
+.fsf-slot-grinder .dial.grinder.sc-offline {
+  --fsf-chalk-accent: #c85a53;
+  --fsf-chalk-h: 6.5px;
+}
+
+.fsf-slot-grinder .dial.grinder.sc-offline .gr-dot {
+  background: #c85a53;
+}
+
+.fsf-slot-grinder .dial.grinder.sc-nonzero,
+.fsf-slot-grinder .dial.grinder.sc-connecting {
+  --fsf-chalk-accent: #e0a24b;
+  --fsf-chalk-h: 6.5px;
+}
+
+.fsf-slot-grinder .dial.grinder.is-grinding {
+  --fsf-chalk-accent: #e8833a;
+  --fsf-chalk-h: 7px;
+}
+
+.fsf-slot-bean .bean-sidecard {
+  height: 34px;
+  padding: 0 9px 4px;
+  border-radius: 0;
+}
+
+.fsf-slot-bean .bean-sidecard:hover {
+  border-color: transparent;
+}
+
+.fsf-slot-bean .bean-sidecard .bean-sc-dot {
+  background: rgba(239, 235, 227, 0.36);
+  box-shadow: none;
+}
+
+.fsf-slot-bean .bean-sidecard.has-bean .bean-sc-dot {
+  background: #e8833a;
+  box-shadow: none;
+}
+
+.fsf-slot-bean .bean-sc-name {
+  color: #efebe3;
+}
+
+.fsf-slot-bean .bean-sc-left {
+  color: rgba(239, 235, 227, 0.72);
 }
 
 .fsf-spacer { flex: 1; min-height: 2px; }
 
 .fsf-conn-block { flex: none; }
 
+/* 连接与控制模式：常态纯暖白底边；仅异常/断开前 1/8 染色 */
 .fsf-connbtn {
   display: flex;
   align-items: center;
   gap: 7px;
   width: 100%;
-  border: 1px solid #333a44;
-  border-radius: 9px;
-  padding: 7px 9px;
+  padding: 6px 4px 10px;
   font: 12px ui-monospace, monospace;
   cursor: pointer;
-  background: #0e1116;
-  color: #cfd5de;
+  color: rgba(239, 235, 227, 0.88);
 }
 
 .fsf-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #8b93a1;
+  background: rgba(239, 235, 227, 0.45);
   flex: none;
 }
 
@@ -481,23 +602,45 @@
 }
 
 #skinHome[data-hec-conn="ok"] .fsf-conn {
-  border-color: #2c5a3c;
-  color: #8fe0b0;
-  background: #101d16;
+  color: #efebe3;
 }
 
 #skinHome[data-hec-conn="ok"] .fsf-conn .fsf-dot {
   background: #7ed492;
 }
 
+#skinHome[data-hec-conn="bad"] .fsf-conn,
+#skinHome[data-hec-conn="off"] .fsf-conn,
+#skinHome[data-hec-conn="idle"] .fsf-conn {
+  --fsf-chalk-accent: #c85a53;
+  --fsf-chalk-h: 6.5px;
+  color: #e69d98;
+}
+
+#skinHome[data-hec-conn="bad"] .fsf-conn .fsf-dot,
+#skinHome[data-hec-conn="off"] .fsf-conn .fsf-dot,
+#skinHome[data-hec-conn="idle"] .fsf-conn .fsf-dot {
+  background: #c85a53;
+}
+
 #skinHome[data-hec-hx="1"] .fsf-alg {
-  border-color: #6b5a2e;
-  color: #f5c078;
-  background: #1a1710;
+  color: #efebe3;
 }
 
 #skinHome[data-hec-hx="1"] .fsf-alg .fsf-dot {
   background: #f0a84e;
+}
+
+#skinHome[data-hec-conn="bad"] .fsf-alg,
+#skinHome[data-hec-conn="off"] .fsf-alg {
+  --fsf-chalk-accent: #e0a24b;
+  --fsf-chalk-h: 6.5px;
+  color: #e8c286;
+}
+
+#skinHome[data-hec-conn="bad"] .fsf-alg .fsf-dot,
+#skinHome[data-hec-conn="off"] .fsf-alg .fsf-dot {
+  background: #e0a24b;
 }
 
 /* 右侧主视区 */
@@ -521,41 +664,26 @@
   flex: none;
 }
 
+/* 顶部 7 格遥测：底边固定纯暖白（无状态变色） */
 .fsf-stat {
   flex: 1;
   min-width: 0;
-  background: #191d23;
-  border: 1px solid #2a2f38;
-  border-radius: 10px;
-  padding: 6px 9px;
+  padding: 6px 8px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  color: #e8eaee;
 }
 
 .fsf-stat[hidden] { display: none; }
 
 .fsf-tare {
-  position: relative;
-  overflow: hidden;
   cursor: pointer;
-}
-
-.fsf-tare::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, #6ea8fe, rgba(110, 168, 254, .05));
 }
 
 .fsf-sk {
   font-size: 11px;
-  color: #8b93a1;
+  color: rgba(239, 235, 227, 0.56);
   white-space: nowrap;
   flex: none;
 }
@@ -570,7 +698,7 @@
 .fsf-sv small {
   font-size: 10.5px;
   font-weight: 400;
-  color: #8b93a1;
+  color: rgba(239, 235, 227, 0.54);
   margin-left: 2px;
 }
 
@@ -584,14 +712,16 @@
   font-weight: 700;
   padding: 1px 8px;
   border-radius: 999px;
-  background: #2a2f37;
-  color: #cfd5de;
+  background: rgba(239, 235, 227, 0.08);
+  color: rgba(239, 235, 227, 0.80);
+  border: 1px dashed rgba(239, 235, 227, 0.28);
   white-space: nowrap;
 }
 
 #skinHome[data-hec-extracting="1"] .fsf-phase-pill {
-  background: #173a2a;
-  color: #8fe0b0;
+  background: rgba(126, 212, 146, 0.14);
+  color: #9de0af;
+  border-color: rgba(126, 212, 146, 0.42);
 }
 
 /* 统一居中 20% 白线稿底纹舞台（双图与合图共享同一张不断裂底纹） */
@@ -600,7 +730,7 @@
   flex: 1;
   min-height: 0;
   border-radius: 12px;
-  background: #14171c;
+  background: #131416;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -623,22 +753,45 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 0;
 }
 
 .fsf-charts-slot .hec-chartbox {
-  background: rgba(23, 26, 31, 0.28);
-  border: 1px solid #262a31;
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   margin-bottom: 0;
+}
+
+/* 双图模式：#boxFlow 底部挂一条柔和连续粉笔分隔线，合图时自动随 hidden 消失 */
+.fsf-charts-slot #boxFlow:not([hidden])::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 6px;
+  background: rgba(239, 235, 227, 0.20);
+  -webkit-mask-image: url('./assets/chalk-stroke-b.svg');
+  mask-image: url('./assets/chalk-stroke-b.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
 }
 
 .fsf-charts-slot .hec-chartbox h3 {
   position: relative;
   z-index: 1;
+  color: rgba(239, 235, 227, 0.72);
 }
 
 .fsf-charts-slot .hec-chartbox .rawwin {
-  background: rgba(20, 23, 28, 0.65);
-  border-radius: 6px;
-  padding: 1px 4px;
+  background: rgba(19, 20, 22, 0.55);
+  border: 1px dashed rgba(239, 235, 227, 0.24);
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: rgba(239, 235, 227, 0.78);
 }

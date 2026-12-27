@@ -2,11 +2,11 @@
   "id": "feel-so-fine",
   "name": "feel so fine coffee",
   "nameEn": "feel so fine coffee",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "feel so fine coffee",
-  "description": "基于默认暗色的定制主题：左侧新增常用 1/2 快捷曲线卡（明显选中高亮），待机页、实时曲线区、智萃窗口与杯末评分窗口统一搭配水平白线稿底纹，并支持官方 B2 鉴权直连。",
+  "description": "暖炭黑哑光平面与手绘粉笔底边风格，左侧常用 1/2 快捷曲线卡（双笔叠画高亮），顶栏、待机页、实时曲线区、智萃与杯末弹窗统一搭配白线稿底纹，并支持官方 B2 鉴权直连。",
   "colorScheme": "dark",
-  "themeColor": "#121418",
+  "themeColor": "#131416",
   "designW": 1280,
   "designH": 800,
   "themeCss": "theme.css",
@@ -18,12 +18,15 @@
   "preview": "preview.png",
   "beanDirect": true,
   "assets": [
-    "assets/feel-so-fine-lockup.png"
+    "assets/feel-so-fine-lockup.png",
+    "assets/chalk-stroke-a.svg",
+    "assets/chalk-stroke-b.svg",
+    "assets/chalk-stroke-sel.svg"
   ],
   "canvas": {
-    "grid": "rgba(255,255,255,0.065)",
-    "halo": "rgba(20,23,28,0.82)",
-    "stepAltA": "rgba(110,168,254,0.04)",
-    "stepAltB": "rgba(232,234,238,0.03)"
+    "grid": "rgba(239,235,227,0.065)",
+    "halo": "rgba(19,20,22,0.84)",
+    "stepAltA": "rgba(126,178,247,0.04)",
+    "stepAltB": "rgba(239,235,227,0.03)"
   }
 }
